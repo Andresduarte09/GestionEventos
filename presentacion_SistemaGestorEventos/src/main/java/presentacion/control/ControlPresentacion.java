@@ -26,7 +26,6 @@ import negocioOrden.interfaces.ISubsistemaOrden;
  * @author todoElTeam
  */
 public class ControlPresentacion {
-
     private ISubsistemaEvento subsistemaEvento;
     private ISubsistemaPropuesta subsistemaPropuesta;
     private final GestorPropuesta gestorPropuesta;
@@ -185,22 +184,19 @@ public class ControlPresentacion {
         this.evento = null;
         iniciarSesion();
     }
-    
+
     public boolean confirmarLocalSeleccionado(int idLocalEvento) {
         if (evento == null) {
             return false;
         }
 
         try {
-
             evento = subsistemaEvento.seleccionarLocal(
                     evento.getIdEvento(),
                     idLocalEvento);
 
             return true;
-
         } catch (IllegalArgumentException | IllegalStateException ex) {
-
             JOptionPane.showMessageDialog(null, ex.getMessage());
 
             return false;
@@ -380,9 +376,7 @@ public class ControlPresentacion {
                 configurarPropuesta.solicitarEquiposExternos(consultarEquiposExternos());
             }
             mostrarPanel(JFrameConfigurarPropuesta.PANEL_PROVEEDOR);
-
         } catch (IllegalStateException ex) {
-
             JOptionPane.showMessageDialog(configurarPropuesta, ex.getMessage(), "Consulta de equipo", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -539,8 +533,7 @@ public class ControlPresentacion {
 
         iniciarRevisarAnalisisEvaluacion();
     }
-    
-    
+
     //---------------- COTIZACION - F4 ----------------
 
     public DTOCotizacion getCotizacion() {
@@ -595,7 +588,7 @@ public class ControlPresentacion {
                 for (DTOConceptoCotizacion concepto : detalle.getConceptos()) {
                     filas.add(new Object[]{
                         concepto.getNombre(),
-                        concepto.getCantidad(),
+                        concepto.getCantidad() + " " + (concepto.getUnidadMedida() == null ? "" : concepto.getUnidadMedida()),
                         String.format(java.util.Locale.US, "$%,.2f", concepto.getPrecioUnitario()),
                         String.format(java.util.Locale.US, "$%,.2f", concepto.getImporte())
                     });

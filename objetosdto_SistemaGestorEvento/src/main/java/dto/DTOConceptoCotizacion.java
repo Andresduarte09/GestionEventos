@@ -5,17 +5,25 @@ package dto;
  * @author lui
  */
 public class DTOConceptoCotizacion {
-
     private String tipo;
     private String nombre;
     private int cantidad;
     private float precioUnitario;
     private float importe;
+    private String unidadMedida;
 
     public DTOConceptoCotizacion() {
     }
 
     public DTOConceptoCotizacion(String tipo, String nombre, int cantidad, float precioUnitario) {
+        this(tipo, nombre, cantidad, precioUnitario, "Personal".equals(tipo) ? "hora" : "Equipo".equals(tipo) ? "pieza" : "servicio");
+    }
+
+    public DTOConceptoCotizacion(String tipo, String nombre, int cantidad, float precioUnitario, String unidadMedida) {
+        if (unidadMedida == null || unidadMedida.isBlank()) {
+            throw new IllegalArgumentException("La unidad de medida es obligatoria.");
+        }
+        this.unidadMedida = unidadMedida;
         if (tipo == null || tipo.isBlank() || nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El concepto debe tener tipo y nombre.");
         }
@@ -35,6 +43,10 @@ public class DTOConceptoCotizacion {
         this.cantidad = cantidad;
         this.precioUnitario = precioUnitario;
         this.importe = (float) calculo;
+    }
+
+    public String getUnidadMedida() {
+        return unidadMedida;
     }
 
     public String getTipo() {

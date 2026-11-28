@@ -16,10 +16,9 @@ public class DTOCotizacion {
     private LocalDate fecha;
     private String estadoGeneral;
     private String reglaDescuento;
-    private final int porcentajeMaximoDescuento = 10; 
+    private final int porcentajeMaximoDescuento = 10;
     private int idPropuesta;
 
-    
     public DTOCotizacion() {
     }
 
@@ -36,7 +35,7 @@ public class DTOCotizacion {
     public void setID(int ID) {
         this.ID = ID;
     }
-    
+
     public int getIdPropuesta() {
         return idPropuesta;
     }
@@ -59,7 +58,7 @@ public class DTOCotizacion {
 
     public void setEstadoGeneral(String estadoGeneral) {
         this.estadoGeneral = estadoGeneral;
-    }    
+    }
 
     public String getReglaDescuento() {
         return reglaDescuento;
@@ -68,5 +67,4 @@ public class DTOCotizacion {
     public void setReglaDescuento(String reglaDescuento) {
         this.reglaDescuento = reglaDescuento;
     }
-    
 }

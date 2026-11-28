@@ -1,4 +1,3 @@
-
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -13,13 +12,14 @@ import dto.DTOVersionCotizacion;
 import java.util.List;
 import java.util.ArrayList;
 import dto.DTORecurso;
+import dto.DTOEvento;
+import dto.DTOLocalEvento;
 
 /**
  *
  * @author lui
  */
 public class CotizacionBO implements ICotizacionBO {
-
     private final AlmacenDatos almacen;
 
     public CotizacionBO(AlmacenDatos almacen) {
@@ -72,6 +72,36 @@ public class CotizacionBO implements ICotizacionBO {
             }
         }
         return encontrado;
+    }
+
+    @Override
+    public DTORecurso consultarRecurso(int idRecurso) {
+        for (DTORecurso recurso : almacen.getRecursos()) {
+            if (recurso.getIdRecurso() == idRecurso) {
+                return recurso;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public DTOEvento consultarEvento(int idEvento) {
+        for (DTOEvento evento : almacen.getEventos()) {
+            if (evento.getIdEvento() == idEvento) {
+                return evento;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public DTOLocalEvento consultarLocal(int idLocal) {
+        for (DTOLocalEvento local : almacen.getLocalesEvento()) {
+            if (local.getIdLocalEvento() == idLocal) {
+                return local;
+            }
+        }
+        return null;
     }
 
     @Override
@@ -285,5 +315,4 @@ public class CotizacionBO implements ICotizacionBO {
         versiones.sort((v1, v2) -> Integer.compare(v1.getNumero(), v2.getNumero()));
         return versiones;
     }
-
 }

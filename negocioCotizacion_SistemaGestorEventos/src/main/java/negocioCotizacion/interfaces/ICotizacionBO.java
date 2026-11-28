@@ -9,13 +9,14 @@ import dto.DTODetalleCotizacion;
 import dto.DTOVersionCotizacion;
 import java.util.List;
 import dto.DTORecurso;
+import dto.DTOEvento;
+import dto.DTOLocalEvento;
 
 /**
  *
  * @author lui
  */
 public interface ICotizacionBO {
-
     int obtenerSiguienteIdCotizacion();
 
     int obtenerSiguienteIdVersion();
@@ -23,6 +24,12 @@ public interface ICotizacionBO {
     int obtenerSiguienteIdDetalle();
 
     DTORecurso consultarRecursoPorNombre(String nombre);
+
+    DTORecurso consultarRecurso(int idRecurso);
+
+    DTOEvento consultarEvento(int idEvento);
+
+    DTOLocalEvento consultarLocal(int idLocal);
 
     DTOCotizacion guardar(DTOCotizacion cotizacion);
 
