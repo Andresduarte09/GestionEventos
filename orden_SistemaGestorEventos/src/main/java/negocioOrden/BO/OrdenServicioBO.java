@@ -38,11 +38,13 @@ public class OrdenServicioBO implements IOrdenServicioBO {
         this.almacen = almacen;
     }
 
+    
     @Override
     public DTOOrdenServicio generarOrdenServicio(int idEvento, int idCotizacion, List<String> elementosAceptados) {
         validarEventoYCotizacion(idEvento, idCotizacion);
 
         DTOVersionCotizacion ultimaVersion = obtenerUltimaVersionCotizacion(idCotizacion);
+
         if (ultimaVersion == null) {
             throw new IllegalStateException("No existe versión registrada para la cotización " + idCotizacion);
         }
@@ -59,6 +61,7 @@ public class OrdenServicioBO implements IOrdenServicioBO {
 
         for (int i = 0; i < serviciosDisponibles.size(); i++) {
             DTOServicio servicio = serviciosDisponibles.get(i);
+
             if (incluirTodos || coincideNombre(servicio.getNombre(), aceptadosNormalizados)) {
                 agregarServicioSinDuplicar(serviciosOrden, servicio);
             }
@@ -66,8 +69,10 @@ public class OrdenServicioBO implements IOrdenServicioBO {
 
         for (int i = 0; i < equiposDisponibles.size(); i++) {
             DTOEquipo equipo = equiposDisponibles.get(i);
+
             if (incluirTodos || coincideNombre(equipo.getNombre(), aceptadosNormalizados)) {
                 int cantidad = obtenerCantidadEquipo(equipo);
+
                 DTOServicio equipoAdaptado = new DTOServicio(
                         equipo.getIdEquipo(),
                         equipo.getNombre(),
@@ -75,12 +80,14 @@ public class OrdenServicioBO implements IOrdenServicioBO {
                         true,
                         "Versión #" + ultimaVersion.getNumero()
                 );
+
                 agregarServicioSinDuplicar(serviciosOrden, equipoAdaptado);
             }
         }
 
         for (int i = 0; i < personalDisponible.size(); i++) {
             DTOPersonal personal = personalDisponible.get(i);
+
             if (incluirTodos || coincideNombre(personal.getEspecialidad(), aceptadosNormalizados)) {
                 DTOServicio personalAdaptado = new DTOServicio(
                         personal.getIdEspecialidad(),
@@ -89,22 +96,52 @@ public class OrdenServicioBO implements IOrdenServicioBO {
                         true,
                         "Versión #" + ultimaVersion.getNumero()
                 );
+
                 agregarServicioSinDuplicar(serviciosOrden, personalAdaptado);
             }
         }
 
-        int nuevoId = almacen.getOrdenes().size() + 1;
-        DTOOrdenServicio orden = new DTOOrdenServicio(
-                nuevoId,
-                idEvento,
-                idCotizacion,
-                LocalDate.now(),
-                serviciosOrden
-        );
+        synchronized (almacen) {
 
-        almacen.registrarOrden(orden);
-        return orden;
+            if (almacen.getOrdenes() != null) {
+                for (int i = 0; i < almacen.getOrdenes().size(); i++) {
+                    DTOOrdenServicio ordenExistente = almacen.getOrdenes().get(i);
+
+                    if (ordenExistente != null
+                            && ordenExistente.getIdCotizacion() == idCotizacion) {
+                        throw new IllegalStateException(
+                                "Ya existe una orden de servicio para esta cotización."
+                        );
+                    }
+                }
+            }
+
+            int nuevoId = 1;
+
+            if (almacen.getOrdenes() != null) {
+                for (int i = 0; i < almacen.getOrdenes().size(); i++) {
+                    DTOOrdenServicio ordenExistente = almacen.getOrdenes().get(i);
+
+                    if (ordenExistente != null && ordenExistente.getIdOrden() >= nuevoId) {
+                        nuevoId = ordenExistente.getIdOrden() + 1;
+                    }
+                }
+            }
+
+            DTOOrdenServicio orden = new DTOOrdenServicio(
+                    nuevoId,
+                    idEvento,
+                    idCotizacion,
+                    LocalDate.now(),
+                    serviciosOrden
+            );
+
+            almacen.registrarOrden(orden);
+
+            return orden;
+        }
     }
+
 
     @Override
     public DTOOrdenServicio consultarOrdenPorId(int idOrden) {

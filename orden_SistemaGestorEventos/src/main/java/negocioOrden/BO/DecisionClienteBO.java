@@ -4,11 +4,6 @@
  */
 package negocioOrden.BO;
 
-
-/**
- *
- * @author Andres
- */
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOCotizacion;
 import dto.DTODecisionCliente;
@@ -32,15 +27,29 @@ public class DecisionClienteBO {
     }
 
     public DTODecisionCliente registrarDecision(String idCotizacionTexto, String tipoDecision, String observaciones) {
+
         int idCotizacion = parsearIdCotizacion(idCotizacionTexto);
         validarCotizacion(idCotizacion);
 
-        int nuevoId = almacen.getDecisionesCliente() != null
-                ? almacen.getDecisionesCliente().size() + 1
-                : 1;
+        if (tipoDecision == null || tipoDecision.trim().isEmpty()) {
+            throw new IllegalArgumentException("El tipo de decisión no puede estar vacío.");
+        }
+
+        int nuevoId = 1;
+
+        if (almacen.getDecisionesCliente() != null) {
+            for (int i = 0; i < almacen.getDecisionesCliente().size(); i++) {
+                DTODecisionCliente decisionExistente = almacen.getDecisionesCliente().get(i);
+
+                if (decisionExistente != null && decisionExistente.getIdDecision() >= nuevoId) {
+                    nuevoId = decisionExistente.getIdDecision() + 1;
+                }
+            }
+        }
 
         DTODecisionCliente decision = new DTODecisionCliente(
                 nuevoId,
+                idCotizacion,
                 LocalDate.now(),
                 tipoDecision,
                 observaciones
@@ -48,6 +57,7 @@ public class DecisionClienteBO {
 
         almacen.registrarDecisionCliente(decision);
         actualizarEstadoCotizacion(idCotizacion, tipoDecision);
+
         return decision;
     }
 
@@ -55,6 +65,7 @@ public class DecisionClienteBO {
         if (almacen.getDecisionesCliente() == null) {
             return new ArrayList<>();
         }
+
         return new ArrayList<>(almacen.getDecisionesCliente());
     }
 
@@ -62,12 +73,16 @@ public class DecisionClienteBO {
         if (idCotizacionTexto == null || idCotizacionTexto.trim().isEmpty()) {
             throw new IllegalArgumentException("El ID de cotización no puede estar vacío.");
         }
+
         try {
             int id = Integer.parseInt(idCotizacionTexto.trim());
+
             if (id <= 0) {
                 throw new IllegalArgumentException("El ID de cotización debe ser mayor que cero.");
             }
+
             return id;
+
         } catch (NumberFormatException ex) {
             throw new IllegalArgumentException("El ID de cotización debe ser un número válido: " + idCotizacionTexto, ex);
         }
@@ -77,12 +92,15 @@ public class DecisionClienteBO {
         if (almacen.getCotizaciones() == null) {
             throw new IllegalArgumentException("No hay cotizaciones registradas.");
         }
+
         for (int i = 0; i < almacen.getCotizaciones().size(); i++) {
             DTOCotizacion cotizacion = almacen.getCotizaciones().get(i);
+
             if (cotizacion != null && cotizacion.getID() == idCotizacion) {
                 return;
             }
         }
+
         throw new IllegalArgumentException("No se encontró la cotización con ID " + idCotizacion);
     }
 
@@ -90,8 +108,10 @@ public class DecisionClienteBO {
         if (tipoDecision == null || almacen.getCotizaciones() == null) {
             return;
         }
+
         for (int i = 0; i < almacen.getCotizaciones().size(); i++) {
             DTOCotizacion cotizacion = almacen.getCotizaciones().get(i);
+
             if (cotizacion != null && cotizacion.getID() == idCotizacion) {
                 cotizacion.setEstadoGeneral(tipoDecision);
                 return;
