@@ -26,6 +26,7 @@ import negocioOrden.interfaces.ISubsistemaOrden;
  * @author todoElTeam
  */
 public class ControlPresentacion {
+
     private ISubsistemaEvento subsistemaEvento;
     private ISubsistemaPropuesta subsistemaPropuesta;
     private final GestorPropuesta gestorPropuesta;
@@ -52,9 +53,9 @@ public class ControlPresentacion {
         this.subsistemaEvento = new FachadaEvento();
         this.subsistemaPropuesta = java.util.Objects.requireNonNull(subsistemaPropuesta);
         this.gestorPropuesta = java.util.Objects.requireNonNull(gestorPropuesta);
-        this.subsistemaCotizacion = new FachadaCotizacion(this.gestorPropuesta);
+        this.subsistemaCotizacion = new FachadaCotizacion(this.subsistemaPropuesta);
         this.subsistemaOrden = new FachadaOrden();
-}
+    }
 
     public DTOCliente getCliente() {
         return cliente;
@@ -72,7 +73,6 @@ public class ControlPresentacion {
     }
 
     //---------------- INICIO DE SESION Y REGISTRO DE CLIENTE - F1 ----------------
-
     public void iniciarSesion() {
         JFrameInicioSesion inicioSesion = new JFrameInicioSesion(this);
         inicioSesion.setVisible(true);
@@ -130,7 +130,6 @@ public class ControlPresentacion {
     }
 
     //---------------- REGISTRO DE EVENTOS ----------------
-
     public void iniciarRegistrarEvento(DTOCliente cliente) {
         this.cliente = cliente;
         if (registrarEvento != null && registrarEvento.isDisplayable()) {
@@ -204,7 +203,6 @@ public class ControlPresentacion {
     }
 
     //---------------- RECURSOS DEL EVENTO ----------------
-
     public void iniciarRecursosEvento() {
         if (recursosFrmEvento != null && recursosFrmEvento.isDisplayable()) {
             recursosFrmEvento.setVisible(true);
@@ -265,7 +263,6 @@ public class ControlPresentacion {
     }
 
     //---------------- ANALISIS Y EVALUACION - F2 ----------------
-
     public void iniciarAnalisisEvaluacion() {
         if (analisisEvaluacion != null && analisisEvaluacion.isDisplayable()) {
             analisisEvaluacion.setVisible(true);
@@ -289,7 +286,6 @@ public class ControlPresentacion {
     }
 
     //---------------- CONFIGURACION DE PROPUESTAS - F3 ----------------
-
     public List<DTOServicio> consultarServiciosDisponibles() {
         return gestorPropuesta.consultarServiciosDisponibles();
     }
@@ -380,6 +376,7 @@ public class ControlPresentacion {
             JOptionPane.showMessageDialog(configurarPropuesta, ex.getMessage(), "Consulta de equipo", JOptionPane.ERROR_MESSAGE);
         }
     }
+
     public void solicitarPersonal() {
         if (configurarPropuesta != null) {
             configurarPropuesta.solicitarPersonal(obtenerPersonalDisponible());
@@ -401,7 +398,6 @@ public class ControlPresentacion {
     }
 
     //---------------- SELECCION DE SERVICIOS - F3 ----------------
-
     public void seleccionarServicios(int idServicio, boolean seleccionado) {
         subsistemaPropuesta.seleccionarServicios(idServicio, seleccionado);
     }
@@ -411,7 +407,6 @@ public class ControlPresentacion {
     }
 
     //---------------- SELECCION DE EQUIPOS - F3 ----------------
-
     public void seleccionarEquipos(int idEquipo, int cantidad) {
         subsistemaPropuesta.seleccionarEquipos(idEquipo, cantidad);
     }
@@ -448,7 +443,6 @@ public class ControlPresentacion {
     }
 
     //---------------- EQUIPOS EXTERNOS - F3 ----------------
-
     public List<DTOEquipo> buscarEquiposExternos(String texto) {
         return gestorPropuesta.buscarEquiposExternos(texto);
     }
@@ -458,7 +452,6 @@ public class ControlPresentacion {
     }
 
     //---------------- SELECCION DE PERSONAL - F3 ----------------
-
     public void seleccionarPersonal(int idPersonal, int cantidad) {
         subsistemaPropuesta.seleccionarPersonal(idPersonal, cantidad);
     }
@@ -484,7 +477,6 @@ public class ControlPresentacion {
     }
 
     //---------------- ENVIO HACIA COTIZACION - F3 ----------------
-
     public boolean enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios) {
         try {
             DTOPropuesta guardada = subsistemaPropuesta.enviarPropuestaHaciaCotizacion(horarioMontaje, horarioDesmontaje, comentarios);
@@ -535,7 +527,6 @@ public class ControlPresentacion {
     }
 
     //---------------- COTIZACION - F4 ----------------
-
     public DTOCotizacion getCotizacion() {
         return cotizacion;
     }
@@ -599,35 +590,37 @@ public class ControlPresentacion {
     }
 
     public void mostrarResumenCotizacion() {
-        if (resumenCotizacion == null) {
+        if (resumenCotizacion == null || cotizacion == null || versionCotizacion == null) {
             return;
         }
-        if (cotizacion != null) {
-            resumenCotizacion.setIDCotizacion(String.valueOf(cotizacion.getID()));
-        }
-        if (versionCotizacion != null) {
-            resumenCotizacion.setVersion(String.valueOf(versionCotizacion.getNumero()));
-            resumenCotizacion.setEstado(versionCotizacion.getEstado());
-        }
-        if (evento != null) {
-            resumenCotizacion.setEvento(evento.getTipoEvento());
-            resumenCotizacion.setOperacion(formatearHorario(evento.getHoraInicio(), evento.getHoraFin()));
-        }
+
+        resumenCotizacion.setIDCotizacion(String.valueOf(cotizacion.getID()));
+        resumenCotizacion.setVersion(String.valueOf(versionCotizacion.getNumero()));
+        resumenCotizacion.setEstado(versionCotizacion.getEstado());
+
         DTOInventario inventario = null;
-        LocalTime montaje = horarioMontajePropuesta;
-        if (versionCotizacion != null) {
-            List<DTODetalleCotizacion> detalles = subsistemaCotizacion.consultarDetallesVersion(versionCotizacion.getID());
-            if (detalles != null) {
-                for (DTODetalleCotizacion detalle : detalles) {
-                    if (detalle != null && detalle.getInventario() != null && !detalle.getInventario().isEmpty()) {
-                        inventario = detalle.getInventario().get(0);
-                        montaje = detalle.getHorarioFases();
-                        break;
-                    }
-                }
+        List<DTODetalleCotizacion> detalles = subsistemaCotizacion.consultarDetallesVersion(versionCotizacion.getID());
+
+        if (detalles != null && !detalles.isEmpty()) {
+            DTODetalleCotizacion detalle = detalles.get(0);
+
+            resumenCotizacion.setEvento(detalle.getTipoEvento());
+            resumenCotizacion.setOperacion(formatearHorario(detalle.getHoraInicioEvento(), detalle.getHoraFinEvento()));
+
+            String montaje = detalle.getHorarioFases() == null ? "Por definir" : detalle.getHorarioFases().toString();
+            String desmontaje = detalle.getHorarioDesmontaje() == null ? "Por definir" : detalle.getHorarioDesmontaje();
+
+            resumenCotizacion.setHorariosPropuesta(montaje, desmontaje);
+
+            if (detalle.getInventario() != null && !detalle.getInventario().isEmpty()) {
+                inventario = detalle.getInventario().get(0);
             }
+        } else {
+            resumenCotizacion.setEvento("Sin información");
+            resumenCotizacion.setOperacion("Por definir");
+            resumenCotizacion.setHorariosPropuesta("Por definir", "Por definir");
         }
-        resumenCotizacion.setHorariosPropuesta(montaje == null ? "Por definir" : montaje.toString(), horarioDesmontajePropuesta == null ? "Por definir" : horarioDesmontajePropuesta.toString());
+
         if (inventario != null) {
             resumenCotizacion.setServicios(serviciosDeInventario(inventario));
             resumenCotizacion.setEquipos(equiposDeInventario(inventario));
@@ -637,9 +630,10 @@ public class ControlPresentacion {
             resumenCotizacion.setEquipos(new ArrayList<>());
             resumenCotizacion.setPersonalOperativo(new ArrayList<>());
         }
-        if (versionCotizacion != null) {
-            resumenCotizacion.setImportes(versionCotizacion.getSubtotal(), versionCotizacion.getDescuento(), versionCotizacion.getImporteDescuento(), versionCotizacion.getImporteIVA(), versionCotizacion.getTotal());
-        }
+
+        resumenCotizacion.setImportes(versionCotizacion.getSubtotal(), versionCotizacion.getDescuento(),
+                versionCotizacion.getImporteDescuento(), versionCotizacion.getImporteIVA(), versionCotizacion.getTotal());
+
         resumenCotizacion.setConceptosCotizacion(obtenerFilasConceptosCotizacion());
         resumenCotizacion.ajustarTamano();
     }
@@ -661,7 +655,7 @@ public class ControlPresentacion {
         if (propuestaActual == null || propuestaActual.getIdPropuesta() <= 0) {
             return null;
         }
-        return gestorPropuesta.consultarRecursosPropuesta(propuestaActual.getIdPropuesta());
+        return subsistemaPropuesta.consultarRecursosPropuesta(propuestaActual.getIdPropuesta());
     }
 
     private List<String> serviciosDeInventario(DTOInventario inventario) {
@@ -748,7 +742,6 @@ public class ControlPresentacion {
     }
 
     //---------------- SUBSISTEMA ORDEN - F5 ----------------
-
     public void establecerContextoOrdenActual() {
         int idEvento = evento != null ? evento.getIdEvento() : -1;
         int idCotizacion = cotizacion != null ? cotizacion.getID() : -1;
@@ -822,7 +815,6 @@ public class ControlPresentacion {
     }
 
     //---------------- CANCELACION DEL EVENTO ----------------
-
     public void cancelarEventoGuardandoRegistro() {
         if (evento != null) {
             evento.setEstadoAtencion("Cancelado");
@@ -837,7 +829,6 @@ public class ControlPresentacion {
     }
 
     //---------------- GENERACION DE ORDEN - F5 ----------------
-
     // Pendiente de trasladar al subsistemaOrden.
     public void generarOrdenServicio() {
         int nuevoId = almacen.getOrdenes().size() + 1;

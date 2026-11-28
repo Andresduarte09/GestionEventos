@@ -5,6 +5,7 @@ package dto;
  * @author lui
  */
 public class DTOConceptoCotizacion {
+
     private String tipo;
     private String nombre;
     private int cantidad;

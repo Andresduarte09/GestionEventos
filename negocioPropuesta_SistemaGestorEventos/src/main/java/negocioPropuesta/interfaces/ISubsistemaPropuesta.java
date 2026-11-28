@@ -5,6 +5,7 @@
 package negocioPropuesta.interfaces;
 
 import dto.DTOPropuesta;
+import dto.DTOInventario;
 
 /**
  *
@@ -27,4 +28,8 @@ public interface ISubsistemaPropuesta {
     boolean validarCantidadEquipo(int idEquipo, int cantidad);
 
     DTOPropuesta enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios);
+
+    DTOPropuesta consultarPropuesta(int idPropuesta);
+
+    DTOInventario consultarRecursosPropuesta(int idPropuesta);
 }

@@ -152,4 +152,14 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
                 horarioDesmontaje,
                 comentarios);
     }
+
+    @Override
+    public DTOPropuesta consultarPropuesta(int idPropuesta) {
+        return gestor.consultarPropuesta(idPropuesta);
+    }
+
+    @Override
+    public DTOInventario consultarRecursosPropuesta(int idPropuesta) {
+        return gestor.consultarRecursosPropuesta(idPropuesta);
+    }
 }

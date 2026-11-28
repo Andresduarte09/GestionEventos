@@ -7,6 +7,7 @@ import dto.DTOVersionCotizacion;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Objects;
 import negocioCotizacion.BO.CotizacionBO;
 import negocioCotizacion.interfaces.ICotizacionBO;
 import java.util.ArrayList;
@@ -14,7 +15,7 @@ import dto.DTOPropuesta;
 import dto.DTOEquipo;
 import dto.DTOPersonal;
 import dto.DTOServicio;
-import negocioPropuesta.control.GestorPropuesta;
+import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 import dto.DTORecurso;
 import dto.DTOConceptoCotizacion;
 import dto.DTOEvento;
@@ -28,20 +29,14 @@ import dto.DTOLocalEvento;
 public class GestorCotizacion {
     private final ICotizacionBO cotizacionBO;
     private DTOVersionCotizacion versionActual;
-    private GestorPropuesta gestorPropuesta;
+    private final ISubsistemaPropuesta subsistemaPropuesta;
 
-    public GestorCotizacion() {
-        this.cotizacionBO = new CotizacionBO();
-    }
-
-    public GestorCotizacion(GestorPropuesta gestorPropuesta) {
-        this();
-
-        if (gestorPropuesta == null) {
-            throw new IllegalArgumentException("El gestor de propuesta no puede ser nulo.");
+    public GestorCotizacion(ISubsistemaPropuesta subsistemaPropuesta) {
+        if (subsistemaPropuesta == null) {
+            throw new IllegalArgumentException("El subsistema de propuesta no puede ser nulo.");
         }
-
-        this.gestorPropuesta = gestorPropuesta;
+        this.cotizacionBO = new CotizacionBO();
+        this.subsistemaPropuesta = subsistemaPropuesta;
     }
 
     public DTOPropuesta consultarPropuestaParaCotizar(int idPropuesta) {
@@ -49,11 +44,7 @@ public class GestorCotizacion {
             throw new IllegalArgumentException("El ID de la propuesta debe ser mayor que cero.");
         }
 
-        if (gestorPropuesta == null) {
-            throw new IllegalStateException("El gestor de propuesta no está conectado.");
-        }
-
-        DTOPropuesta propuesta = gestorPropuesta.consultarPropuesta(idPropuesta);
+        DTOPropuesta propuesta = subsistemaPropuesta.consultarPropuesta(idPropuesta);
 
         if (propuesta == null) {
             throw new IllegalArgumentException("No existe una propuesta con ese ID.");
@@ -63,7 +54,7 @@ public class GestorCotizacion {
             throw new IllegalStateException("La propuesta no tiene un evento válido.");
         }
 
-        DTOInventario inventario = gestorPropuesta.consultarRecursosPropuesta(idPropuesta);
+        DTOInventario inventario = subsistemaPropuesta.consultarRecursosPropuesta(idPropuesta);
 
         if (!validarInventario(inventario)) {
             throw new IllegalStateException("La propuesta no tiene recursos válidos para cotizar.");
@@ -112,8 +103,8 @@ public class GestorCotizacion {
         for (DTOConceptoCotizacion concepto : conceptos) {
             if (concepto != null) {
                 firma.add("C|" + concepto.getTipo() + "|" + concepto.getNombre() + "|" + concepto.getCantidad() + "|"
-                        + Float.floatToIntBits(concepto.getPrecioUnitario()) + "|" + Float.floatToIntBits(
-                                concepto.getImporte()));
+                        + concepto.getUnidadMedida() + "|" + Float.floatToIntBits(concepto.getPrecioUnitario()) + "|"
+                        + Float.floatToIntBits(concepto.getImporte()));
             }
         }
 
@@ -123,7 +114,7 @@ public class GestorCotizacion {
     }
 
     private boolean coincideConUltimaVersion(DTOVersionCotizacion version, LocalTime horario, DTOInventario inventario,
-            List<DTOConceptoCotizacion> conceptos) {
+            List<DTOConceptoCotizacion> conceptos, int idPropuesta) {
         List<DTODetalleCotizacion> detalles = consultarDetallesVersion(version.getID());
 
         if (detalles.size() != 1) {
@@ -141,13 +132,48 @@ public class GestorCotizacion {
 
         List<String> actual = obtenerFirmaDetalle(inventario, conceptos);
 
-        return anterior.equals(actual);
+        DTODetalleCotizacion condiciones = new DTODetalleCotizacion();
+        registrarCondicionesEvento(condiciones, idPropuesta);
+        return anterior.equals(actual) && coincidenCondiciones(detalle, condiciones);
+    }
+
+    private void registrarCondicionesEvento(DTODetalleCotizacion detalle, int idPropuesta) {
+        DTOPropuesta propuesta = subsistemaPropuesta.consultarPropuesta(idPropuesta);
+        if (propuesta == null) {
+            throw new IllegalStateException("No se encontró la propuesta.");
+        }
+        DTOEvento evento = cotizacionBO.consultarEvento(propuesta.getIdEvento());
+        if (evento == null) {
+            throw new IllegalStateException("No se encontró el evento.");
+        }
+        detalle.setFechaEvento(evento.getFechaEvento());
+        detalle.setHoraInicioEvento(evento.getHoraInicio());
+        detalle.setHoraFinEvento(evento.getHoraFin());
+        detalle.setHorarioDesmontaje(propuesta.getHorarioDesmontaje());
+        detalle.setComentariosPropuesta(propuesta.getComentarios());
+        detalle.setIdLocalEvento(evento.getIdLocalEvento());
+        detalle.setNumAsistentes(evento.getNumAsistentes());
+        detalle.setTipoEvento(evento.getTipoEvento());
+        detalle.setUbicacionEvento(evento.getUbicacion());
+    }
+
+    private boolean coincidenCondiciones(DTODetalleCotizacion anterior, DTODetalleCotizacion actual) {
+        return Objects.equals(anterior.getFechaEvento(), actual.getFechaEvento())
+                && Objects.equals(anterior.getHoraInicioEvento(), actual.getHoraInicioEvento())
+                && Objects.equals(anterior.getHoraFinEvento(), actual.getHoraFinEvento())
+                && Objects.equals(anterior.getHorarioDesmontaje(), actual.getHorarioDesmontaje())
+                && Objects.equals(anterior.getComentariosPropuesta(), actual.getComentariosPropuesta())
+                && anterior.getIdLocalEvento() == actual.getIdLocalEvento()
+                && anterior.getNumAsistentes() == actual.getNumAsistentes()
+                && Objects.equals(anterior.getTipoEvento(), actual.getTipoEvento())
+                && Objects.equals(anterior.getUbicacionEvento(), actual.getUbicacionEvento());
     }
 
     private DTOVersionCotizacion crearVersionConDetalle(int idCotizacion, LocalTime horario, DTOInventario inventario,
             boolean cotizacionNueva) {
+        DTOCotizacion cotizacion = consultarCotizacion(idCotizacion);
         DTOVersionCotizacion anterior = consultarUltimaVersion(idCotizacion);
-
+        boolean modificacion = requiereModificacion(cotizacion);
         DTOVersionCotizacion nuevaVersion = null;
 
         try {
@@ -155,6 +181,10 @@ public class GestorCotizacion {
 
             registrarDetalleInventario(nuevaVersion.getID(), horario, inventario);
 
+            if (modificacion) {
+                cotizacion.setEstadoGeneral("Pendiente");
+                cotizacionBO.actualizar(cotizacion);
+            }
             if (anterior != null) {
                 anterior.setEstado("Reemplazada");
             }
@@ -181,7 +211,7 @@ public class GestorCotizacion {
      * seleccionado en F2 a los conceptos de cotización.
      */
     private void agregarConceptosEvento(int idPropuesta, List<DTOConceptoCotizacion> conceptos) {
-        DTOPropuesta propuesta = gestorPropuesta.consultarPropuesta(idPropuesta);
+        DTOPropuesta propuesta = subsistemaPropuesta.consultarPropuesta(idPropuesta);
 
         if (propuesta == null) {
             throw new IllegalStateException("No se encontró la propuesta.");
@@ -311,6 +341,7 @@ public class GestorCotizacion {
         if (cotizacionNueva) {
             cotizacion = obtenerOCrearCotizacion(propuesta);
         } else {
+            validarCotizacionVersionable(cotizacion);
             DTOVersionCotizacion ultimaVersion = consultarUltimaVersion(cotizacion.getID());
 
             if (ultimaVersion != null) {
@@ -318,7 +349,10 @@ public class GestorCotizacion {
                     throw new IllegalStateException("La última versión no tiene detalles registrados.");
                 }
 
-                if (coincideConUltimaVersion(ultimaVersion, horario, inventario, conceptos)) {
+                if (coincideConUltimaVersion(ultimaVersion, horario, inventario, conceptos, idPropuesta)) {
+                    if (requiereModificacion(cotizacion)) {
+                        throw new IllegalStateException("Modifica la propuesta antes de generar otra versión.");
+                    }
                     return cotizacion;
                 }
             }
@@ -327,6 +361,17 @@ public class GestorCotizacion {
         crearVersionConDetalle(cotizacion.getID(), horario, inventario, cotizacionNueva);
 
         return cotizacion;
+    }
+
+    private boolean requiereModificacion(DTOCotizacion cotizacion) {
+        String estado = cotizacion.getEstadoGeneral();
+        return "Solicitud de modificación".equalsIgnoreCase(estado) || "Solicitud de modificacion".equalsIgnoreCase(estado);
+    }
+
+    private void validarCotizacionVersionable(DTOCotizacion cotizacion) {
+        if (!"Pendiente".equalsIgnoreCase(cotizacion.getEstadoGeneral()) && !requiereModificacion(cotizacion)) {
+            throw new IllegalStateException("No se puede crear una versión de una cotización cerrada.");
+        }
     }
 
     private void validarVersionEditable(DTOVersionCotizacion version) {
@@ -690,6 +735,13 @@ public class GestorCotizacion {
             throw new IllegalStateException("El nuevo inventario no tiene un importe válido.");
         }
 
+        validarCotizacionVersionable(cotizacion);
+        if (coincideConUltimaVersion(anterior, horario, inventario, conceptos, cotizacion.getIdPropuesta())) {
+            if (requiereModificacion(cotizacion)) {
+                throw new IllegalStateException("Modifica la propuesta antes de generar otra versión.");
+            }
+            return anterior;
+        }
         return crearVersionConDetalle(idCotizacion, horario, inventario, false);
     }
 
@@ -783,17 +835,21 @@ public class GestorCotizacion {
             throw new IllegalArgumentException("No existe la cotización indicada.");
         }
 
-        if (!"Pendiente".equalsIgnoreCase(cotizacion.getEstadoGeneral())) {
-            throw new IllegalStateException("No se puede crear una versión " + "de una cotización cerrada.");
-        }
+        validarCotizacionVersionable(cotizacion);
 
         DTOVersionCotizacion anterior = consultarUltimaVersion(idCotizacion);
 
         float descuentoAnterior = 0f;
 
         if (anterior != null) {
-            validarVersionEditable(anterior);
-
+            if (requiereModificacion(cotizacion)) {
+                String estado = anterior.getEstado();
+                if (!"Pendiente".equalsIgnoreCase(estado) && !"Vigente".equalsIgnoreCase(estado)) {
+                    throw new IllegalStateException("La versión anterior no admite una modificación.");
+                }
+            } else {
+                validarVersionEditable(anterior);
+            }
             descuentoAnterior = anterior.getDescuento();
         }
 
@@ -862,6 +918,7 @@ public class GestorCotizacion {
         detalle.setID(nuevoID);
         detalle.setIdVersion(idVersion);
         detalle.setHorarioFases(horario);
+        registrarCondicionesEvento(detalle, obtenerIdPropuestaVersion(idVersion));
         List<DTOInventario> copias = new ArrayList<>();
         for (DTOInventario inventario : inventarios) {
             copias.add(copiarInventario(inventario));

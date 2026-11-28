@@ -1,6 +1,7 @@
 package dto;
 
 import java.time.LocalTime;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,6 +13,15 @@ public class DTODetalleCotizacion {
 
     private int ID;
     private LocalTime horarioFases;
+    private LocalDate fechaEvento;
+    private LocalTime horaInicioEvento;
+    private LocalTime horaFinEvento;
+    private String horarioDesmontaje;
+    private String comentariosPropuesta;
+    private int idLocalEvento;
+    private int numAsistentes;
+    private String tipoEvento;
+    private String ubicacionEvento;
     List<DTOInventario> inventario = new ArrayList<>();
     private float importe;
     private List<DTOConceptoCotizacion> conceptos = new ArrayList<>();
@@ -30,6 +40,78 @@ public class DTODetalleCotizacion {
 
     public void setHorarioFases(LocalTime horarioFases) {
         this.horarioFases = horarioFases;
+    }
+
+    public LocalDate getFechaEvento() {
+        return fechaEvento;
+    }
+
+    public void setFechaEvento(LocalDate fechaEvento) {
+        this.fechaEvento = fechaEvento;
+    }
+
+    public LocalTime getHoraInicioEvento() {
+        return horaInicioEvento;
+    }
+
+    public void setHoraInicioEvento(LocalTime horaInicioEvento) {
+        this.horaInicioEvento = horaInicioEvento;
+    }
+
+    public LocalTime getHoraFinEvento() {
+        return horaFinEvento;
+    }
+
+    public void setHoraFinEvento(LocalTime horaFinEvento) {
+        this.horaFinEvento = horaFinEvento;
+    }
+
+    public String getHorarioDesmontaje() {
+        return horarioDesmontaje;
+    }
+
+    public void setHorarioDesmontaje(String horarioDesmontaje) {
+        this.horarioDesmontaje = horarioDesmontaje;
+    }
+
+    public String getComentariosPropuesta() {
+        return comentariosPropuesta;
+    }
+
+    public void setComentariosPropuesta(String comentariosPropuesta) {
+        this.comentariosPropuesta = comentariosPropuesta;
+    }
+
+    public int getIdLocalEvento() {
+        return idLocalEvento;
+    }
+
+    public void setIdLocalEvento(int idLocalEvento) {
+        this.idLocalEvento = idLocalEvento;
+    }
+
+    public int getNumAsistentes() {
+        return numAsistentes;
+    }
+
+    public void setNumAsistentes(int numAsistentes) {
+        this.numAsistentes = numAsistentes;
+    }
+
+    public String getTipoEvento() {
+        return tipoEvento;
+    }
+
+    public void setTipoEvento(String tipoEvento) {
+        this.tipoEvento = tipoEvento;
+    }
+
+    public String getUbicacionEvento() {
+        return ubicacionEvento;
+    }
+
+    public void setUbicacionEvento(String ubicacionEvento) {
+        this.ubicacionEvento = ubicacionEvento;
     }
 
     public List<DTOInventario> getInventario() {

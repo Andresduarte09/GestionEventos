@@ -20,6 +20,7 @@ import dto.DTOLocalEvento;
  * @author lui
  */
 public class CotizacionBO implements ICotizacionBO {
+
     private final AlmacenDatos almacen;
 
     public CotizacionBO(AlmacenDatos almacen) {
@@ -264,7 +265,9 @@ public class CotizacionBO implements ICotizacionBO {
     @Override
     public void revertirCreacionVersion(int idCotizacion, int idVersion, boolean cotizacionNueva) {
         DTOCotizacion cotizacion = consultar(idCotizacion);
-        if (cotizacion == null || !"Pendiente".equalsIgnoreCase(cotizacion.getEstadoGeneral())) {
+        String estado = cotizacion == null ? null : cotizacion.getEstadoGeneral();
+        if (!"Pendiente".equalsIgnoreCase(estado) && !"Solicitud de modificación".equalsIgnoreCase(estado)
+                && !"Solicitud de modificacion".equalsIgnoreCase(estado)) {
             throw new IllegalStateException("No se puede revertir una cotización cerrada o inexistente.");
         }
 

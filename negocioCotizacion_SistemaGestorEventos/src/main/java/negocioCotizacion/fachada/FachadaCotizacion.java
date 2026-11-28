@@ -8,7 +8,7 @@ import dto.DTOCotizacion;
 import negocioCotizacion.gestor.GestorCotizacion;
 import negocioCotizacion.interfaces.ISubsistemaCotizacion;
 import dto.DTOVersionCotizacion;
-import negocioPropuesta.control.GestorPropuesta;
+import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 import dto.DTODetalleCotizacion;
 import java.util.List;
 
@@ -20,12 +20,8 @@ public class FachadaCotizacion implements ISubsistemaCotizacion {
 
     private final GestorCotizacion gestor;
 
-    public FachadaCotizacion() {
-        this.gestor = new GestorCotizacion();
-    }
-
-    public FachadaCotizacion(GestorPropuesta gestorPropuesta) {
-        this.gestor = new GestorCotizacion(gestorPropuesta);
+    public FachadaCotizacion(ISubsistemaPropuesta subsistemaPropuesta) {
+        this.gestor = new GestorCotizacion(subsistemaPropuesta);
     }
 
     @Override
