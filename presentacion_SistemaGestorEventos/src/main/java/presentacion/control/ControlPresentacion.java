@@ -753,62 +753,123 @@ public class ControlPresentacion {
         return subsistemaOrden.obtenerServiciosCotizados();
     }
 
+    
     public boolean registrarDecisionCotizacion(String decision, List<String> serviciosSeleccionados) {
+
         if (decision == null || decision.isBlank() || "Selecciona una decisión".equals(decision)) {
             JOptionPane.showMessageDialog(null, "Selecciona el tipo de decisión del cliente.");
             return false;
         }
-        if ("Aceptación parcial".equals(decision) && (serviciosSeleccionados == null || serviciosSeleccionados.isEmpty())) {
+
+        if ("Aceptación parcial".equals(decision)
+                && (serviciosSeleccionados == null || serviciosSeleccionados.isEmpty())) {
             JOptionPane.showMessageDialog(null, "Selecciona los servicios que el cliente acepta.");
             return false;
         }
+
         establecerContextoOrdenActual();
-        boolean procesada = subsistemaOrden.registrarDecisionCotizacion(decision, serviciosSeleccionados);
-        if (!procesada) {
-            JOptionPane.showMessageDialog(null, "No se pudo registrar la decisión de la cotización.");
+
+        List<String> conceptosAutorizados = new ArrayList<>();
+
+        if ("Aceptación total".equals(decision)) {
+            conceptosAutorizados.addAll(subsistemaOrden.obtenerServiciosCotizados());
+        } else if ("Aceptación parcial".equals(decision)) {
+            conceptosAutorizados.addAll(serviciosSeleccionados);
+        }
+
+        try {
+            boolean procesada = subsistemaOrden.registrarDecisionCotizacion(
+                    decision,
+                    serviciosSeleccionados
+            );
+
+            if (!procesada) {
+                JOptionPane.showMessageDialog(null, "No se pudo registrar la decisión de la cotización.");
+                return false;
+            }
+
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(null, "Ocurrió un error al registrar la decisión: " + ex.getMessage());
             return false;
         }
-        if ("Solicitud de modificación".equals(decision) || "Solicitud de modificacion".equals(decision)) {
-            JOptionPane.showMessageDialog(null, "El cliente solicita modificaciones. Regresando a la configuración de la propuesta.");
+
+        serviciosAceptados.clear();
+
+        for (int i = 0; i < conceptosAutorizados.size(); i++) {
+            String nombre = conceptosAutorizados.get(i);
+
+            if (nombre != null && !nombre.trim().isEmpty()) {
+                serviciosAceptados.add(new DTOServicio(
+                        0,
+                        nombre.trim(),
+                        "Concepto autorizado por el cliente",
+                        true,
+                        ""
+                ));
+            }
+        }
+
+        if ("Solicitud de modificación".equals(decision)
+                || "Solicitud de modificacion".equals(decision)) {
+
+            JOptionPane.showMessageDialog(null,
+                    "El cliente solicita modificaciones. Regresando a la configuración de la propuesta.");
+
             iniciarConfigurarPropuesta();
             return true;
         }
+
         if ("Negación total".equals(decision)) {
+
             if (cotizacion != null) {
                 cotizacion.setEstadoGeneral("Rechazada");
             }
+
             if (versionCotizacion != null) {
                 versionCotizacion.setEstado("Rechazada");
             }
+
             if (evento != null) {
                 evento.setEstadoAtencion("Cancelado");
             }
-            JOptionPane.showMessageDialog(null, "La cotización fue rechazada. El evento ha sido cancelado.");
+
+            JOptionPane.showMessageDialog(null,
+                    "La cotización fue rechazada. El evento ha sido cancelado.");
+
             cliente = null;
             evento = null;
             cotizacion = null;
             versionCotizacion = null;
+
             iniciarSesion();
             return true;
         }
+
         if ("Aceptación total".equals(decision)) {
+
             if (cotizacion != null) {
                 cotizacion.setEstadoGeneral("Aceptada");
             }
+
             if (versionCotizacion != null) {
                 versionCotizacion.setEstado("Aceptada");
             }
+
         } else if ("Aceptación parcial".equals(decision)) {
+
             if (cotizacion != null) {
                 cotizacion.setEstadoGeneral("Aceptada parcialmente");
             }
+
             if (versionCotizacion != null) {
                 versionCotizacion.setEstado("Aceptada parcialmente");
             }
         }
+
         iniciarGenerarOrden();
         return true;
     }
+
 
     public List<DTOServicio> getServiciosAceptados() {
         return new ArrayList<>(serviciosAceptados);
@@ -828,11 +889,37 @@ public class ControlPresentacion {
         iniciarSesion();
     }
 
-    //---------------- GENERACION DE ORDEN - F5 ----------------
-    // Pendiente de trasladar al subsistemaOrden.
-    public void generarOrdenServicio() {
-        int nuevoId = almacen.getOrdenes().size() + 1;
-        DTOOrdenServicio orden = new DTOOrdenServicio(nuevoId, evento.getIdEvento(), cotizacion.getID(), LocalDate.now(), serviciosAceptados);
-        almacen.registrarOrden(orden);
+    //---------------- GENERACION DE ORDEN - F5 ----------------    
+    public boolean generarOrdenServicio() {
+
+        if (evento == null || cotizacion == null) {
+            JOptionPane.showMessageDialog(null,
+                    "No hay un evento o cotización seleccionados.");
+            return false;
+        }
+
+        List<String> nombresServicios = new ArrayList<>();
+
+        for (int i = 0; i < serviciosAceptados.size(); i++) {
+            nombresServicios.add(serviciosAceptados.get(i).getNombre());
+        }
+
+        try {
+            establecerContextoOrdenActual();
+
+            DTOOrdenServicio orden = subsistemaOrden.generarOrdenServicio(
+                    evento.getIdEvento(),
+                    cotizacion.getID(),
+                    nombresServicios
+            );
+
+            return orden != null;
+
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(null,
+                    "No se pudo generar la orden: " + ex.getMessage());
+            return false;
+        }
     }
+
 }

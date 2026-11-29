@@ -36,7 +36,17 @@ public class FachadaOrden implements ISubsistemaOrden {
     public boolean registrarDecisionCotizacion(String tipoDecision, List<String> elementosSeleccionados) {
         return gestorOrden.registrarDecisionCotizacion(tipoDecision, elementosSeleccionados);
     }
+    
+    @Override
+    public DTOOrdenServicio generarOrdenServicio(int idEvento, int idCotizacion, List<String> serviciosAceptados) {
 
+        return gestorOrden.generarOrdenServicio(
+                idEvento,
+                idCotizacion,
+                serviciosAceptados
+        );
+    }
+    
     @Override
     public DTOOrdenServicio procesarDecisionYOrden(
             int idEvento,
