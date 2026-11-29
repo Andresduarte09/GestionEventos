@@ -146,6 +146,7 @@ public class GestorCotizacion {
         if (evento == null) {
             throw new IllegalStateException("No se encontró el evento.");
         }
+        detalle.setIdEvento(evento.getIdEvento());
         detalle.setFechaEvento(evento.getFechaEvento());
         detalle.setHoraInicioEvento(evento.getHoraInicio());
         detalle.setHoraFinEvento(evento.getHoraFin());
@@ -844,7 +845,9 @@ public class GestorCotizacion {
         if (anterior != null) {
             if (requiereModificacion(cotizacion)) {
                 String estado = anterior.getEstado();
-                if (!"Pendiente".equalsIgnoreCase(estado) && !"Vigente".equalsIgnoreCase(estado)) {
+                if (!"Pendiente".equalsIgnoreCase(estado) && !"Vigente".equalsIgnoreCase(estado)
+                        && !"Solicitud de modificación".equalsIgnoreCase(estado)
+                        && !"Solicitud de modificacion".equalsIgnoreCase(estado)) {
                     throw new IllegalStateException("La versión anterior no admite una modificación.");
                 }
             } else {

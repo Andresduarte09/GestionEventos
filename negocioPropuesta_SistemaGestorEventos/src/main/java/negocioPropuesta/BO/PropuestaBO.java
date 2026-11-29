@@ -80,6 +80,19 @@ public class PropuestaBO implements IPropuestaBO {
             throw new IllegalArgumentException("La propuesta no tiene inventario.");
         }
 
+        // Se conserva el identificador de la propuesta del evento para mantener el historial de cotizaciones.
+        if (propuesta.getIdPropuesta() <= 0) {
+            for (DTOPropuesta anterior : propuestas) {
+                if (anterior.getIdEvento() == propuesta.getIdEvento()) {
+                    propuesta.setIdPropuesta(anterior.getIdPropuesta());
+                    if (propuesta.getFolio() == null || propuesta.getFolio().isBlank()) {
+                        propuesta.setFolio(anterior.getFolio());
+                    }
+                    break;
+                }
+            }
+        }
+
         if (propuesta.getIdPropuesta() <= 0) {
 
             int id = 1;

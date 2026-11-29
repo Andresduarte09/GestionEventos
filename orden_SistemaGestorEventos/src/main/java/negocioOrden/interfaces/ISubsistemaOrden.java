@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface ISubsistemaOrden {
 
-    void establecerContextoOrden(int idEvento, int idCotizacion);
+    void establecerContextoOrden(int idEvento, int idCotizacion, int idVersion);
 
     List<String> obtenerServiciosCotizados();
 
@@ -19,12 +19,7 @@ public interface ISubsistemaOrden {
     
     DTOOrdenServicio generarOrdenServicio(int idEvento, int idCotizacion, List<String> serviciosAceptados);
 
-    DTOOrdenServicio procesarDecisionYOrden(
-            int idEvento,
-            int idCotizacion,
-            String tipoDecision,
-            String observaciones,
-            List<String> elementosSeleccionados);
+
 
     DTOOrdenServicio consultarOrdenPorId(int idOrden);
 

@@ -1,6 +1,7 @@
 package dto;
 
 /**
+ * Representa un concepto economico con su cantidad, unidad de cobro, tarifa e importe.
  *
  * @author lui
  */
@@ -11,15 +12,36 @@ public class DTOConceptoCotizacion {
     private int cantidad;
     private float precioUnitario;
     private float importe;
+    // Unidad con la que se factura el concepto: hora, pieza, porción o servicio, entre otras.
     private String unidadMedida;
 
+    /**
+     * Inicializa un concepto sin datos.
+     */
     public DTOConceptoCotizacion() {
     }
 
+    /**
+     * Inicializa el concepto con sus datos y calcula su importe.
+     *
+     * @param tipo tipo de concepto
+     * @param nombre nombre del recurso o servicio
+     * @param cantidad cantidad facturable
+     * @param precioUnitario precio por unidad de cobro
+     */
     public DTOConceptoCotizacion(String tipo, String nombre, int cantidad, float precioUnitario) {
         this(tipo, nombre, cantidad, precioUnitario, "Personal".equals(tipo) ? "hora" : "Equipo".equals(tipo) ? "pieza" : "servicio");
     }
 
+    /**
+     * Inicializa el concepto con sus datos y calcula su importe.
+     *
+     * @param tipo tipo de concepto
+     * @param nombre nombre del recurso o servicio
+     * @param cantidad cantidad facturable
+     * @param precioUnitario precio por unidad de cobro
+     * @param unidadMedida unidad de cobro del concepto
+     */
     public DTOConceptoCotizacion(String tipo, String nombre, int cantidad, float precioUnitario, String unidadMedida) {
         if (unidadMedida == null || unidadMedida.isBlank()) {
             throw new IllegalArgumentException("La unidad de medida es obligatoria.");

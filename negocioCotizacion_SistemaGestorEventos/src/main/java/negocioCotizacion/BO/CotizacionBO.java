@@ -23,14 +23,27 @@ public class CotizacionBO implements ICotizacionBO {
 
     private final AlmacenDatos almacen;
 
+    /**
+     * Inicializa el BO con el almacen indicado.
+     *
+     * @param almacen almacen de datos utilizado por el BO
+     */
     public CotizacionBO(AlmacenDatos almacen) {
         this.almacen = almacen;
     }
 
+    /**
+     * Inicializa el BO con la instancia compartida del almacen.
+     */
     public CotizacionBO() {
         this(AlmacenDatos.getInstance());
     }
 
+    /**
+     * Obtiene un identificador posterior a los de las cotizaciones registradas.
+     *
+     * @return siguiente identificador de cotizacion
+     */
     @Override
     public int obtenerSiguienteIdCotizacion() {
         int nuevoID = 1;
@@ -40,6 +53,11 @@ public class CotizacionBO implements ICotizacionBO {
         return nuevoID;
     }
 
+    /**
+     * Obtiene un identificador posterior a los de las versiones registradas.
+     *
+     * @return siguiente identificador de version
+     */
     @Override
     public int obtenerSiguienteIdVersion() {
         int nuevoID = 1;
@@ -49,6 +67,11 @@ public class CotizacionBO implements ICotizacionBO {
         return nuevoID;
     }
 
+    /**
+     * Obtiene un identificador posterior a los de los detalles registrados.
+     *
+     * @return siguiente identificador de detalle
+     */
     @Override
     public int obtenerSiguienteIdDetalle() {
         int nuevoID = 1;
@@ -58,6 +81,12 @@ public class CotizacionBO implements ICotizacionBO {
         return nuevoID;
     }
 
+    /**
+     * Busca un recurso por nombre sin distinguir mayusculas y detecta coincidencias duplicadas.
+     *
+     * @param nombre nombre del recurso o servicio
+     * @return recurso encontrado o null si no existe
+     */
     @Override
     public DTORecurso consultarRecursoPorNombre(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
@@ -75,6 +104,12 @@ public class CotizacionBO implements ICotizacionBO {
         return encontrado;
     }
 
+    /**
+     * Consulta un recurso del catalogo por su identificador.
+     *
+     * @param idRecurso identificador del recurso
+     * @return recurso encontrado o null si no existe
+     */
     @Override
     public DTORecurso consultarRecurso(int idRecurso) {
         for (DTORecurso recurso : almacen.getRecursos()) {
@@ -85,6 +120,12 @@ public class CotizacionBO implements ICotizacionBO {
         return null;
     }
 
+    /**
+     * Consulta el evento asociado por su identificador.
+     *
+     * @param idEvento identificador del evento
+     * @return evento encontrado o null si no existe
+     */
     @Override
     public DTOEvento consultarEvento(int idEvento) {
         for (DTOEvento evento : almacen.getEventos()) {
@@ -95,6 +136,12 @@ public class CotizacionBO implements ICotizacionBO {
         return null;
     }
 
+    /**
+     * Consulta un local del catalogo por su identificador.
+     *
+     * @param idLocal identificador del local
+     * @return local encontrado o null si no existe
+     */
     @Override
     public DTOLocalEvento consultarLocal(int idLocal) {
         for (DTOLocalEvento local : almacen.getLocalesEvento()) {
@@ -105,6 +152,12 @@ public class CotizacionBO implements ICotizacionBO {
         return null;
     }
 
+    /**
+     * Registra una cotizacion evitando identificadores y propuestas duplicados.
+     *
+     * @param cotizacion cotizacion a procesar
+     * @return cotizacion registrada
+     */
     @Override
     public DTOCotizacion guardar(DTOCotizacion cotizacion) {
         if (cotizacion == null || cotizacion.getID() <= 0) {
@@ -127,6 +180,12 @@ public class CotizacionBO implements ICotizacionBO {
         return cotizacion;
     }
 
+    /**
+     * Consulta una cotizacion por su identificador.
+     *
+     * @param idCotizacion identificador de la cotizacion
+     * @return cotizacion encontrada o null si no existe
+     */
     @Override
     public DTOCotizacion consultar(int idCotizacion) {
         for (DTOCotizacion cotizacion : almacen.getCotizaciones()) {
@@ -138,6 +197,12 @@ public class CotizacionBO implements ICotizacionBO {
         return null;
     }
 
+    /**
+     * Consulta la cotizacion asociada a una propuesta.
+     *
+     * @param idPropuesta identificador de la propuesta
+     * @return cotizacion asociada o null si no existe
+     */
     @Override
     public DTOCotizacion consultarPorPropuesta(int idPropuesta) {
         if (idPropuesta <= 0) {
@@ -153,6 +218,11 @@ public class CotizacionBO implements ICotizacionBO {
         return null;
     }
 
+    /**
+     * Actualiza los datos de una cotizacion existente sin duplicar su asociacion con una propuesta.
+     *
+     * @param cotizacion cotizacion a procesar
+     */
     @Override
     public void actualizar(DTOCotizacion cotizacion) {
         if (cotizacion == null) {
@@ -181,6 +251,12 @@ public class CotizacionBO implements ICotizacionBO {
         existente.setIdPropuesta(cotizacion.getIdPropuesta());
     }
 
+    /**
+     * Registra una version con una cotizacion existente y un numero de version no repetido.
+     *
+     * @param version version de cotizacion
+     * @return version registrada
+     */
     @Override
     public DTOVersionCotizacion guardarVersion(DTOVersionCotizacion version) {
         if (version == null || version.getID() <= 0) {
@@ -210,6 +286,12 @@ public class CotizacionBO implements ICotizacionBO {
         return version;
     }
 
+    /**
+     * Consulta una version por su identificador.
+     *
+     * @param idVersion identificador de la version
+     * @return version encontrada o null si no existe
+     */
     @Override
     public DTOVersionCotizacion consultarVersion(int idVersion) {
         for (DTOVersionCotizacion version : almacen.getVersionesCotizacion()) {
@@ -221,6 +303,12 @@ public class CotizacionBO implements ICotizacionBO {
         return null;
     }
 
+    /**
+     * Registra un detalle validando su version asociada y sus datos.
+     *
+     * @param detalle detalle de la cotizacion
+     * @return detalle registrado
+     */
     @Override
     public DTODetalleCotizacion guardarDetalle(DTODetalleCotizacion detalle) {
         if (detalle == null || detalle.getID() <= 0) {
@@ -249,6 +337,12 @@ public class CotizacionBO implements ICotizacionBO {
         return detalle;
     }
 
+    /**
+     * Recupera los detalles registrados para una version.
+     *
+     * @param idVersion identificador de la version
+     * @return lista de detalles de la version
+     */
     @Override
     public List<DTODetalleCotizacion> consultarDetallesVersion(int idVersion) {
         List<DTODetalleCotizacion> detalles = new ArrayList<>();
@@ -262,6 +356,13 @@ public class CotizacionBO implements ICotizacionBO {
         return detalles;
     }
 
+    /**
+     * Revierte el registro incompleto de la ultima version pendiente y, cuando corresponde, de la cotizacion nueva.
+     *
+     * @param idCotizacion identificador de la cotizacion
+     * @param idVersion identificador de la version
+     * @param cotizacionNueva indica si tambien se registro una cotizacion nueva
+     */
     @Override
     public void revertirCreacionVersion(int idCotizacion, int idVersion, boolean cotizacionNueva) {
         DTOCotizacion cotizacion = consultar(idCotizacion);
@@ -271,6 +372,7 @@ public class CotizacionBO implements ICotizacionBO {
             throw new IllegalStateException("No se puede revertir una cotización cerrada o inexistente.");
         }
 
+        // Solo se elimina la última versión si quedó pendiente y su registro no se completó.
         if (idVersion > 0) {
             DTOVersionCotizacion version = consultarVersion(idVersion);
 
@@ -301,6 +403,12 @@ public class CotizacionBO implements ICotizacionBO {
         }
     }
 
+    /**
+     * Recupera las versiones de una cotizacion en orden ascendente de numero.
+     *
+     * @param idCotizacion identificador de la cotizacion
+     * @return lista de versiones ordenadas
+     */
     @Override
     public List<DTOVersionCotizacion> consultarVersionesCotizacion(int idCotizacion) {
         if (consultar(idCotizacion) == null) {
@@ -315,6 +423,7 @@ public class CotizacionBO implements ICotizacionBO {
             }
         }
 
+        // Ordena las versiones de menor a mayor para recuperar la última desde el gestor.
         versiones.sort((v1, v2) -> Integer.compare(v1.getNumero(), v2.getNumero()));
         return versiones;
     }

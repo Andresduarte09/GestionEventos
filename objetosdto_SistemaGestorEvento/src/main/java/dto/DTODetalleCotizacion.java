@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Conserva los recursos, conceptos y condiciones del evento asociados a una version.
  *
  * @author lui
  */
@@ -13,17 +14,28 @@ public class DTODetalleCotizacion {
 
     private int ID;
     private LocalTime horarioFases;
+    // Condiciones del evento al momento de generar la versión.
     private LocalDate fechaEvento;
     private LocalTime horaInicioEvento;
     private LocalTime horaFinEvento;
     private String horarioDesmontaje;
     private String comentariosPropuesta;
     private int idLocalEvento;
+    private int idEvento;
+
+    public int getIdEvento() {
+        return idEvento;
+    }
+
+    public void setIdEvento(int idEvento) {
+        this.idEvento = idEvento;
+    }
     private int numAsistentes;
     private String tipoEvento;
     private String ubicacionEvento;
     List<DTOInventario> inventario = new ArrayList<>();
     private float importe;
+    // Desglose económico registrado para esta versión.
     private List<DTOConceptoCotizacion> conceptos = new ArrayList<>();
 
     public int getID() {

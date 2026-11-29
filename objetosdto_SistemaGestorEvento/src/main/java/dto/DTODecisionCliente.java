@@ -14,6 +14,25 @@ public class DTODecisionCliente {
 
     private int idDecision;
     private int idCotizacion;
+    // Versión sobre la que el cliente tomó la decisión.
+    private int idVersion;
+    private java.util.List<DTOConceptoCotizacion> conceptosAutorizados = java.util.List.of();
+
+    public int getIdVersion() {
+        return idVersion;
+    }
+
+    public void setIdVersion(int idVersion) {
+        this.idVersion = idVersion;
+    }
+
+    public java.util.List<DTOConceptoCotizacion> getConceptosAutorizados() {
+        return conceptosAutorizados;
+    }
+
+    public void setConceptosAutorizados(java.util.List<DTOConceptoCotizacion> conceptos) {
+        this.conceptosAutorizados = java.util.List.copyOf(conceptos);
+    }
     private LocalDate fecha;
     private String tipoDecision;
     private String observaciones;
