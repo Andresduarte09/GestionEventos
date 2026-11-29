@@ -48,59 +48,62 @@ public class PropuestaBO implements IPropuestaBO {
         return instancia;
     }
 
+    
     /**
-     * Guarda una propuesta nueva o actualiza la propuesta existente del evento.
-     *
-     * @param propuesta Propuesta que se desea guardar.
-     * @return Copia de la propuesta guardada o null si no se recibió una propuesta.
-     * @throws IllegalArgumentException Si el evento no existe o la propuesta no tiene inventario.
-     */
-    @Override
-    public synchronized DTOPropuesta guardar(DTOPropuesta propuesta) {
-        if (propuesta == null) {
-            return null;
-        }
+    * Guarda una propuesta nueva o actualiza la propuesta existente del evento,
+    * conservando su identificador y folio para mantener el historial de cotizaciones.
+    *
+    * @param propuesta Propuesta que se desea guardar.
+    * @return Copia de la propuesta guardada o null si no se recibió una propuesta.
+    * @throws IllegalArgumentException Si el evento no existe o la propuesta no tiene inventario.
+    */
+   @Override
+   public synchronized DTOPropuesta guardar(DTOPropuesta propuesta) {
+       if (propuesta == null) {
+           return null;
+       }
 
-        if (!existeEvento(propuesta.getIdEvento())) {
-            throw new IllegalArgumentException("El evento no existe.");
-        }
+       if (!existeEvento(propuesta.getIdEvento())) {
+           throw new IllegalArgumentException("El evento no existe.");
+       }
 
-        if (propuesta.getInventario() == null) {
-            throw new IllegalArgumentException("La propuesta no tiene inventario.");
-        }
+       if (propuesta.getInventario() == null) {
+           throw new IllegalArgumentException("La propuesta no tiene inventario.");
+       }
 
-        // Conservar el identificador de la propuesta existente.
-        if (propuesta.getIdPropuesta() <= 0) {
-            for (DTOPropuesta guardada : propuestas) {
-                if (guardada.getIdEvento() == propuesta.getIdEvento()) {
-                    propuesta.setIdPropuesta(guardada.getIdPropuesta());
-                    propuesta.setFolio(guardada.getFolio());
-                    break;
-                }
-            }
-        }
+       // Conservar el identificador y folio de la propuesta existente.
+       if (propuesta.getIdPropuesta() <= 0) {
+           for (DTOPropuesta anterior : propuestas) {
+               if (anterior.getIdEvento() == propuesta.getIdEvento()) {
+                   propuesta.setIdPropuesta(anterior.getIdPropuesta());
+                   propuesta.setFolio(anterior.getFolio());
+                   break;
+               }
+           }
+       }
 
-        // Generar un identificador para una propuesta nueva.
-        if (propuesta.getIdPropuesta() <= 0) {
-            int id = 1;
+       // Generar un identificador para una propuesta nueva.
+       if (propuesta.getIdPropuesta() <= 0) {
+           int id = 1;
 
-            for (DTOPropuesta p : propuestas) {
-                if (p.getIdPropuesta() >= id) {
-                    id = p.getIdPropuesta() + 1;
-                }
-            }
-            propuesta.setIdPropuesta(id);
-        }
+           for (DTOPropuesta p : propuestas) {
+               if (p.getIdPropuesta() >= id) {
+                   id = p.getIdPropuesta() + 1;
+               }
+           }
+           propuesta.setIdPropuesta(id);
+       }
 
-        if (propuesta.getFolio() == null || propuesta.getFolio().isBlank()) {
-            propuesta.setFolio("Propuesta-" + propuesta.getIdPropuesta());
-        }
+       // Generar el folio si todavía no existe.
+       if (propuesta.getFolio() == null || propuesta.getFolio().isBlank()) {
+           propuesta.setFolio("Propuesta-" + propuesta.getIdPropuesta());
+       }
 
-        propuestas.removeIf(p -> p.getIdPropuesta() == propuesta.getIdPropuesta());
-        propuestas.add(copiarPropuesta(propuesta));
+       propuestas.removeIf(p -> p.getIdPropuesta() == propuesta.getIdPropuesta());
+       propuestas.add(copiarPropuesta(propuesta));
 
-        return copiarPropuesta(propuesta);
-    }
+       return copiarPropuesta(propuesta);
+   }
 
     /**
      * Consulta una propuesta mediante su identificador.

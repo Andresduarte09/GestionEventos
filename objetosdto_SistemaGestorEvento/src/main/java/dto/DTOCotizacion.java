@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 /**
+ * Representa la cotizacion asociada a una propuesta y su estado general.
  *
  * @author lui
  */

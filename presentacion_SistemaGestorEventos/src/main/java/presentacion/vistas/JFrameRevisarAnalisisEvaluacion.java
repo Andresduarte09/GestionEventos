@@ -120,10 +120,43 @@ public class JFrameRevisarAnalisisEvaluacion extends javax.swing.JFrame {
     //              --IMAGENES PARA LOS DEMAS LOCALES--
     private String rutaImagen(String nombreLocal) {
         switch (nombreLocal) {
+            
+            //imagene de los salones
             case "Salón Los Ángeles":
                 return "/imagenes/imagenSalonLosAngeles.png";
+            case "Salón Versalles":
+                return "/imagenes/imagenSalonVersalles.png";
+            case "Salón Imperial":
+                return "/imagenes/imagenSalonimperial.png";
+            case "Salón Cristal":
+                return "/imagenes/imagenSalonCristal.png";
+            case "Salón Diamante":
+                return "/imagenes/imagenSalonDiamante.png";
+                
+            //imagenes de los jardines
             case "Jardín de Eventos La Colibrí":
                 return "/imagenes/imagenJardinLaColibri.png";
+            case "Jardín Las Fuentes":
+                return "/imagenes/jardinLasFuentes.png";
+            case "Jardín El Roble":
+                return "/imagenes/jardinElRoble.png";
+            case "Jardín Rincón Escondido":
+                return "/imagenes/jardinRinconEscondido.png";
+            case "Jardín Hacienda San José":
+                return "/imagenes/jardinHaciendaSanJose.png";
+                
+            //imagenes de los auditorios
+            case "Auditorio Cintermex":
+                return "/imagenes/auditorioCintermex.png";
+            case "Auditorio Metropolitano":
+                return "/imagenes/auditorioMetropolitano.png";
+            case "Auditorio Magna":
+                return "/imagenes/auditorioMagna.png";
+            case "Auditorio Cultural Bicentenario":
+                return "/imagenes/auditorioBicentenario.png";
+            case "Auditorio Tecno":
+                return "/imagenes/auditorioTecno.png";
+             
             default:
                 return null;
      
@@ -174,11 +207,10 @@ public class JFrameRevisarAnalisisEvaluacion extends javax.swing.JFrame {
         lblUbicacionInfo = new javax.swing.JComboBox<>();
         lblImagenUbicacion = new javax.swing.JLabel();
         lblimagenUbicacion = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txtHora = new javax.swing.JTextPane();
         lblHora = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtEjemploInfo = new javax.swing.JTextArea();
+        txtHora = new javax.swing.JTextField();
 
         jMenuItem1.setText("jMenuItem1");
 
@@ -222,8 +254,6 @@ public class JFrameRevisarAnalisisEvaluacion extends javax.swing.JFrame {
 
         lblimagenUbicacion.setText("jLabel1");
 
-        jScrollPane1.setViewportView(txtHora);
-
         lblHora.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblHora.setText("Hora");
 
@@ -237,18 +267,17 @@ public class JFrameRevisarAnalisisEvaluacion extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(txtFecha, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(txtNumAsistentes, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblTipoEvento1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lblTipoEvento, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtTipoEvento, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
-                        .addComponent(lblTipoEvento3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lblUbicacionInfo, 0, 212, Short.MAX_VALUE)
-                        .addComponent(lblTipoEvento2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jScrollPane1))
-                    .addComponent(lblHora))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtFecha)
+                    .addComponent(txtNumAsistentes)
+                    .addComponent(lblTipoEvento1, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTipoEvento, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTipoEvento, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
+                    .addComponent(lblTipoEvento3, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblUbicacionInfo, javax.swing.GroupLayout.Alignment.TRAILING, 0, 212, Short.MAX_VALUE)
+                    .addComponent(lblTipoEvento2, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblHora)
+                    .addComponent(txtHora))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -284,7 +313,7 @@ public class JFrameRevisarAnalisisEvaluacion extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(lblTipoEvento4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane2)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 131, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(lblImagenUbicacion))
                     .addGroup(layout.createSequentialGroup()
@@ -306,9 +335,9 @@ public class JFrameRevisarAnalisisEvaluacion extends javax.swing.JFrame {
                         .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(19, 19, 19)
                         .addComponent(lblHora)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 36, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(txtHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancelar)
@@ -354,7 +383,6 @@ public class JFrameRevisarAnalisisEvaluacion extends javax.swing.JFrame {
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnConfirmar;
     private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblHora;
     private javax.swing.JLabel lblImagenUbicacion;
@@ -368,7 +396,7 @@ public class JFrameRevisarAnalisisEvaluacion extends javax.swing.JFrame {
     private javax.swing.JLabel lblimagenUbicacion;
     private javax.swing.JTextArea txtEjemploInfo;
     private javax.swing.JTextField txtFecha;
-    private javax.swing.JTextPane txtHora;
+    private javax.swing.JTextField txtHora;
     private javax.swing.JTextField txtNumAsistentes;
     private javax.swing.JTextField txtTipoEvento;
     // End of variables declaration//GEN-END:variables

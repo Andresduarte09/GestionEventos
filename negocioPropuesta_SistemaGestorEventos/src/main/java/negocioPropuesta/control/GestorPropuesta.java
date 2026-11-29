@@ -284,7 +284,7 @@ public class GestorPropuesta {
        }
 
        DTOPropuesta propuesta = guardarPropuestaActual(null, horarioMontaje, horarioDesmontaje, comentarios);
-
+       propuesta = propuestaBO.guardar(propuesta);
        if (propuesta == null || propuesta.getIdPropuesta() <= 0) {
            throw new IllegalStateException("No se pudo guardar la propuesta.");
        }

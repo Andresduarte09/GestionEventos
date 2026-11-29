@@ -3,6 +3,7 @@ package dto;
 import java.time.LocalDate;
 
 /**
+ * Representa una version de la cotizacion y sus importes.
  *
  * @author lui
  */

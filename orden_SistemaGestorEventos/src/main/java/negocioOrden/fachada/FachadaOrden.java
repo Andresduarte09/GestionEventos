@@ -5,6 +5,7 @@
 package negocioOrden.fachada;
 
 import dto.DTOOrdenServicio;
+import negocioCotizacion.interfaces.ISubsistemaCotizacion;
 import java.util.List;
 import negocioOrden.gestor.GestorOrden;
 import negocioOrden.interfaces.ISubsistemaOrden;
@@ -13,13 +14,13 @@ public class FachadaOrden implements ISubsistemaOrden {
 
     private final GestorOrden gestorOrden;
 
-    public FachadaOrden() {
-        this.gestorOrden = new GestorOrden();
+    public FachadaOrden(ISubsistemaCotizacion subsistemaCotizacion) {
+        this.gestorOrden = new GestorOrden(subsistemaCotizacion);
     }
 
     @Override
-    public void establecerContextoOrden(int idEvento, int idCotizacion) {
-        gestorOrden.establecerContextoOrden(idEvento, idCotizacion);
+    public void establecerContextoOrden(int idEvento, int idCotizacion, int idVersion) {
+        gestorOrden.establecerContextoOrden(idEvento, idCotizacion, idVersion);
     }
 
     @Override
@@ -47,21 +48,7 @@ public class FachadaOrden implements ISubsistemaOrden {
         );
     }
     
-    @Override
-    public DTOOrdenServicio procesarDecisionYOrden(
-            int idEvento,
-            int idCotizacion,
-            String tipoDecision,
-            String observaciones,
-            List<String> elementosSeleccionados) {
-        return gestorOrden.procesarDecisionYOrden(
-                idEvento,
-                idCotizacion,
-                tipoDecision,
-                observaciones,
-                elementosSeleccionados
-        );
-    }
+
 
     @Override
     public DTOOrdenServicio consultarOrdenPorId(int idOrden) {

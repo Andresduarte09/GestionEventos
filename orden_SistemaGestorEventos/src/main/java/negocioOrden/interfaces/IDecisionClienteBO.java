@@ -9,5 +9,13 @@ package negocioOrden.interfaces;
  * @author Andres
  */
 public interface IDecisionClienteBO {
-    boolean registrarDecision(String decision, String observaciones);
+    dto.DTOCotizacion consultarCotizacion(int idCotizacion);
+
+    dto.DTOEvento consultarEvento(int idEvento);
+
+    dto.DTODecisionCliente consultarDecisionVersion(int idVersion);
+
+    dto.DTODecisionCliente guardar(dto.DTODecisionCliente decision);
+
+    java.util.List<dto.DTODecisionCliente> consultarDecisiones();
 }

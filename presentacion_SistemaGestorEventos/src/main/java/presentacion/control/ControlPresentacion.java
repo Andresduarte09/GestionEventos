@@ -54,7 +54,7 @@ public class ControlPresentacion {
         this.subsistemaPropuesta = java.util.Objects.requireNonNull(subsistemaPropuesta);
         this.gestorPropuesta = java.util.Objects.requireNonNull(gestorPropuesta);
         this.subsistemaCotizacion = new FachadaCotizacion(this.subsistemaPropuesta);
-        this.subsistemaOrden = new FachadaOrden();
+        this.subsistemaOrden = new FachadaOrden(this.subsistemaCotizacion);
     }
 
     public DTOCliente getCliente() {
@@ -758,7 +758,8 @@ public class ControlPresentacion {
     public void establecerContextoOrdenActual() {
         int idEvento = evento != null ? evento.getIdEvento() : -1;
         int idCotizacion = cotizacion != null ? cotizacion.getID() : -1;
-        subsistemaOrden.establecerContextoOrden(idEvento, idCotizacion);
+        int idVersion = versionCotizacion != null ? versionCotizacion.getID() : -1;
+        subsistemaOrden.establecerContextoOrden(idEvento, idCotizacion, idVersion);
     }
 
     public List<String> obtenerServiciosCotizados() {
@@ -834,18 +835,6 @@ public class ControlPresentacion {
 
         if ("Negación total".equals(decision)) {
 
-            if (cotizacion != null) {
-                cotizacion.setEstadoGeneral("Rechazada");
-            }
-
-            if (versionCotizacion != null) {
-                versionCotizacion.setEstado("Rechazada");
-            }
-
-            if (evento != null) {
-                evento.setEstadoAtencion("Cancelado");
-            }
-
             JOptionPane.showMessageDialog(null,
                     "La cotización fue rechazada. El evento ha sido cancelado.");
 
@@ -856,27 +845,6 @@ public class ControlPresentacion {
 
             iniciarSesion();
             return true;
-        }
-
-        if ("Aceptación total".equals(decision)) {
-
-            if (cotizacion != null) {
-                cotizacion.setEstadoGeneral("Aceptada");
-            }
-
-            if (versionCotizacion != null) {
-                versionCotizacion.setEstado("Aceptada");
-            }
-
-        } else if ("Aceptación parcial".equals(decision)) {
-
-            if (cotizacion != null) {
-                cotizacion.setEstadoGeneral("Aceptada parcialmente");
-            }
-
-            if (versionCotizacion != null) {
-                versionCotizacion.setEstado("Aceptada parcialmente");
-            }
         }
 
         iniciarGenerarOrden();
