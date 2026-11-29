@@ -16,6 +16,8 @@ public interface ISubsistemaOrden {
     List<String> obtenerRecursosCotizados(int idCotizacion);
 
     boolean registrarDecisionCotizacion(String decision, List<String> serviciosSeleccionados);
+    
+    DTOOrdenServicio generarOrdenServicio(int idEvento, int idCotizacion, List<String> serviciosAceptados);
 
     DTOOrdenServicio procesarDecisionYOrden(
             int idEvento,

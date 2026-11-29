@@ -40,12 +40,28 @@ public class GestorOrden {
     }
 
     public boolean registrarDecisionCotizacion(String decision, List<String> serviciosSeleccionados) {
-        int idCotizacion = idCotizacionContexto > 0 ? idCotizacionContexto : resolverIdCotizacionActual();
-        int idEvento = idEventoContexto > 0 ? idEventoContexto : resolverIdEventoActual(idCotizacion);
-        DTOOrdenServicio orden = procesarDecisionYOrden(idEvento, idCotizacion, decision, "", serviciosSeleccionados);
-        return orden != null
-                || "Negación total".equalsIgnoreCase(decision)
-                || "Solicitud de modificacion".equalsIgnoreCase(decision);
+
+        int idCotizacion = idCotizacionContexto > 0
+                ? idCotizacionContexto : resolverIdCotizacionActual();
+
+        if (idCotizacion <= 0) {
+            throw new IllegalStateException("No se encontró una cotización para registrar la decisión.");
+        }
+
+        return decisionClienteBO.registrarDecision(
+                String.valueOf(idCotizacion),
+                decision,
+                ""
+        ) != null;
+    }
+    
+    public DTOOrdenServicio generarOrdenServicio(int idEvento, int idCotizacion, List<String> serviciosAceptados) {
+
+        return ordenServicioBO.generarOrdenServicio(
+                idEvento,
+                idCotizacion,
+                serviciosAceptados
+        );
     }
 
     public DTOOrdenServicio procesarDecisionYOrden(

@@ -157,16 +157,15 @@ public class JFrameGenerarOrden extends javax.swing.JFrame {
     //boton funcional que genera orden ahora si 
     private void btnGenerarOrdenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarOrdenActionPerformed
 
-        control.generarOrdenServicio();
+        if (control.generarOrdenServicio()) {
 
-        
-        JOptionPane.showMessageDialog(this, 
-            "¡La orden fue generada y guardada con éxito!", 
-            "Orden generada", 
-            JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    "La orden fue generada correctamente.",
+                    "Orden generada",
+                    JOptionPane.INFORMATION_MESSAGE);
 
-        
-        this.dispose();
+            this.dispose();
+        }
     }//GEN-LAST:event_btnGenerarOrdenActionPerformed
 
     private void btnCancelarOrdenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarOrdenActionPerformed
@@ -182,33 +181,33 @@ public class JFrameGenerarOrden extends javax.swing.JFrame {
 
     private void mostrarDatos() {
 
-    if (control.getCliente() != null) {
-        lblClienteInfo.setText(control.getCliente().getNombre());
+        if (control.getCliente() != null) {
+            lblClienteInfo.setText(control.getCliente().getNombre());
+        }
+
+        if (control.getCotizacion() != null) {
+            lblCotizacionAutorizadaInfo.setText(
+                    String.valueOf(control.getCotizacion().getID())
+            );
+        }
+
+        if (control.getEvento() != null
+                && control.getEvento().getFechaEvento() != null) {
+
+            lblFechaEventoInfo.setText(
+                    control.getEvento().getFechaEvento().toString()
+            );
+        }
+
+        javax.swing.DefaultListModel<String> modelo =
+                new javax.swing.DefaultListModel<>();
+
+        for (DTOServicio servicio : control.getServiciosAceptados()) {
+            modelo.addElement(servicio.getNombre());
+        }
+
+        listConceptosAutorizados.setModel(modelo);
     }
-
-    if (control.getCotizacion() != null) {
-        lblCotizacionAutorizadaInfo.setText(
-                String.valueOf(control.getCotizacion().getID())
-        );
-    }
-
-    if (control.getEvento() != null
-            && control.getEvento().getFechaEvento() != null) {
-
-        lblFechaEventoInfo.setText(
-                control.getEvento().getFechaEvento().toString()
-        );
-    }
-
-    javax.swing.DefaultListModel<String> modelo =
-            new javax.swing.DefaultListModel<>();
-
-    for (DTOServicio servicio : control.getServiciosAceptados()) {
-        modelo.addElement(servicio.getNombre());
-    }
-
-    listConceptosAutorizados.setModel(modelo);
-}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelarOrden;
