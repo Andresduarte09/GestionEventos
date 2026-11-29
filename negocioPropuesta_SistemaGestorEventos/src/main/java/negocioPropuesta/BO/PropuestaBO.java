@@ -12,39 +12,59 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Implementación de la lógica de negocio para la gestión de propuestas.
+ * Guarda las propuestas en memoria y devuelve siempre copias para proteger
+ * el estado interno. Se implementa como Singleton.
  *
  * @author Andre
  */
 public class PropuestaBO implements IPropuestaBO {
 
+    /** Única instancia de la clase. */
     private static PropuestaBO instancia;
 
+    /** Almacén de datos con la información propia del sistema. */
     private final AlmacenDatos almacen;
+
+    /** Subsistema de infraestructura que provee equipos externos. */
     private final ISubsistemaInfraestructura proveedorExterno;
 
+    /** Propuestas guardadas. */
     private final List<DTOPropuesta> propuestas;
 
-    private PropuestaBO(
-            AlmacenDatos almacen,
-            ISubsistemaInfraestructura proveedorExterno) {
-
+    /**
+     * @param almacen almacén de datos del sistema.
+     * @param proveedorExterno subsistema que provee equipos externos.
+     */
+    private PropuestaBO(AlmacenDatos almacen, ISubsistemaInfraestructura proveedorExterno) {
         this.almacen = almacen;
         this.proveedorExterno = proveedorExterno;
         this.propuestas = new ArrayList<>();
     }
 
-    public static synchronized PropuestaBO getInstance(
-            AlmacenDatos almacen,
-            ISubsistemaInfraestructura proveedorExterno) {
+    /**
+     * Obtiene la instancia única de la clase, creándola si aún no existe.
+     *
+     * @param almacen almacén de datos del sistema.
+     * @param proveedorExterno subsistema que provee equipos externos.
+     * @return la instancia única de PropuestaBO.
+     */
+    public static synchronized PropuestaBO getInstance(AlmacenDatos almacen, ISubsistemaInfraestructura proveedorExterno) {
 
         if (instancia == null) {
-
             instancia = new PropuestaBO(almacen, proveedorExterno);
         }
 
         return instancia;
     }
 
+    /**
+     * Guarda una propuesta, asignándole identificador y folio si no los tiene.
+     *
+     * @param propuesta propuesta a guardar.
+     * @return copia de la propuesta guardada, o nulo si la propuesta recibida es nula.
+     * @throws IllegalArgumentException si el evento no existe o la propuesta no tiene inventario.
+     */
     @Override
     public synchronized DTOPropuesta guardar(DTOPropuesta propuesta) {
 
@@ -53,15 +73,11 @@ public class PropuestaBO implements IPropuestaBO {
         }
 
         if (!existeEvento(propuesta.getIdEvento())) {
-
-            throw new IllegalArgumentException(
-                    "El evento no existe.");
+            throw new IllegalArgumentException("El evento no existe.");
         }
 
         if (propuesta.getInventario() == null) {
-
-            throw new IllegalArgumentException(
-                    "La propuesta no tiene inventario.");
+            throw new IllegalArgumentException("La propuesta no tiene inventario.");
         }
 
         if (propuesta.getIdPropuesta() <= 0) {
@@ -71,7 +87,6 @@ public class PropuestaBO implements IPropuestaBO {
             for (DTOPropuesta p : propuestas) {
 
                 if (p.getIdPropuesta() >= id) {
-
                     id = p.getIdPropuesta() + 1;
                 }
             }
@@ -79,28 +94,29 @@ public class PropuestaBO implements IPropuestaBO {
             propuesta.setIdPropuesta(id);
         }
 
-        if (propuesta.getFolio() == null
-                || propuesta.getFolio().isBlank()) {
-
-            propuesta.setFolio(
-                    "Propuesta-" + propuesta.getIdPropuesta());
+        if (propuesta.getFolio() == null || propuesta.getFolio().isBlank()) {
+            propuesta.setFolio("Propuesta-" + propuesta.getIdPropuesta());
         }
 
-        propuestas.removeIf(
-                p -> p.getIdPropuesta() == propuesta.getIdPropuesta());
+        propuestas.removeIf(p -> p.getIdPropuesta() == propuesta.getIdPropuesta());
 
         propuestas.add(copiarPropuesta(propuesta));
 
         return copiarPropuesta(propuesta);
     }
 
+    /**
+     * Consulta una propuesta por su identificador.
+     *
+     * @param idPropuesta identificador de la propuesta.
+     * @return copia de la propuesta, o nulo si no existe.
+     */
     @Override
     public synchronized DTOPropuesta consultar(int idPropuesta) {
 
         for (DTOPropuesta propuesta : propuestas) {
 
             if (propuesta.getIdPropuesta() == idPropuesta) {
-
                 return copiarPropuesta(propuesta);
             }
         }
@@ -108,13 +124,18 @@ public class PropuestaBO implements IPropuestaBO {
         return null;
     }
 
+    /**
+     * Consulta los recursos seleccionados actualmente para un evento.
+     *
+     * @param idEvento identificador del evento.
+     * @return inventario con los servicios, equipos y personal seleccionados.
+     * @throws IllegalArgumentException si el evento no existe.
+     */
     @Override
     public DTOInventario consultarSeleccion(int idEvento) {
 
         if (!existeEvento(idEvento)) {
-
-            throw new IllegalArgumentException(
-                    "El evento no existe.");
+            throw new IllegalArgumentException("El evento no existe.");
         }
 
         DTOInventario seleccion = new DTOInventario();
@@ -122,7 +143,6 @@ public class PropuestaBO implements IPropuestaBO {
         for (DTOServicio servicio : almacen.getServicios()) {
 
             if (servicio.isSeleccionado()) {
-
                 seleccion.getServicios().add(servicio);
             }
         }
@@ -130,7 +150,6 @@ public class PropuestaBO implements IPropuestaBO {
         for (DTOEquipo equipo : consultarTodosLosEquipos()) {
 
             if (equipo.getCantidadSeleccionada() > 0) {
-
                 seleccion.getEquipos().add(equipo);
             }
         }
@@ -138,7 +157,6 @@ public class PropuestaBO implements IPropuestaBO {
         for (DTOPersonal personal : almacen.getPersonal()) {
 
             if (personal.getCantidad() > 0) {
-
                 seleccion.getPersonal().add(personal);
             }
         }
@@ -146,6 +164,11 @@ public class PropuestaBO implements IPropuestaBO {
         return copiarInventario(seleccion);
     }
 
+    /**
+     * Actualiza la selección de recursos con los cambios recibidos.
+     *
+     * @param cambios inventario con los cambios a aplicar.
+     */
     @Override
     public void actualizarSeleccion(DTOInventario cambios) {
 
@@ -159,12 +182,8 @@ public class PropuestaBO implements IPropuestaBO {
 
                 for (DTOServicio servicio : almacen.getServicios()) {
 
-                    if (servicio.getIdServicio()
-                            == cambio.getIdServicio()) {
-
-                        servicio.setSeleccionado(
-                                cambio.isSeleccionado());
-
+                    if (servicio.getIdServicio() == cambio.getIdServicio()) {
+                        servicio.setSeleccionado(cambio.isSeleccionado());
                         break;
                     }
                 }
@@ -177,12 +196,8 @@ public class PropuestaBO implements IPropuestaBO {
 
                 for (DTOEquipo equipo : consultarTodosLosEquipos()) {
 
-                    if (equipo.getIdEquipo()
-                            == cambio.getIdEquipo()) {
-
-                        equipo.setCantidadSeleccionada(
-                                cambio.getCantidadSeleccionada());
-
+                    if (equipo.getIdEquipo() == cambio.getIdEquipo()) {
+                        equipo.setCantidadSeleccionada(cambio.getCantidadSeleccionada());
                         break;
                     }
                 }
@@ -195,12 +210,8 @@ public class PropuestaBO implements IPropuestaBO {
 
                 for (DTOPersonal personal : almacen.getPersonal()) {
 
-                    if (personal.getIdEspecialidad()
-                            == cambio.getIdEspecialidad()) {
-
-                        personal.setCantidad(
-                                cambio.getCantidad());
-
+                    if (personal.getIdEspecialidad() == cambio.getIdEspecialidad()) {
+                        personal.setCantidad(cambio.getCantidad());
                         break;
                     }
                 }
@@ -210,12 +221,17 @@ public class PropuestaBO implements IPropuestaBO {
 
     // Métodos privados auxiliares.
 
+    /**
+     * Verifica si un evento existe en el almacén de datos.
+     *
+     * @param idEvento identificador del evento.
+     * @return true si el evento existe.
+     */
     private boolean existeEvento(int idEvento) {
 
         for (DTOEvento evento : almacen.getEventos()) {
 
             if (evento.getIdEvento() == idEvento) {
-
                 return true;
             }
         }
@@ -223,20 +239,22 @@ public class PropuestaBO implements IPropuestaBO {
         return false;
     }
 
+    /**
+     * Obtiene los equipos propios junto con los del proveedor externo.
+     *
+     * @return lista combinada de equipos.
+     * @throws IllegalStateException si un equipo externo comparte ID con uno propio.
+     */
     private List<DTOEquipo> consultarTodosLosEquipos() {
 
-        List<DTOEquipo> equipos =
-                new ArrayList<>(almacen.getEquipos());
+        List<DTOEquipo> equipos = new ArrayList<>(almacen.getEquipos());
 
         for (DTOEquipo externo : proveedorExterno.consultarEquipos()) {
 
-            if (equipos.stream().anyMatch(
-                    e -> e.getIdEquipo() == externo.getIdEquipo())) {
+            if (equipos.stream().anyMatch(e -> e.getIdEquipo() == externo.getIdEquipo())) {
 
                 throw new IllegalStateException(
-                        "ID de equipo duplicado entre inventario "
-                        + "propio y proveedor: "
-                        + externo.getIdEquipo());
+                        "ID de equipo duplicado entre inventario propio y proveedor: " + externo.getIdEquipo());
             }
 
             equipos.add(externo);
@@ -245,6 +263,12 @@ public class PropuestaBO implements IPropuestaBO {
         return equipos;
     }
 
+    /**
+     * Crea una copia de una propuesta, incluyendo una copia de su inventario.
+     *
+     * @param origen propuesta a copiar.
+     * @return la copia de la propuesta.
+     */
     private DTOPropuesta copiarPropuesta(DTOPropuesta origen) {
 
         DTOPropuesta copia = new DTOPropuesta();
@@ -257,12 +281,17 @@ public class PropuestaBO implements IPropuestaBO {
         copia.setComentarios(origen.getComentarios());
         copia.setEstadoFolio(origen.getEstadoFolio());
 
-        copia.setInventario(
-                copiarInventario(origen.getInventario()));
+        copia.setInventario(copiarInventario(origen.getInventario()));
 
         return copia;
     }
 
+    /**
+     * Crea una copia profunda de un inventario (servicios, equipos y personal).
+     *
+     * @param origen inventario a copiar.
+     * @return la copia del inventario, o regresa nulo si el origen es nulo.
+     */
     private DTOInventario copiarInventario(DTOInventario origen) {
 
         if (origen == null) {
@@ -277,13 +306,8 @@ public class PropuestaBO implements IPropuestaBO {
 
             for (DTOServicio servicio : origen.getServicios()) {
 
-                copia.getServicios().add(new DTOServicio(
-                        servicio.getIdServicio(),
-                        servicio.getNombre(),
-                        servicio.getDescripcion(),
-                        servicio.isSeleccionado(),
-                        servicio.getObservaciones()
-                ));
+                copia.getServicios().add(new DTOServicio(servicio.getIdServicio(), servicio.getNombre(),
+                        servicio.getDescripcion(), servicio.isSeleccionado(), servicio.getObservaciones()));
             }
         }
 
@@ -291,12 +315,8 @@ public class PropuestaBO implements IPropuestaBO {
 
             for (DTOEquipo equipo : origen.getEquipos()) {
 
-                copia.getEquipos().add(new DTOEquipo(
-                        equipo.getIdEquipo(),
-                        equipo.getNombre(),
-                        equipo.getDisponibilidad(),
-                        equipo.getCantidadSeleccionada()
-                ));
+                copia.getEquipos().add(new DTOEquipo(equipo.getIdEquipo(), equipo.getNombre(),
+                        equipo.getDisponibilidad(), equipo.getCantidadSeleccionada()));
             }
         }
 
@@ -304,14 +324,9 @@ public class PropuestaBO implements IPropuestaBO {
 
             for (DTOPersonal personal : origen.getPersonal()) {
 
-                copia.getPersonal().add(new DTOPersonal(
-                        personal.getIdEspecialidad(),
-                        personal.getEspecialidad(),
-                        personal.getCantidad(),
-                        personal.getHorasMontaje(),
-                        personal.getHorasOperacion(),
-                        personal.getHorasDesmontaje()
-                ));
+                copia.getPersonal().add(new DTOPersonal(personal.getIdEspecialidad(), personal.getEspecialidad(),
+                        personal.getCantidad(), personal.getHorasMontaje(), personal.getHorasOperacion(),
+                        personal.getHorasDesmontaje()));
             }
         }
 

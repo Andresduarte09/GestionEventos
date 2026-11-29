@@ -98,6 +98,7 @@ public class PanelResumen extends JPanel {
         sb.append("Evento: ").append(evento.getTipoEvento()).append(" - ").append(evento.getFechaEvento()).append("\n");
         sb.append("Ubicación: ").append(evento.getUbicacion()).append("\n");
         sb.append("Asistentes: ").append(evento.getNumAsistentes()).append("\n");
+        sb.append("Horario: ").append(evento.getHoraInicio()).append(" a ").append(evento.getHoraFin() == null ? "-" : evento.getHoraFin()).append("\n");
 
         // Recursos del evento
         sb.append("\nRecursos del Evento:\n");
