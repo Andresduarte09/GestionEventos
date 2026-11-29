@@ -287,11 +287,11 @@ public class ControlPresentacion {
 
     //---------------- CONFIGURACION DE PROPUESTAS - F3 ----------------
     public List<DTOServicio> consultarServiciosDisponibles() {
-        return gestorPropuesta.consultarServiciosDisponibles();
+        return gestorPropuesta.solicitarServicios();
     }
 
     public List<DTOEquipo> obtenerEquiposDisponibles() {
-        return gestorPropuesta.consultarEquiposPropios();
+        return gestorPropuesta.solicitarEquipos();
     }
 
     public List<DTOInventario> obtenerInventarioDisponible() {
@@ -299,15 +299,11 @@ public class ControlPresentacion {
     }
 
     public List<DTOPersonal> obtenerPersonalDisponible() {
-        return gestorPropuesta.obtenerPersonalDisponible();
+        return gestorPropuesta.solicitarPersonal();
     }
 
     public List<DTOEquipo> consultarEquiposExternos() {
         return gestorPropuesta.consultarEquiposExternos();
-    }
-
-    private List<DTOEquipo> consultarTodosLosEquipos() {
-        return gestorPropuesta.obtenerEquiposDisponibles();
     }
 
     public void iniciarConfigurarPropuesta() {
@@ -316,7 +312,7 @@ public class ControlPresentacion {
             return;
         }
         try {
-            gestorPropuesta.obtenerResumenSeleccion(evento.getIdEvento());
+            gestorPropuesta.obtenerResumen(evento.getIdEvento());
             if (configurarPropuesta == null || !configurarPropuesta.isDisplayable()) {
                 configurarPropuesta = new JFrameConfigurarPropuesta(this);
             }
@@ -350,8 +346,7 @@ public class ControlPresentacion {
     public void solicitarEquipos() {
         try {
             if (configurarPropuesta != null) {
-                configurarPropuesta.solicitarEquipos(
-                        consultarTodosLosEquipos());
+                configurarPropuesta.solicitarEquipos(obtenerEquiposDisponibles());
             }
             mostrarPanel(JFrameConfigurarPropuesta.PANEL_EQUIPO);
         } catch (IllegalStateException ex) {
@@ -389,7 +384,7 @@ public class ControlPresentacion {
             return;
         }
         try {
-            DTOInventario resumen = gestorPropuesta.obtenerResumenSeleccion(evento.getIdEvento());
+            DTOInventario resumen = gestorPropuesta.obtenerResumen(evento.getIdEvento());
             configurarPropuesta.solicitarResumen(cliente, evento, resumen.getServicios(), resumen.getEquipos(), resumen.getPersonal());
             mostrarPanel(JFrameConfigurarPropuesta.PANEL_RESUMEN);
         } catch (IllegalArgumentException | IllegalStateException ex) {

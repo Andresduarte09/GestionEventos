@@ -157,33 +157,6 @@ public class GestorPropuesta {
     }
 
     /**
-     * Consulta los servicios disponibles.
-     *
-     * @return lista de servicios.
-     */
-    public List<DTOServicio> consultarServiciosDisponibles() {
-        return solicitarServicios();
-    }
-
-    /**
-     * Obtiene los equipos disponibles.
-     *
-     * @return lista de equipos.
-     */
-    public List<DTOEquipo> obtenerEquiposDisponibles() {
-        return solicitarEquipos();
-    }
-
-    /**
-     * Obtiene el personal disponible.
-     *
-     * @return lista de personal.
-     */
-    public List<DTOPersonal> obtenerPersonalDisponible() {
-        return solicitarPersonal();
-    }
-
-    /**
      * Captura los recursos que están seleccionados actualmente: servicios marcados
      * y equipos y personal con cantidad mayor a cero.
      *
@@ -261,18 +234,7 @@ public class GestorPropuesta {
     public List<DTOEquipo> consultarEquiposExternos() {
         return new ArrayList<>(proveedorExterno.consultarEquipos());
     }
-
-    /**
-     * Obtiene el resumen de la selección de un evento.
-     *
-     * @param idEvento identificador del evento.
-     * @return inventario con los recursos seleccionados.
-     * @see #obtenerResumen(int)
-     */
-    public DTOInventario obtenerResumenSeleccion(int idEvento) {
-        return obtenerResumen(idEvento);
-    }
-
+    
     /**
      * Consulta los inventarios disponibles en el almacén de datos.
      *

@@ -4,16 +4,16 @@ import dto.DTOEquipo;
 import java.util.List;
 import subsistemaInfraestructura.BO.InfraestructuraBO;
 import subsistemaInfraestructura.cliente.ProveedorExternoHTTP;
-import subsistemaInfraestructura.control.GestorInfraestructura;
+import subsistemaInfraestructura.control.ControlInfraestructura;
 import subsistemaInfraestructura.dto.DTOEquipoProveedor;
 import subsistemaInfraestructura.dto.DTORecursoProveedor;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
 
 public class FachadaInfraestructura implements ISubsistemaInfraestructura {
-    private final GestorInfraestructura gestor;
+    private final ControlInfraestructura gestor;
 
     public FachadaInfraestructura(String urlBase) {
-        gestor = new GestorInfraestructura(new InfraestructuraBO(new ProveedorExternoHTTP(urlBase)));
+        gestor = new ControlInfraestructura(new InfraestructuraBO(new ProveedorExternoHTTP(urlBase)));
     }
 
     // Instancia compartida por los subsistemas de negocio.

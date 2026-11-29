@@ -12,7 +12,7 @@ import subsistemaInfraestructura.dto.DTOEquipoProveedor;
 import subsistemaInfraestructura.dto.DTORecursoProveedor;
 import subsistemaInfraestructura.interfaces.IInfraestructuraBO;
 
-public class GestorInfraestructura {
+public class ControlInfraestructura {
     private final IInfraestructuraBO bo;
     private final Map<Integer, DTOEquipo> equiposLocales = new LinkedHashMap<>();
     private List<DTOEquipoProveedor> equiposRemotos;
@@ -21,7 +21,7 @@ public class GestorInfraestructura {
     private long ultimaConsultaRecursos;
     private static final long VIGENCIA = Duration.ofSeconds(10).toNanos();
 
-    public GestorInfraestructura(IInfraestructuraBO bo) {
+    public ControlInfraestructura(IInfraestructuraBO bo) {
         this.bo = Objects.requireNonNull(bo);
     }
 
