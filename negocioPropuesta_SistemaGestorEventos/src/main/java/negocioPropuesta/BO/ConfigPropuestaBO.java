@@ -6,32 +6,31 @@ package negocioPropuesta.BO;
 
 import com.mycompany.persistencia.AlmacenDatos;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
+import subsistemaInfraestructura.excepciones.InfraestructuraException;
 import negocioPropuesta.interfaces.IConfigPropuestaBO;
 import dto.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
- * Implementación de la lógica de negocio para la configuración de propuestas.
- * Combina el inventario propio del almacén de datos con el del proveedor externo.
- * Se implementa como Singleton.
+ * Clase encargada de consultar los recursos disponibles y verificar
+ * su disponibilidad para la configuración de propuestas.
  *
  * @author Andre
  */
 public class ConfigPropuestaBO implements IConfigPropuestaBO {
 
-    /** Única instancia de la clase. */
     private static ConfigPropuestaBO instancia;
-
-    /** Almacén de datos con la información propia del sistema. */
     private final AlmacenDatos almacen;
-
-    /** Subsistema de infraestructura que provee equipos externos. */
     private final ISubsistemaInfraestructura proveedorExterno;
 
     /**
-     * @param almacen almacén de datos del sistema.
-     * @param proveedorExterno subsistema que provee equipos externos.
+     * Constructor privado de ConfigPropuestaBO.
+     *
+     * @param almacen Almacén de datos del sistema.
+     * @param proveedorExterno Subsistema de infraestructura.
      */
     private ConfigPropuestaBO(AlmacenDatos almacen, ISubsistemaInfraestructura proveedorExterno) {
         this.almacen = almacen;
@@ -39,143 +38,220 @@ public class ConfigPropuestaBO implements IConfigPropuestaBO {
     }
 
     /**
-     * Obtiene la instancia única de la clase, creándola si aún no existe.
+     * Obtiene la instancia única de ConfigPropuestaBO.
      *
-     * @param almacen almacén de datos del sistema.
-     * @param proveedorExterno subsistema que provee equipos externos.
-     * @return la instancia única de ConfigPropuestaBO singleton
+     * @param almacen Almacén de datos del sistema.
+     * @param proveedorExterno Subsistema de infraestructura.
+     * @return Instancia de ConfigPropuestaBO.
      */
     public static synchronized ConfigPropuestaBO getInstance(AlmacenDatos almacen, ISubsistemaInfraestructura proveedorExterno) {
-
         if (instancia == null) {
             instancia = new ConfigPropuestaBO(almacen, proveedorExterno);
         }
-
         return instancia;
     }
 
     /**
-     * Guarda el detalle de una solicitud.
+     * Consulta los servicios disponibles en el almacén.
      *
-     * @param detalle detalle de la solicitud a guardar.
-     * @return el detalle guardado, o nulo si el detalle recibido es nulo.
-     */
-    @Override
-    public DTODetalleSolicitud guardarDetalleSolicitud(DTODetalleSolicitud detalle) {
-
-        if (detalle == null) {
-            return null;
-        }
-
-        almacen.getDetallesSolicitud().add(detalle);
-
-        return detalle;
-    }
-
-    /**
-     * Consulta los detalles de solicitud asociados a un evento.
-     *
-     * @param idEvento identificador del evento.
-     * @return lista de detalles del evento; vacía si el evento no existe o no tiene detalles.
-     */
-    @Override
-    public List<DTODetalleSolicitud> consultarDetallesPorEvento(int idEvento) {
-
-        for (DTOEvento evento : almacen.getEventos()) {
-
-            if (evento.getIdEvento() == idEvento) {
-
-                if (evento.getDetallesSolicitud() == null) {
-                    return new ArrayList<>();
-                }
-
-                return new ArrayList<>(evento.getDetallesSolicitud());
-            }
-        }
-
-        return new ArrayList<>();
-    }
-
-    /**
-     * Consulta los servicios disponibles.
-     *
-     * @return lista de servicios.
+     * @return Lista de servicios disponibles.
      */
     @Override
     public List<DTOServicio> consultarServicios() {
-        return new ArrayList<>(almacen.getServicios());
+        List<DTOServicio> resultado = new ArrayList<>();
+
+        for (DTOServicio servicio : almacen.getServicios()) {
+            resultado.add(copiarServicio(servicio));
+        }
+        return resultado;
     }
 
     /**
-     * Consulta los equipos disponibles, tanto propios como de proveedores externos.
+     * Consulta los equipos internos y externos disponibles.
      *
-     * @return lista de equipos.
-     * @throws IllegalStateException si un equipo externo comparte ID con uno propio.
+     * @return Lista de equipos disponibles.
      */
     @Override
     public List<DTOEquipo> consultarEquipos() {
+        List<DTOEquipo> equipos = new ArrayList<>();
 
-        List<DTOEquipo> equipos = new ArrayList<>(almacen.getEquipos());
-
-        for (DTOEquipo externo : proveedorExterno.consultarEquipos()) {
-
-            if (equipos.stream().anyMatch(e -> e.getIdEquipo() == externo.getIdEquipo())) {
-
-                throw new IllegalStateException(
-                        "ID de equipo duplicado entre inventario propio y proveedor: " + externo.getIdEquipo());
-            }
-
-            equipos.add(externo);
+        for (DTOEquipo equipo : almacen.getEquipos()) {
+            equipos.add(copiarEquipo(equipo));
         }
-
+        equipos.addAll(consultarEquiposExternos());
         return equipos;
     }
 
     /**
-     * Consulta el personal disponible.
+     * Consulta los inventarios disponibles en el almacén.
      *
-     * @return lista de personal.
+     * @return Lista de inventarios disponibles.
      */
     @Override
-    public List<DTOPersonal> consultarPersonal() {
-        return new ArrayList<>(almacen.getPersonal());
+    public List<DTOInventario> consultarInventarios() {
+        List<DTOInventario> resultado = new ArrayList<>();
+
+        for (DTOInventario inventario : almacen.getInventario()) {
+            DTOInventario copia = new DTOInventario();
+            copia.setDisponibilidad(inventario.getDisponibilidad());
+
+            for (DTOEquipo equipo : inventario.getEquipos()) {
+                copia.getEquipos().add(copiarEquipo(equipo));
+            }
+
+            for (DTOServicio servicio : inventario.getServicios()) {
+                copia.getServicios().add(copiarServicio(servicio));
+            }
+
+            for (DTOPersonal personal : inventario.getPersonal()) {
+                copia.getPersonal().add(copiarPersonal(personal));
+            }
+
+            resultado.add(copia);
+        }
+        return resultado;
     }
 
     /**
-     * Verifica que los equipos de una selección estén disponibles en la cantidad solicitada.
+     * Consulta los equipos mediante el subsistema de infraestructura.
      *
-     * @param seleccion inventario con los recursos seleccionados.
-     * @return true si todos los equipos están disponibles y evidentemente false en caso contrario.
+     * @return Lista de equipos del proveedor externo.
+     * @throws IllegalStateException Si ocurre un error en la consulta o existen identificadores duplicados.
+     */
+    @Override
+    public List<DTOEquipo> consultarEquiposExternos() {
+        List<DTOEquipo> resultado = new ArrayList<>();
+        Set<Integer> ids = new HashSet<>();
+
+        for (DTOEquipo equipo : almacen.getEquipos()) {
+            ids.add(equipo.getIdEquipo());
+        }
+
+        try {
+            for (DTOEquipo externo : proveedorExterno.consultarEquipos()) {
+                if (!ids.add(externo.getIdEquipo())) {
+                    throw new IllegalStateException("ID de equipo duplicado: " + externo.getIdEquipo());
+                }
+                resultado.add(copiarEquipo(externo));
+            }
+        } catch (InfraestructuraException ex) {
+            throw new IllegalStateException("No fue posible consultar el proveedor externo: " + ex.getMessage(), ex);
+        }
+        return resultado;
+    }
+
+    /**
+     * Busca equipos externos cuyo nombre coincida con el texto recibido.
+     *
+     * @param texto Texto utilizado para realizar la búsqueda.
+     * @return Lista de equipos encontrados.
+     */
+    @Override
+    public List<DTOEquipo> buscarEquiposExternos(String texto) {
+        List<DTOEquipo> resultado = new ArrayList<>();
+        String filtro = texto == null ? "" : texto.trim().toLowerCase();
+
+        for (DTOEquipo equipo : consultarEquiposExternos()) {
+            if (equipo.getNombre() != null && equipo.getNombre().toLowerCase().contains(filtro)) {
+                resultado.add(equipo);
+            }
+        }
+        return resultado;
+    }
+
+    /**
+     * Consulta el personal operativo disponible.
+     *
+     * @return Lista de personal disponible.
+     */
+    @Override
+    public List<DTOPersonal> consultarPersonal() {
+        List<DTOPersonal> resultado = new ArrayList<>();
+
+        for (DTOPersonal personal : almacen.getPersonal()) {
+            resultado.add(copiarPersonal(personal));
+        }
+        return resultado;
+    }
+
+    /**
+     * Verifica la existencia y disponibilidad de los recursos seleccionados.
+     *
+     * @param seleccion Inventario con los recursos seleccionados.
+     * @return true si los recursos son válidos y están disponibles, false en caso contrario.
      */
     @Override
     public boolean verificarDisponibilidad(DTOInventario seleccion) {
-
         if (seleccion == null) {
             return false;
         }
 
-        List<DTOEquipo> equipos = consultarEquipos();
+        if (seleccion.getServicios() != null) {
+            Set<Integer> ids = new HashSet<>();
 
-        for (DTOEquipo solicitado : seleccion.getEquipos()) {
-
-            boolean disponible = false;
-
-            for (DTOEquipo equipo : equipos) {
-
-                if (equipo.getIdEquipo() == solicitado.getIdEquipo()) {
-
-                    disponible = solicitado.getCantidadSeleccionada() >= 0
-                            && solicitado.getCantidadSeleccionada() <= equipo.getDisponibilidad();
-
-                    break;
+            for (DTOServicio solicitado : seleccion.getServicios()) {
+                if (solicitado == null || !ids.add(solicitado.getIdServicio()) || consultarServicios().stream().noneMatch(s -> s.getIdServicio() == solicitado.getIdServicio())) {
+                    return false;
                 }
-            }
-
-            if (!disponible) {
-                return false;
             }
         }
 
+        if (seleccion.getEquipos() != null && !seleccion.getEquipos().isEmpty()) {
+            List<DTOEquipo> equipos = consultarEquipos();
+            Set<Integer> ids = new HashSet<>();
+
+            for (DTOEquipo solicitado : seleccion.getEquipos()) {
+                if (solicitado == null || !ids.add(solicitado.getIdEquipo()) || solicitado.getCantidadSeleccionada() < 0 || equipos.stream().noneMatch(e -> e.getIdEquipo() == solicitado.getIdEquipo() && e.getDisponibilidad() >= solicitado.getCantidadSeleccionada())) {
+                    return false;
+                }
+            }
+        }
+
+        if (seleccion.getPersonal() != null) {
+            Set<Integer> ids = new HashSet<>();
+
+            for (DTOPersonal solicitado : seleccion.getPersonal()) {
+                if (solicitado == null || !ids.add(solicitado.getIdEspecialidad()) || solicitado.getCantidad() < 0 || consultarPersonal().stream().noneMatch(p -> p.getIdEspecialidad() == solicitado.getIdEspecialidad())) {
+                    return false;
+                }
+            }
+        }
         return true;
+    }
+
+    /**
+     * Genera una copia de un equipo sin cantidades seleccionadas.
+     *
+     * @param equipo Equipo original.
+     * @return Copia del equipo.
+     */
+    private DTOEquipo copiarEquipo(DTOEquipo equipo) {
+        DTOEquipo copia = new DTOEquipo(equipo.getIdEquipo(), equipo.getNombre(), equipo.getDisponibilidad(), 0);
+        copia.setPrecioReferencia(equipo.getPrecioReferencia());
+        return copia;
+    }
+
+    /**
+     * Genera una copia de un servicio sin seleccionarlo.
+     *
+     * @param servicio Servicio original.
+     * @return Copia del servicio.
+     */
+    private DTOServicio copiarServicio(DTOServicio servicio) {
+        DTOServicio copia = new DTOServicio(servicio.getIdServicio(), servicio.getNombre(), servicio.getDescripcion(), false, servicio.getObservaciones());
+        copia.setPrecioReferencia(servicio.getPrecioReferencia());
+        return copia;
+    }
+
+    /**
+     * Genera una copia del personal sin cantidades seleccionadas.
+     *
+     * @param personal Personal original.
+     * @return Copia del personal.
+     */
+    private DTOPersonal copiarPersonal(DTOPersonal personal) {
+        DTOPersonal copia = new DTOPersonal(personal.getIdEspecialidad(), personal.getEspecialidad(), 0, personal.getHorasMontaje(), personal.getHorasOperacion(), personal.getHorasDesmontaje());
+        copia.setPrecioReferencia(personal.getPrecioReferencia());
+        return copia;
     }
 }

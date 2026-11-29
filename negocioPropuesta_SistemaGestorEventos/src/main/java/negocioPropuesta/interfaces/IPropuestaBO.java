@@ -8,42 +8,42 @@ import dto.DTOInventario;
 import dto.DTOPropuesta;
 
 /**
- * Contrato de la lógica de negocio para la gestión de propuestas.
- * Permite guardar y consultar propuestas, así como consultar y actualizar
- * la selección de recursos de un evento.
+ * Interfaz que define las operaciones para administrar propuestas
+ * y selecciones de recursos.
  *
  * @author Andre
  */
 public interface IPropuestaBO {
 
     /**
-     * Guarda una propuesta, asignándole identificador y folio si no los tiene.
+     * Guarda o actualiza una propuesta.
      *
-     * @param propuesta propuesta a guardar.
-     * @return copia de la propuesta guardada, o nulo si la propuesta recibida es nula.
+     * @param propuesta Propuesta que se desea guardar.
+     * @return Propuesta guardada.
      */
     DTOPropuesta guardar(DTOPropuesta propuesta);
 
     /**
-     * Consulta una propuesta por su identificador.
+     * Consulta una propuesta mediante su identificador.
      *
-     * @param idPropuesta identificador de la propuesta.
-     * @return copia de la propuesta, o nulo si no existe.
+     * @param idPropuesta Identificador de la propuesta.
+     * @return Propuesta encontrada o null si no existe.
      */
     DTOPropuesta consultar(int idPropuesta);
 
     /**
-     * Consulta los recursos seleccionados actualmente para un evento.
+     * Consulta los recursos seleccionados para un evento.
      *
-     * @param idEvento identificador del evento.
-     * @return inventario con los servicios, equipos y personal seleccionados.
+     * @param idEvento Identificador del evento.
+     * @return Inventario con los recursos seleccionados.
      */
     DTOInventario consultarSeleccion(int idEvento);
 
     /**
-     * Actualiza la selección de recursos con los cambios recibidos.
+     * Actualiza los recursos seleccionados para un evento.
      *
-     * @param cambios inventario con los cambios a aplicar.
+     * @param idEvento Identificador del evento.
+     * @param cambios Inventario con los cambios que se aplicarán.
      */
-    void actualizarSeleccion(DTOInventario cambios);
+    void actualizarSeleccion(int idEvento, DTOInventario cambios);
 }

@@ -303,7 +303,7 @@ public class ControlPresentacion {
     }
 
     public List<DTOEquipo> consultarEquiposExternos() {
-        return gestorPropuesta.consultarEquiposExternos();
+        return subsistemaPropuesta.consultarEquiposExternos();
     }
 
     public void iniciarConfigurarPropuesta() {
@@ -472,21 +472,39 @@ public class ControlPresentacion {
     }
 
     //---------------- ENVIO HACIA COTIZACION - F3 ----------------
+    /**
+    * Envía la propuesta y continúa hacia el flujo de cotización.
+    *
+    * @param horarioMontaje Horario de inicio del montaje.
+    * @param horarioDesmontaje Horario de finalización del desmontaje.
+    * @param comentarios Comentarios adicionales de la propuesta.
+    * @return true si se generó la cotización correctamente.
+    */
     public boolean enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios) {
         try {
-            DTOPropuesta guardada = subsistemaPropuesta.enviarPropuestaHaciaCotizacion(horarioMontaje, horarioDesmontaje, comentarios);
-            if (guardada == null || guardada.getIdPropuesta() <= 0) {
-                JOptionPane.showMessageDialog(null, "No se pudo guardar la propuesta.");
-                return false;
+            DTOCotizacion pendiente = subsistemaPropuesta.enviarPropuestaHaciaCotizacion(horarioMontaje, horarioDesmontaje, comentarios);
+
+            if (pendiente == null || pendiente.getIdPropuesta() <= 0) {
+                throw new IllegalStateException("No se pudo guardar la propuesta.");
             }
+
+            DTOPropuesta guardada = subsistemaPropuesta.consultarPropuesta(pendiente.getIdPropuesta());
+
+            if (guardada == null) {
+                throw new IllegalStateException("No se encontró la propuesta.");
+            }
+
             propuestaActual = guardada;
             cotizacion = null;
             versionCotizacion = null;
             horarioMontajePropuesta = convertirHorario(guardada.getHorarioMontaje());
             horarioDesmontajePropuesta = convertirHorario(guardada.getHorarioDesmontaje());
             comentariosPropuesta = guardada.getComentarios();
+
             iniciarResumenCotizacion();
+
             return cotizacion != null && versionCotizacion != null;
+
         } catch (IllegalArgumentException | IllegalStateException | DateTimeParseException ex) {
             JOptionPane.showMessageDialog(null, ex.getMessage());
             return false;

@@ -3,206 +3,174 @@ package negocioPropuesta.fachada;
 import negocioPropuesta.control.GestorPropuesta;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 import dto.*;
+import java.util.List;
 
 /**
- * Fachada del subsistema de propuestas. Implementa {@link ISubsistemaPropuesta}
- * delegando la lógica en {@link GestorPropuesta}.
+ * Fachada encargada de proporcionar acceso a las operaciones del
+ * subsistema de propuestas, delegando su ejecución al gestor.
  *
  * @author Andre
  */
 public class FachadaPropuesta implements ISubsistemaPropuesta {
 
-    /** Gestor que coordina la lógica de las propuestas. */
     private final GestorPropuesta gestor;
 
     /**
-     * Crea la fachada con el gestor indicado.
+     * Constructor de la fachada de propuestas.
      *
-     * @param gestor gestor de propuestas al que se delega la lógica.
+     * @param gestor Gestor encargado de coordinar las operaciones del subsistema.
      */
     public FachadaPropuesta(GestorPropuesta gestor) {
         this.gestor = gestor;
     }
 
     /**
-     * Marca o desmarca un servicio como seleccionado.
+     * Obtiene el resumen de los recursos seleccionados para un evento.
      *
-     * @param idServicio identificador del servicio.
-     * @param seleccionado es true para seleccionarlo y falso para quitarlo.
+     * @param idEvento Identificador del evento.
+     * @return Inventario con los recursos seleccionados.
+     */
+    @Override
+    public DTOInventario obtenerResumen(int idEvento) {
+        return gestor.obtenerResumen(idEvento);
+    }
+
+    /**
+     * Solicita los servicios disponibles.
+     *
+     * @return Lista de servicios disponibles.
+     */
+    @Override
+    public List<DTOServicio> solicitarServicios() {
+        return gestor.solicitarServicios();
+    }
+
+    /**
+     * Solicita los equipos internos y externos disponibles.
+     *
+     * @return Lista de equipos disponibles.
+     */
+    @Override
+    public List<DTOEquipo> solicitarEquipos() {
+        return gestor.solicitarEquipos();
+    }
+
+    /**
+     * Solicita el personal operativo disponible.
+     *
+     * @return Lista de personal disponible.
+     */
+    @Override
+    public List<DTOPersonal> solicitarPersonal() {
+        return gestor.solicitarPersonal();
+    }
+
+    /**
+     * Actualiza el estado de selección de un servicio.
+     *
+     * @param idServicio Identificador del servicio.
+     * @param seleccionado Estado de selección del servicio.
      */
     @Override
     public void seleccionarServicios(int idServicio, boolean seleccionado) {
-
-        for (DTOServicio servicio : gestor.solicitarServicios()) {
-
-            if (servicio.getIdServicio() == idServicio) {
-                servicio.setSeleccionado(seleccionado);
-                return;
-            }
-        }
+        gestor.seleccionarServicios(idServicio, seleccionado);
     }
 
     /**
-     * Selecciona la cantidad indicada de un equipo.
+     * Actualiza la cantidad seleccionada de un equipo.
      *
-     * @param idEquipo identificador del equipo.
-     * @param cantidad cantidad a seleccionar.
-     * @return true si se pudo seleccionar y false si la cantidad es inválida,
-     *         excede la disponibilidad o el equipo no existe.
+     * @param idEquipo Identificador del equipo.
+     * @param cantidad Cantidad solicitada.
+     * @return true si se actualizó la selección, false en caso contrario.
      */
     @Override
     public boolean seleccionarEquipos(int idEquipo, int cantidad) {
-
-        if (cantidad < 0) {
-            return false;
-        }
-
-        for (DTOEquipo equipo : gestor.solicitarEquipos()) {
-
-            if (equipo.getIdEquipo() == idEquipo) {
-
-                if (cantidad > equipo.getDisponibilidad()) {
-                    return false;
-                }
-
-                equipo.setCantidadSeleccionada(cantidad);
-
-                return true;
-            }
-        }
-
-        return false;
+        return gestor.seleccionarEquipos(idEquipo, cantidad);
     }
 
     /**
-     * Selecciona la cantidad indicada de personal de una especialidad.
+     * Actualiza la cantidad seleccionada de personal.
      *
-     * @param idPersonal identificador de la especialidad del personal.
-     * @param cantidad cantidad a seleccionar.
-     * @return true si se pudo seleccionar o false si la cantidad es inválida
-     *         o la especialidad no existe.
+     * @param idPersonal Identificador de la especialidad.
+     * @param cantidad Cantidad de personal solicitada.
+     * @return true si se actualizó la selección, false en caso contrario.
      */
     @Override
     public boolean seleccionarPersonal(int idPersonal, int cantidad) {
-
-        if (cantidad < 0) {
-            return false;
-        }
-
-        for (DTOPersonal personal : gestor.solicitarPersonal()) {
-
-            if (personal.getIdEspecialidad() == idPersonal) {
-                personal.setCantidad(cantidad);
-                return true;
-            }
-        }
-
-        return false;
+        return gestor.seleccionarPersonal(idPersonal, cantidad);
     }
 
     /**
-     * Verifica que haya al menos un servicio seleccionado.
+     * Verifica si existen servicios seleccionados.
      *
-     * @return true si hay algún servicio seleccionado.
+     * @return true si existen servicios seleccionados, false en caso contrario.
      */
     @Override
     public boolean verificarSeleccionServicios() {
-
-        for (DTOServicio servicio : gestor.solicitarServicios()) {
-
-            if (servicio.isSeleccionado()) {
-                return true;
-            }
-        }
-
-        return false;
+        return gestor.verificarSeleccionServicios();
     }
 
     /**
-     * Verifica que haya al menos un equipo seleccionado.
+     * Verifica si existen equipos seleccionados.
      *
-     * @return true si hay algún equipo con cantidad seleccionada mayor a cero.
+     * @return true si existen equipos seleccionados, false en caso contrario.
      */
     @Override
     public boolean verificarSeleccionEquipo() {
-
-        for (DTOEquipo equipo : gestor.solicitarEquipos()) {
-
-            if (equipo.getCantidadSeleccionada() > 0) {
-                return true;
-            }
-        }
-
-        return false;
+        return gestor.verificarSeleccionEquipo();
     }
 
     /**
-     * Verifica que haya al menos un elemento de personal seleccionado.
+     * Verifica si existe personal seleccionado.
      *
-     * @return true si hay personal con cantidad mayor a cero.
+     * @return true si existe personal seleccionado, false en caso contrario.
      */
     @Override
     public boolean verificarSeleccionPersonal() {
-
-        for (DTOPersonal personal : gestor.solicitarPersonal()) {
-
-            if (personal.getCantidad() > 0) {
-                return true;
-            }
-        }
-
-        return false;
+        return gestor.verificarSeleccionPersonal();
     }
 
     /**
-     * Valida que la cantidad solicitada de un equipo sea positiva y no exceda su disponibilidad.
+     * Valida la cantidad solicitada de un equipo.
      *
-     * @param idEquipo identificador del equipo.
-     * @param cantidad cantidad solicitada.
-     * @return true si la cantidad es válida.
+     * @param idEquipo Identificador del equipo.
+     * @param cantidad Cantidad solicitada.
+     * @return true si la cantidad es válida y está disponible.
      */
     @Override
     public boolean validarCantidadEquipo(int idEquipo, int cantidad) {
-
-        if (cantidad <= 0) {
-            return false;
-        }
-
-        for (DTOEquipo equipo : gestor.solicitarEquipos()) {
-
-            if (equipo.getIdEquipo() == idEquipo) {
-                return cantidad <= equipo.getDisponibilidad();
-            }
-        }
-
-        return false;
+        return gestor.validarCantidadEquipo(idEquipo, cantidad);
     }
 
     /**
-     * Valida los horarios y la disponibilidad del local, y guarda la propuesta para cotización.
+    * Envía la propuesta para su posterior cotización.
+    *
+    * @param horarioMontaje Horario de inicio del montaje.
+    * @param horarioDesmontaje Horario de finalización del desmontaje.
+    * @param comentarios Comentarios adicionales.
+    * @return Cotización pendiente de cálculo.
+    */
+    @Override
+    public DTOCotizacion enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios) {
+        return gestor.enviarPropuestaHaciaCotizacion(horarioMontaje, horarioDesmontaje, comentarios);
+    }
+
+    /**
+     * Actualiza los recursos seleccionados de la propuesta actual.
      *
-     * @param horarioMontaje hora de montaje en formato HH:mm.
-     * @param horarioDesmontaje hora de desmontaje en formato HH:mm.
-     * @param comentarios comentarios adicionales de la propuesta.
-     * @return la propuesta guardada.
+     * @param cambios Inventario con los cambios solicitados.
+     * @return Propuesta temporal actualizada.
      */
     @Override
-    public DTOPropuesta enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios) {
-
-        gestor.validarHorario(horarioMontaje, horarioDesmontaje);
-
-        if (!gestor.verificarDisponibilidadLocal(gestor.getIdEventoActual())) {
-            throw new IllegalStateException("El local no está disponible.");
-        }
-
-        return gestor.guardarPropuestaActual(null, horarioMontaje, horarioDesmontaje, comentarios);
+    public DTOPropuesta actualizarPropuesta(DTOInventario cambios) {
+        return gestor.actualizarPropuesta(cambios);
     }
 
     /**
-     * Consulta una propuesta por su identificador.
+     * Consulta una propuesta mediante su identificador.
      *
-     * @param idPropuesta identificador de la propuesta.
-     * @return la propuesta, o nulo si no existe.
+     * @param idPropuesta Identificador de la propuesta.
+     * @return Propuesta encontrada o null si no existe.
      */
     @Override
     public DTOPropuesta consultarPropuesta(int idPropuesta) {
@@ -210,13 +178,44 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     }
 
     /**
-     * Consulta los recursos incluidos en una propuesta.
+     * Consulta los recursos asociados a una propuesta.
      *
-     * @param idPropuesta identificador de la propuesta.
-     * @return inventario de la propuesta, o nulo si la propuesta no existe.
+     * @param idPropuesta Identificador de la propuesta.
+     * @return Inventario de la propuesta o null si no existe.
      */
     @Override
     public DTOInventario consultarRecursosPropuesta(int idPropuesta) {
         return gestor.consultarRecursosPropuesta(idPropuesta);
+    }
+
+    /**
+     * Consulta los inventarios disponibles.
+     *
+     * @return Lista de inventarios disponibles.
+     */
+    @Override
+    public List<DTOInventario> consultarInventariosDisponibles() {
+        return gestor.consultarInventariosDisponibles();
+    }
+
+    /**
+     * Consulta los equipos del proveedor externo.
+     *
+     * @return Lista de equipos externos.
+     */
+    @Override
+    public List<DTOEquipo> consultarEquiposExternos() {
+        return gestor.consultarEquiposExternos();
+    }
+
+    /**
+     * Busca equipos del proveedor externo mediante su nombre.
+     *
+     * @param texto Texto utilizado para realizar la búsqueda.
+     * @return Lista de equipos encontrados.
+     */
+    @Override
+    public List<DTOEquipo> buscarEquiposExternos(String texto) {
+        return gestor.buscarEquiposExternos(texto);
     }
 }

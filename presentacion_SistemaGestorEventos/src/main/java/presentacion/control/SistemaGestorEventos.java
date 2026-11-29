@@ -5,6 +5,8 @@
 package presentacion.control;
 
 import com.mycompany.persistencia.AlmacenDatos;
+import negocioEvento.BO.EventoBO;
+import negocioEvento.BO.ReservaBO;
 import subsistemaInfraestructura.fachada.FachadaInfraestructura;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
 import negocioPropuesta.BO.ConfigPropuestaBO;
@@ -22,7 +24,7 @@ public class SistemaGestorEventos {
 
             ISubsistemaInfraestructura proveedor = FachadaInfraestructura.getInstance();
 
-            GestorPropuesta gestorPropuesta = new GestorPropuesta(ConfigPropuestaBO.getInstance(almacen, proveedor),PropuestaBO.getInstance(almacen, proveedor),almacen, proveedor);
+            GestorPropuesta gestorPropuesta = new GestorPropuesta(ConfigPropuestaBO.getInstance(almacen, proveedor), PropuestaBO.getInstance(almacen), new EventoBO(almacen), new ReservaBO(almacen));
 
             ISubsistemaPropuesta propuesta = new FachadaPropuesta(gestorPropuesta);
 

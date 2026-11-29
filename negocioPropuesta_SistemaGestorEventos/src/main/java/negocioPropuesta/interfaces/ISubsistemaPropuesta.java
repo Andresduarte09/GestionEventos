@@ -5,97 +5,158 @@
 package negocioPropuesta.interfaces;
 
 import dto.DTOPropuesta;
+import dto.DTOCotizacion;
+import dto.DTOEquipo;
 import dto.DTOInventario;
+import dto.DTOPersonal;
+import dto.DTOServicio;
+import java.util.List;
 
 /**
- * Interfaz pública del subsistema de propuestas. Expone las operaciones para
- * seleccionar recursos, validar la selección y enviar la propuesta a cotización.
+ * Interfaz que establece las operaciones públicas del subsistema
+ * de configuración de propuestas.
  *
  * @author Andre
  */
 public interface ISubsistemaPropuesta {
 
     /**
-     * Marca o desmarca un servicio como seleccionado.
+     * Obtiene el resumen de los recursos seleccionados para un evento.
      *
-     * @param idServicio identificador del servicio.
-     * @param seleccionado true para seleccionarlo y falso para quitarlo.
+     * @param idEvento Identificador del evento.
+     * @return Inventario con los recursos seleccionados.
+     */
+    DTOInventario obtenerResumen(int idEvento);
+
+    /**
+     * Solicita los servicios disponibles.
+     *
+     * @return Lista de servicios.
+     */
+    List<DTOServicio> solicitarServicios();
+
+    /**
+     * Solicita los equipos disponibles.
+     *
+     * @return Lista de equipos.
+     */
+    List<DTOEquipo> solicitarEquipos();
+
+    /**
+     * Solicita el personal operativo disponible.
+     *
+     * @return Lista de personal.
+     */
+    List<DTOPersonal> solicitarPersonal();
+
+    /**
+     * Consulta los inventarios disponibles.
+     *
+     * @return Lista de inventarios.
+     */
+    List<DTOInventario> consultarInventariosDisponibles();
+
+    /**
+     * Consulta los equipos del proveedor externo.
+     *
+     * @return Lista de equipos externos.
+     */
+    List<DTOEquipo> consultarEquiposExternos();
+
+    /**
+     * Busca equipos del proveedor externo.
+     *
+     * @param texto Texto utilizado para realizar la búsqueda.
+     * @return Lista de equipos encontrados.
+     */
+    List<DTOEquipo> buscarEquiposExternos(String texto);
+
+    /**
+     * Selecciona o deselecciona un servicio.
+     *
+     * @param idServicio Identificador del servicio.
+     * @param seleccionado Estado de selección del servicio.
      */
     void seleccionarServicios(int idServicio, boolean seleccionado);
 
     /**
-     * Selecciona la cantidad indicada de un equipo.
+     * Actualiza la cantidad seleccionada de un equipo.
      *
-     * @param idEquipo identificador del equipo.
-     * @param cantidad cantidad a seleccionar.
-     * @return true si se pudo seleccionar o false si la cantidad es inválida,
-     *         excede la disponibilidad o el equipo no existe.
+     * @param idEquipo Identificador del equipo.
+     * @param cantidad Cantidad que se desea seleccionar.
+     * @return true si se actualizó la selección, false en caso contrario.
      */
     boolean seleccionarEquipos(int idEquipo, int cantidad);
 
     /**
-     * Selecciona la cantidad indicada de personal de una especialidad.
+     * Actualiza la cantidad seleccionada de personal.
      *
-     * @param idPersonal identificador de la especialidad del personal.
-     * @param cantidad cantidad a seleccionar.
-     * @return true si se pudo seleccionar y false si la cantidad es inválida
-     *         o la especialidad no existe.
+     * @param idPersonal Identificador de la especialidad.
+     * @param cantidad Cantidad de personal solicitada.
+     * @return true si se actualizó la selección, false en caso contrario.
      */
     boolean seleccionarPersonal(int idPersonal, int cantidad);
 
     /**
-     * Verifica que haya al menos un servicio seleccionado.
+     * Verifica si existen servicios seleccionados.
      *
-     * @return true si hay algún servicio seleccionado.
+     * @return true si existen servicios seleccionados, false en caso contrario.
      */
     boolean verificarSeleccionServicios();
 
     /**
-     * Verifica que haya al menos un equipo seleccionado.
+     * Verifica si existen equipos seleccionados.
      *
-     * @return {@code true} si hay algún equipo con cantidad seleccionada mayor a cero.
+     * @return true si existen equipos seleccionados, false en caso contrario.
      */
     boolean verificarSeleccionEquipo();
 
     /**
-     * Verifica que haya al menos un elemento de personal seleccionado.
+     * Verifica si existe personal seleccionado.
      *
-     * @return true si hay personal con cantidad mayor a cero.
+     * @return true si existe personal seleccionado, false en caso contrario.
      */
     boolean verificarSeleccionPersonal();
 
     /**
-     * Valida que la cantidad solicitada de un equipo sea positiva y no exceda su disponibilidad.
+     * Valida la cantidad solicitada de un equipo.
      *
-     * @param idEquipo identificador del equipo.
-     * @param cantidad cantidad solicitada.
-     * @return true si la cantidad es válida.
+     * @param idEquipo Identificador del equipo.
+     * @param cantidad Cantidad solicitada.
+     * @return true si la cantidad es válida y está disponible.
      */
     boolean validarCantidadEquipo(int idEquipo, int cantidad);
 
     /**
-     * Valida los horarios y la disponibilidad del local, y guarda la propuesta para cotización.
+    * Envía la propuesta para su posterior cotización.
+    *
+    * @param horarioMontaje Horario de inicio del montaje.
+    * @param horarioDesmontaje Horario de finalización del desmontaje.
+    * @param comentarios Comentarios adicionales.
+    * @return Cotización pendiente de cálculo.
+    */
+   DTOCotizacion enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios);
+    /**
+     * Actualiza los recursos de la propuesta actual.
      *
-     * @param horarioMontaje hora de montaje en formato HH:mm.
-     * @param horarioDesmontaje hora de desmontaje en formato HH:mm.
-     * @param comentarios comentarios adicionales de la propuesta.
-     * @return la propuesta guardada.
+     * @param cambios Inventario con los cambios solicitados.
+     * @return Propuesta actualizada.
      */
-    DTOPropuesta enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios);
+    DTOPropuesta actualizarPropuesta(DTOInventario cambios);
 
     /**
-     * Consulta una propuesta por su identificador.
+     * Consulta una propuesta mediante su identificador.
      *
-     * @param idPropuesta identificador de la propuesta.
-     * @return la propuesta, o nulo si no existe.
+     * @param idPropuesta Identificador de la propuesta.
+     * @return Propuesta encontrada o null si no existe.
      */
     DTOPropuesta consultarPropuesta(int idPropuesta);
 
     /**
-     * Consulta los recursos incluidos en una propuesta.
+     * Consulta los recursos asociados a una propuesta.
      *
-     * @param idPropuesta identificador de la propuesta.
-     * @return inventario de la propuesta, o nulo si la propuesta no existe.
+     * @param idPropuesta Identificador de la propuesta.
+     * @return Inventario de la propuesta o null si no existe.
      */
     DTOInventario consultarRecursosPropuesta(int idPropuesta);
 }
