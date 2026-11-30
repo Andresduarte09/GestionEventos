@@ -20,15 +20,9 @@ public class SistemaGestorEventos {
     public static void main(String[] args) {
 
         java.awt.EventQueue.invokeLater(() -> {
-            AlmacenDatos almacen = AlmacenDatos.getInstance();
+            ISubsistemaPropuesta propuesta = new FachadaPropuesta();
 
-            ISubsistemaInfraestructura proveedor = FachadaInfraestructura.getInstance();
-
-            GestorPropuesta gestorPropuesta = new GestorPropuesta(ConfigPropuestaBO.getInstance(almacen, proveedor), PropuestaBO.getInstance(almacen), new EventoBO(almacen), new ReservaBO(almacen));
-
-            ISubsistemaPropuesta propuesta = new FachadaPropuesta(gestorPropuesta);
-
-            ControlPresentacion control = new ControlPresentacion();
+            ControlPresentacion control = new ControlPresentacion(propuesta);
 
             control.iniciarSesion();
         });

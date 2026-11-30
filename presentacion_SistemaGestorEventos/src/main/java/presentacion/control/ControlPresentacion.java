@@ -17,6 +17,7 @@ import negocioCotizacion.fachada.FachadaCotizacion;
 import negocioCotizacion.interfaces.ISubsistemaCotizacion;
 import negocioOrden.fachada.FachadaOrden;
 import negocioOrden.interfaces.ISubsistemaOrden;
+import negocioPropuesta.fachada.FachadaPropuesta;
 
 /**
  * Control de navegación y comunicación entre las pantallas y los subsistemas.
@@ -46,9 +47,9 @@ public class ControlPresentacion {
     private DTOCliente cliente;
     private DTOEvento evento;
 
-    public ControlPresentacion() {
+    public ControlPresentacion(ISubsistemaPropuesta propuesta) {
         this.subsistemaEvento = new FachadaEvento();
-        this.subsistemaPropuesta = java.util.Objects.requireNonNull(subsistemaPropuesta);
+        this.subsistemaPropuesta = new FachadaPropuesta();
         this.subsistemaCotizacion = new FachadaCotizacion(this.subsistemaPropuesta);
         this.subsistemaOrden = new FachadaOrden(this.subsistemaCotizacion);
     }
