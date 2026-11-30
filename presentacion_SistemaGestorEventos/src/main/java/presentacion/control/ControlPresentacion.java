@@ -32,10 +32,11 @@ public class ControlPresentacion {
     private final GestorPropuesta gestorPropuesta;
     private ISubsistemaCotizacion subsistemaCotizacion;
     private ISubsistemaOrden subsistemaOrden;
-    private AlmacenDatos almacen;
+    
     private JFrameRecursosEvento recursosFrmEvento;
     private JFrameConfigurarPropuesta configurarPropuesta;
     private JFrameResumenCotizacion resumenCotizacion;
+    
     private DTOCotizacion cotizacion;
     private DTOPropuesta propuestaActual;
     private DTOVersionCotizacion versionCotizacion;
@@ -49,7 +50,6 @@ public class ControlPresentacion {
     private DTOEvento evento;
 
     public ControlPresentacion(ISubsistemaPropuesta subsistemaPropuesta, GestorPropuesta gestorPropuesta, AlmacenDatos almacen) {
-        this.almacen = almacen;
         this.subsistemaEvento = new FachadaEvento();
         this.subsistemaPropuesta = java.util.Objects.requireNonNull(subsistemaPropuesta);
         this.gestorPropuesta = java.util.Objects.requireNonNull(gestorPropuesta);
@@ -148,20 +148,11 @@ public class ControlPresentacion {
 
     public boolean procesarDatosEvento(String tipoEvento, String ubicacion, LocalDate fecha, LocalTime hora, String asistentesTexto) {
         StringBuilder errores = new StringBuilder();
-        if (!Validaciones.textoValido(tipoEvento)) {
-            errores.append("Selecciona un tipo de evento.\n");
-        }
-        if (!Validaciones.textoValido(ubicacion)) {
-            errores.append("Selecciona una ubicación.\n");
-        }
-        if (!Validaciones.fechaValida(fecha)) {
-            errores.append("Selecciona una fecha.\n");
-        }
-        if (!Validaciones.horaValida(hora)) {
-            errores.append("Selecciona un horario.\n");
-        }
-        if (!Validaciones.esEnteroPositivo(asistentesTexto)) {
-            errores.append("El número de asistentes debe ser un entero positivo.\n");
+        String error = Validaciones.validarDatosEvento(tipoEvento, ubicacion, fecha, hora, asistentesTexto);
+        if (error != null) {
+             JOptionPane.showMessageDialog(null, error, "Datos inválidos",
+             JOptionPane.WARNING_MESSAGE);
+             return false;
         }
         if (errores.length() > 0) {
             JOptionPane.showMessageDialog(null, errores.toString(), "Datos invalidos", JOptionPane.WARNING_MESSAGE);
@@ -860,7 +851,7 @@ public class ControlPresentacion {
     public void cancelarEventoGuardandoRegistro() {
         if (evento != null) {
             evento.setEstadoAtencion("Cancelado");
-            subsistemaEvento.registrarDatosEvento(evento);
+            subsistemaEvento.actualizarEvento(evento);
         }
         if (cliente != null && subsistemaEvento.ingresarTelefono(cliente.getTelefono()) == null) {
             subsistemaEvento.registrarCliente(cliente);

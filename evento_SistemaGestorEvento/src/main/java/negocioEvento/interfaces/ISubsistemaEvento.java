@@ -21,6 +21,7 @@ public interface ISubsistemaEvento {
     public DTOCliente ingresarTelefono(String telefono);
     public DTOCliente registrarCliente(DTOCliente datos);
     public DTOEvento registrarDatosEvento(DTOEvento datos);
+    public DTOEvento actualizarEvento(DTOEvento evento);
     public DTOEvento consultarInformacionEvento(int idEvento);
     public DTOLevantamiento registrarLevantamiento(DTOLevantamiento datos);
     public List<DTORecurso> obtenerCatalogoRecursos();

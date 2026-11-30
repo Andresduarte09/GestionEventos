@@ -1,4 +1,3 @@
-
 package presentacion.paneles;
 
 import presentacion.control.ControlPresentacion;

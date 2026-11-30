@@ -36,7 +36,12 @@ public class FachadaEvento implements ISubsistemaEvento {
     public DTOEvento registrarDatosEvento(DTOEvento datos) {
         return gestor.crearEvento(datos);
     }
-
+    
+    @Override
+    public DTOEvento actualizarEvento(DTOEvento evento) {
+        return gestor.actualizarEvento(evento);
+    }
+    
     @Override
     public DTOEvento consultarInformacionEvento(int idEvento) {
         return gestor.consultarEvento(idEvento);

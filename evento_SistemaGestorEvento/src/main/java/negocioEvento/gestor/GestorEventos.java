@@ -86,7 +86,28 @@ public class GestorEventos {
     public DTOEvento consultarEvento(int idEvento) {
         return iEventoBO.consultar(idEvento);
     }
+    
+    public DTOEvento actualizarEvento(DTOEvento evento) {
+        if (evento == null) {
+            throw new IllegalArgumentException("El evento no puede ser nulo.");
+        }
 
+        if (evento.getIdEvento() <= 0) {
+            throw new IllegalArgumentException("El evento no tiene un ID válido.");
+        }
+
+        DTOEvento existente = iEventoBO.consultar(evento.getIdEvento());
+
+        if (existente == null) {
+            throw new IllegalStateException(
+                "No existe el evento con ID " + evento.getIdEvento()
+            );
+        }
+
+        iEventoBO.actualizar(evento);
+        return iEventoBO.consultar(evento.getIdEvento());
+    }
+    
     public DTORecurso obtenerRecurso(int idRecurso) {
         return iRecursoBO.consultarRecurso(idRecurso);
     }
