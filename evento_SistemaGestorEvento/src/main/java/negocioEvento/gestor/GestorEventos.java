@@ -193,7 +193,7 @@ public class GestorEventos {
 
     public List<DTOLocalEvento> obtenerLocalesDisponibles(DTOEvento evento, String tipoLocal) {
 
-        if (evento == null || tipoLocal == null) {
+        if (evento == null || tipoLocal == null || evento.getHoraInicio() == null || evento.getHoraFin() == null) {
             return new ArrayList<>();
         }
 
@@ -201,65 +201,80 @@ public class GestorEventos {
 
         List<DTOReserva> reservasDelDia = iReservaBO.consultar(evento.getFechaEvento());
 
-        return crearListaLocalEventos(localesCandidatos, reservasDelDia);
+        return crearListaLocalEventos(localesCandidatos, reservasDelDia, evento);
     }
 
-    private List<DTOLocalEvento> crearListaLocalEventos(List<DTOLocalEvento> localesCandidatos, List<DTOReserva> reservasDelDia) {
-
-        List<DTOLocalEvento> listaFinal = new ArrayList<>();
-
+    private List<DTOLocalEvento> crearListaLocalEventos(List<DTOLocalEvento> localesCandidatos, List<DTOReserva> reservas, DTOEvento evento) {
+        List<DTOLocalEvento> disponibles = new ArrayList<>();
         for (DTOLocalEvento local : localesCandidatos) {
-
-            boolean estaOcupado = false;
-
-            for (DTOReserva reserva : reservasDelDia) {
-
+            boolean ocupado = false;
+            for (DTOReserva reserva : reservas) {
                 if (reserva.getIdLocalEvento()
-                        == local.getIdLocalEvento()) {
+                        != local.getIdLocalEvento()) {
+                    continue;
+                }
 
-                    estaOcupado = true;
+                if (reserva.getIdEvento() == evento.getIdEvento()) {
+                    continue;
+                }
+
+                if (reserva.getFecha() == null
+                        || !reserva.getFecha().equals(evento.getFechaEvento())) {
+                    continue;
+                }
+
+                boolean chocan =
+                        evento.getHoraInicio().isBefore(reserva.getHoraFin())
+                        && evento.getHoraFin().isAfter(reserva.getHoraInicio());
+
+                if (chocan) {
+                    ocupado = true;
                     break;
                 }
             }
-
-            if (!estaOcupado) {
-                listaFinal.add(local);
+            if (!ocupado) {
+                disponibles.add(local);
             }
         }
-
-        return listaFinal;
+        return disponibles;
     }
 
     /**
      * Guarda el local seleccionado en el evento.
      */
     public DTOEvento seleccionarLocal(int idEvento, int idLocalEvento) {
-
         DTOEvento evento = iEventoBO.consultar(idEvento);
 
         if (evento == null) {
-
-            throw new IllegalArgumentException(
-                    "El evento no existe.");
+            throw new IllegalArgumentException("El evento no existe.");
         }
 
-        List<DTOLocalEvento> localesDisponibles =
-                obtenerLocalesDisponibles(
-                        evento, evento.getUbicacion());
-
-        for (DTOLocalEvento local : localesDisponibles) {
-
-            if (local.getIdLocalEvento() == idLocalEvento) {
-
-                evento.setIdLocalEvento(idLocalEvento);
-
-                iEventoBO.actualizar(evento);
-
-                return evento;
-            }
+        if (evento.getFechaEvento() == null || evento.getHoraInicio() == null || evento.getHoraFin() == null) {
+                throw new IllegalStateException("El evento necesita fecha y horarios válidos."
+            );
         }
 
-        throw new IllegalStateException(
-                "El local seleccionado no está disponible.");
+        List<DTOLocalEvento> disponibles = obtenerLocalesDisponibles(evento,evento.getUbicacion());
+
+        boolean disponible = disponibles.stream()
+                .anyMatch(local ->
+                        local.getIdLocalEvento() == idLocalEvento);
+
+        if (!disponible) {
+            throw new IllegalStateException("El local seleccionado no está disponible.");
+        }
+
+        DTOReserva reserva = new DTOReserva();
+        reserva.setIdEvento(evento.getIdEvento());
+        reserva.setIdLocalEvento(idLocalEvento);
+        reserva.setFecha(evento.getFechaEvento());
+        reserva.setHoraInicio(evento.getHoraInicio());
+        reserva.setHoraFin(evento.getHoraFin());
+        reserva.setEstado("Reservado");
+        iReservaBO.guardar(reserva);
+
+        evento.setIdLocalEvento(idLocalEvento);
+        iEventoBO.actualizar(evento);
+        return evento;
     }
 }

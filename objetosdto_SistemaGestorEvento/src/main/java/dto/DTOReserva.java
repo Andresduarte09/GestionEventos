@@ -9,6 +9,7 @@ import java.time.LocalTime;
 
 public class DTOReserva {
     int idReserva;
+    int idEvento;
     LocalDate fecha;
     LocalTime horaInicio;
     LocalTime horaFin;
@@ -64,7 +65,14 @@ public class DTOReserva {
     public void setIdLocalEvento(int idLocalEvento) {
         this.idLocalEvento = idLocalEvento;
     }
+    
+    public int getIdEvento() {
+        return idEvento;
+    }
 
+    public void setIdEvento(int idEvento) {
+        this.idEvento = idEvento;
+    }
     
     
     @Override

@@ -41,6 +41,23 @@ public class ReservaBO implements IReservaBO {
 
     @Override
     public void guardar(DTOReserva reserva) {
+        //esta parte actualiza una reserva del evento
+        //si ya estaba reservado
+        for (DTOReserva existente : almacen.getReservas()) {
+            if (existente.getIdEvento() == reserva.getIdEvento()) {
+                existente.setFecha(reserva.getFecha());
+                existente.setHoraInicio(reserva.getHoraInicio());
+                existente.setHoraFin(reserva.getHoraFin());
+                existente.setIdLocalEvento(reserva.getIdLocalEvento());
+                existente.setEstado(reserva.getEstado());
+                return;
+            }
+        }
+
+        int nuevoId = almacen.getReservas().stream().mapToInt(DTOReserva::getIdReserva).max().orElse(0) + 1;
+
+        reserva.setIdReserva(nuevoId);
+        reserva.setEstado("Reservado");
         almacen.getReservas().add(reserva);
     }
 }
