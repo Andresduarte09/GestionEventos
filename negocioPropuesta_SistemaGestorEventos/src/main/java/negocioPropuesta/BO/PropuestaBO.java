@@ -41,6 +41,10 @@ public class PropuestaBO implements IPropuestaBO {
      * @param almacen Almacén de datos del sistema.
      * @return Instancia de PropuestaBO.
      */
+    public static synchronized PropuestaBO getInstance() {
+        return getInstance(AlmacenDatos.getInstance());
+    }
+
     public static synchronized PropuestaBO getInstance(AlmacenDatos almacen) {
         if (instancia == null) {
             instancia = new PropuestaBO(almacen);

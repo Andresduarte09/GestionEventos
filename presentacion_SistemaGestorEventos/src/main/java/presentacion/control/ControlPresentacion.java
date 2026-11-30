@@ -2,7 +2,6 @@ package presentacion.control;
 
 import presentacion.vistas.*;
 import dto.*;
-import com.mycompany.persistencia.AlmacenDatos;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -14,7 +13,6 @@ import java.util.Map;
 import negocioEvento.fachada.FachadaEvento;
 import negocioEvento.interfaces.ISubsistemaEvento;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
-import negocioPropuesta.control.GestorPropuesta;
 import negocioCotizacion.fachada.FachadaCotizacion;
 import negocioCotizacion.interfaces.ISubsistemaCotizacion;
 import negocioOrden.fachada.FachadaOrden;
@@ -29,10 +27,8 @@ public class ControlPresentacion {
 
     private ISubsistemaEvento subsistemaEvento;
     private ISubsistemaPropuesta subsistemaPropuesta;
-    private final GestorPropuesta gestorPropuesta;
     private ISubsistemaCotizacion subsistemaCotizacion;
     private ISubsistemaOrden subsistemaOrden;
-    private AlmacenDatos almacen;
     private JFrameRecursosEvento recursosFrmEvento;
     private JFrameConfigurarPropuesta configurarPropuesta;
     private JFrameResumenCotizacion resumenCotizacion;
@@ -48,11 +44,9 @@ public class ControlPresentacion {
     private DTOCliente cliente;
     private DTOEvento evento;
 
-    public ControlPresentacion(ISubsistemaPropuesta subsistemaPropuesta, GestorPropuesta gestorPropuesta, AlmacenDatos almacen) {
-        this.almacen = almacen;
+    public ControlPresentacion() {
         this.subsistemaEvento = new FachadaEvento();
         this.subsistemaPropuesta = java.util.Objects.requireNonNull(subsistemaPropuesta);
-        this.gestorPropuesta = java.util.Objects.requireNonNull(gestorPropuesta);
         this.subsistemaCotizacion = new FachadaCotizacion(this.subsistemaPropuesta);
         this.subsistemaOrden = new FachadaOrden(this.subsistemaCotizacion);
     }
@@ -287,19 +281,19 @@ public class ControlPresentacion {
 
     //---------------- CONFIGURACION DE PROPUESTAS - F3 ----------------
     public List<DTOServicio> consultarServiciosDisponibles() {
-        return gestorPropuesta.solicitarServicios();
+        return subsistemaPropuesta.solicitarServicios();
     }
 
     public List<DTOEquipo> obtenerEquiposDisponibles() {
-        return gestorPropuesta.solicitarEquipos();
+        return subsistemaPropuesta.solicitarEquipos();
     }
 
     public List<DTOInventario> obtenerInventarioDisponible() {
-        return gestorPropuesta.consultarInventariosDisponibles();
+        return subsistemaPropuesta.consultarInventariosDisponibles();
     }
 
     public List<DTOPersonal> obtenerPersonalDisponible() {
-        return gestorPropuesta.solicitarPersonal();
+        return subsistemaPropuesta.solicitarPersonal();
     }
 
     public List<DTOEquipo> consultarEquiposExternos() {
@@ -312,7 +306,7 @@ public class ControlPresentacion {
             return;
         }
         try {
-            gestorPropuesta.obtenerResumen(evento.getIdEvento());
+            subsistemaPropuesta.obtenerResumen(evento.getIdEvento());
             if (configurarPropuesta == null || !configurarPropuesta.isDisplayable()) {
                 configurarPropuesta = new JFrameConfigurarPropuesta(this);
             }
@@ -384,7 +378,7 @@ public class ControlPresentacion {
             return;
         }
         try {
-            DTOInventario resumen = gestorPropuesta.obtenerResumen(evento.getIdEvento());
+            DTOInventario resumen = subsistemaPropuesta.obtenerResumen(evento.getIdEvento());
             configurarPropuesta.solicitarResumen(cliente, evento, resumen.getServicios(), resumen.getEquipos(), resumen.getPersonal());
             mostrarPanel(JFrameConfigurarPropuesta.PANEL_RESUMEN);
         } catch (IllegalArgumentException | IllegalStateException ex) {
@@ -439,7 +433,7 @@ public class ControlPresentacion {
 
     //---------------- EQUIPOS EXTERNOS - F3 ----------------
     public List<DTOEquipo> buscarEquiposExternos(String texto) {
-        return gestorPropuesta.buscarEquiposExternos(texto);
+        return subsistemaPropuesta.buscarEquiposExternos(texto);
     }
 
     public boolean busquedaValida(javax.swing.JTextField txt) {

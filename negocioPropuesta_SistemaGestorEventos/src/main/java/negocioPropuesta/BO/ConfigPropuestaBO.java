@@ -5,6 +5,7 @@
 package negocioPropuesta.BO;
 
 import com.mycompany.persistencia.AlmacenDatos;
+import subsistemaInfraestructura.fachada.FachadaInfraestructura;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
 import subsistemaInfraestructura.excepciones.InfraestructuraException;
 import negocioPropuesta.interfaces.IConfigPropuestaBO;
@@ -44,6 +45,10 @@ public class ConfigPropuestaBO implements IConfigPropuestaBO {
      * @param proveedorExterno Subsistema de infraestructura.
      * @return Instancia de ConfigPropuestaBO.
      */
+    public static synchronized ConfigPropuestaBO getInstance() {
+        return getInstance(AlmacenDatos.getInstance(), FachadaInfraestructura.getInstance());
+    }
+
     public static synchronized ConfigPropuestaBO getInstance(AlmacenDatos almacen, ISubsistemaInfraestructura proveedorExterno) {
         if (instancia == null) {
             instancia = new ConfigPropuestaBO(almacen, proveedorExterno);

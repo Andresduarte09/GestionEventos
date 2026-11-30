@@ -28,7 +28,7 @@ public class SistemaGestorEventos {
 
             ISubsistemaPropuesta propuesta = new FachadaPropuesta(gestorPropuesta);
 
-            ControlPresentacion control = new ControlPresentacion(propuesta, gestorPropuesta, almacen);
+            ControlPresentacion control = new ControlPresentacion();
 
             control.iniciarSesion();
         });

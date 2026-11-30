@@ -1,6 +1,14 @@
 package negocioPropuesta.fachada;
 
+import negocioEvento.BO.EventoBO;
+import negocioEvento.BO.ReservaBO;
+import negocioPropuesta.BO.ConfigPropuestaBO;
+import negocioPropuesta.BO.PropuestaBO;
 import negocioPropuesta.control.GestorPropuesta;
+import negocioEvento.interfaces.IEventoBO;
+import negocioEvento.interfaces.IReservaBO;
+import negocioPropuesta.interfaces.IConfigPropuestaBO;
+import negocioPropuesta.interfaces.IPropuestaBO;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 import dto.*;
 import java.util.List;
@@ -14,6 +22,18 @@ import java.util.List;
 public class FachadaPropuesta implements ISubsistemaPropuesta {
 
     private final GestorPropuesta gestor;
+
+    /**
+     * Constructor de la fachada con las dependencias del subsistema.
+     */
+    public FachadaPropuesta() {
+        IConfigPropuestaBO configPropuestaBO = ConfigPropuestaBO.getInstance();
+        IPropuestaBO propuestaBO = PropuestaBO.getInstance();
+        IEventoBO eventoBO = new EventoBO();
+        IReservaBO reservaBO = new ReservaBO();
+
+        this.gestor = new GestorPropuesta(configPropuestaBO, propuestaBO, eventoBO, reservaBO);
+    }
 
     /**
      * Constructor de la fachada de propuestas.
