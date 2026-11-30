@@ -472,6 +472,9 @@ public class GestorPropuesta {
        }
 
        for (DTOReserva reserva : reservaBO.consultar(actual.getFechaEvento())) {
+           if (reserva.getIdEvento() == actual.getIdEvento()) {
+               continue;
+           }
            if (reserva.getIdLocalEvento() == actual.getIdLocalEvento()) {
                return false;
            }

@@ -12,4 +12,5 @@ import dto.DTODetalleSolicitud;
  */
 public interface IDetalleSolicitudBO {
     public DTODetalleSolicitud crearDetalleSolicitud(DTODetalleSolicitud detalle);
+     public void eliminarPorEvento(int idEvento);
 }

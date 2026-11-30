@@ -22,7 +22,6 @@ public class AlmacenDatos {
     //AHORA SE ESTA USANDO SINGLETON
 
     private static AlmacenDatos instancia = null;
-    private static final float IVA = 0.16f;
     private final List<DTOCliente> clientes = new ArrayList<>();
     private final List<DTODetalleSolicitud> detallesSolicitud = new ArrayList<>();
     private final List<DTOEvento> eventos = new ArrayList<>();

@@ -71,6 +71,15 @@ public class ControlPresentacion {
 
     //---------------- INICIO DE SESION Y REGISTRO DE CLIENTE - F1 ----------------
     public void iniciarSesion() {
+        cliente = null;
+        evento = null;
+        cotizacion = null;
+        versionCotizacion = null;
+        propuestaActual = null;
+        serviciosAceptados.clear();
+        horarioMontajePropuesta = null;
+        horarioDesmontajePropuesta = null;
+        comentariosPropuesta = "";
         JFrameInicioSesion inicioSesion = new JFrameInicioSesion(this);
         inicioSesion.setVisible(true);
     }
@@ -128,15 +137,14 @@ public class ControlPresentacion {
 
     //---------------- REGISTRO DE EVENTOS ----------------
     public void iniciarRegistrarEvento(DTOCliente cliente) {
-        this.cliente = cliente;
-        if (registrarEvento != null && registrarEvento.isDisplayable()) {
+            this.cliente = cliente;
+            this.cliente = cliente;
+            if (registrarEvento == null || !registrarEvento.isDisplayable()) {
+                registrarEvento = new JFrameRegistrarDatosEvento(this);
+            }
             registrarEvento.cargarDatosEvento(this.evento);
             registrarEvento.setVisible(true);
-        } else {
-            registrarEvento = new JFrameRegistrarDatosEvento(this);
-            registrarEvento.setVisible(true);
         }
-    }
 
     private void registrarDatosEvento(DTOEvento evento) {
         this.evento = evento;
@@ -155,14 +163,26 @@ public class ControlPresentacion {
             JOptionPane.showMessageDialog(null, errores.toString(), "Datos invalidos", JOptionPane.WARNING_MESSAGE);
             return false;
         }
-        DTOEvento evento = new DTOEvento();
-        evento.setTipoEvento(tipoEvento);
-        evento.setUbicacion(ubicacion);
-        evento.setFechaEvento(fecha);
-        evento.setHoraInicio(hora);
-        evento.setNumAsistentes(Integer.parseInt(asistentesTexto.trim()));
-        evento = subsistemaEvento.registrarDatosEvento(evento);
-        registrarDatosEvento(evento);
+        int asistentes = Integer.parseInt(asistentesTexto.trim());
+        DTOEvento registrado;
+        if (this.evento != null && this.evento.getIdEvento() > 0) {
+            this.evento.setTipoEvento(tipoEvento);
+            this.evento.setUbicacion(ubicacion);
+            this.evento.setFechaEvento(fecha);
+            this.evento.setHoraInicio(hora);
+            this.evento.setHoraFin(null);
+            this.evento.setNumAsistentes(asistentes);
+            registrado = subsistemaEvento.actualizarEvento(this.evento);
+        } else {
+            DTOEvento nuevo = new DTOEvento();
+            nuevo.setTipoEvento(tipoEvento);
+            nuevo.setUbicacion(ubicacion);
+            nuevo.setFechaEvento(fecha);
+            nuevo.setHoraInicio(hora);
+            nuevo.setNumAsistentes(asistentes);
+            registrado = subsistemaEvento.registrarDatosEvento(nuevo);
+        }
+        registrarDatosEvento(registrado);
         return true;
     }
 
@@ -195,6 +215,7 @@ public class ControlPresentacion {
         if (recursosFrmEvento != null && recursosFrmEvento.isDisplayable()) {
             recursosFrmEvento.setVisible(true);
         } else {
+            subsistemaEvento.limpiarRecursosSeleccionados();
             recursosFrmEvento = new JFrameRecursosEvento(this);
             recursosFrmEvento.setVisible(true);
         }

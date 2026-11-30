@@ -103,7 +103,10 @@ public class GestorEventos {
                 "No existe el evento con ID " + evento.getIdEvento()
             );
         }
-
+        
+        if (evento.getHoraFin() == null && evento.getHoraInicio() != null) {
+            evento.setHoraFin(evento.getHoraInicio().plusHours(DURACION_EVENTO_HORAS));
+        }
         iEventoBO.actualizar(evento);
         return iEventoBO.consultar(evento.getIdEvento());
     }
@@ -157,7 +160,7 @@ public class GestorEventos {
     }
 
     public void guardarRecursos(int idEvento) {
-
+        iDetalleSolicitudBO.eliminarPorEvento(idEvento);
         for (Map.Entry<Integer, Integer> entry : seleccionRecursos.entrySet()) {
 
             DTODetalleSolicitud detalle = new DTODetalleSolicitud();
@@ -171,7 +174,11 @@ public class GestorEventos {
 
         seleccionRecursos.clear();
     }
-
+    
+    public void limpiarRecursosSeleccionados() {
+        seleccionRecursos.clear();
+    }
+    
     private void creaDetalleSolicitud(
             DTODetalleSolicitud datos) {
 

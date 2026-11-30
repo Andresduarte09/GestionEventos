@@ -25,6 +25,7 @@ public interface ISubsistemaEvento {
     public DTOEvento consultarInformacionEvento(int idEvento);
     public DTOLevantamiento registrarLevantamiento(DTOLevantamiento datos);
     public List<DTORecurso> obtenerCatalogoRecursos();
+    public void limpiarRecursosSeleccionados();
     public DTODetalleSolicitud registrarRecurso(DTODetalleSolicitud datos);
     public void guardarRecursos(int idEvento);
     public DTORecurso consultarRecurso(int idRecurso);

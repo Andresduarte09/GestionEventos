@@ -63,7 +63,11 @@ public class FachadaEvento implements ISubsistemaEvento {
     public void guardarRecursos(int idEvento) {
         gestor.guardarRecursos(idEvento);
     }
-
+    @Override
+    public void limpiarRecursosSeleccionados() {
+        gestor.limpiarRecursosSeleccionados();
+    }
+    
     @Override
     public DTODetalleSolicitud registrarRecurso(DTODetalleSolicitud datos) {
         return gestor.crearRecurso(datos);
