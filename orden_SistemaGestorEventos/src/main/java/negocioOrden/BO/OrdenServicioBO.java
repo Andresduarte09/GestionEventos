@@ -8,7 +8,6 @@ package negocioOrden.BO;
  *
  * @author Andres
  */
-
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.*;
 import java.util.ArrayList;

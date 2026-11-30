@@ -67,7 +67,7 @@ public class Validaciones {
     }
     
     public static boolean fechaValida(java.time.LocalDate fecha) {
-        return fecha != null;
+        return fecha != null && !fecha.isBefore(java.time.LocalDate.now());
     }
 
     public static boolean horaValida(java.time.LocalTime hora) {
@@ -94,6 +94,30 @@ public class Validaciones {
         } catch (NumberFormatException ex) {
             return false;
         }
+    }
+    public static String validarDatosEvento(String tipoEvento, String ubicacion, java.time.LocalDate fecha, java.time.LocalTime hora,
+            String asistentesTexto){
+        if (!textoValido(tipoEvento)) {
+            return "Selecciona un tipo de evento.";
+        }
+
+        if (!textoValido(ubicacion)) {
+            return "Selecciona una ubicación.";
+        }
+
+        if (!fechaValida(fecha)) {
+            return "La fecha no es valida";
+        }
+
+        if (!horaValida(hora)) {
+            return "Selecciona un horario.";
+        }
+
+        if (!esEnteroPositivo(asistentesTexto)) {
+            return "El número de asistentes debe ser un entero positivo.";
+        }
+
+        return null;
     }
 
 }

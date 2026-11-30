@@ -163,7 +163,8 @@ public class JFrameGenerarOrden extends javax.swing.JFrame {
                     "La orden fue generada correctamente.",
                     "Orden generada",
                     JOptionPane.INFORMATION_MESSAGE);
-
+                    control.iniciarSesion();
+                    this.dispose();
             
         }
     }//GEN-LAST:event_btnGenerarOrdenActionPerformed
