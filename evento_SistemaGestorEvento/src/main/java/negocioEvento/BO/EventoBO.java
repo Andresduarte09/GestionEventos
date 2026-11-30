@@ -17,6 +17,10 @@ public class EventoBO implements IEventoBO {
 
     private final AlmacenDatos almacen;
 
+    public EventoBO() {
+        this(AlmacenDatos.getInstance());
+    }
+
     public EventoBO(AlmacenDatos almacen) {
         this.almacen = almacen;
     }

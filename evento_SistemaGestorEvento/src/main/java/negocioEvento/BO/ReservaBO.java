@@ -20,6 +20,10 @@ public class ReservaBO implements IReservaBO {
     
     private final AlmacenDatos almacen;
 
+    public ReservaBO() {
+        this(AlmacenDatos.getInstance());
+    }
+
     public ReservaBO(AlmacenDatos almacen) {
         this.almacen = almacen;
     }
