@@ -108289,7 +108289,7 @@
 																					"font": "Arial;13;0",
 																					"parentStyle": true,
 																					"left": 24.72998046875,
-																					"top": 165,
+																					"top": 13,
 																					"width": 187.88427734375,
 																					"height": 13,
 																					"text": "metodo_crearVersionConDetalle"
@@ -108303,7 +108303,7 @@
 																					"font": "Arial;13;1",
 																					"parentStyle": true,
 																					"left": 5,
-																					"top": 165,
+																					"top": 13,
 																					"width": 13.72998046875,
 																					"height": 13,
 																					"text": "sd"
@@ -108311,9 +108311,9 @@
 																			],
 																			"font": "Arial;13;0",
 																			"parentStyle": false,
-																			"top": 160,
+																			"top": 8,
 																			"width": 2100,
-																			"height": 4056,
+																			"height": 4184,
 																			"nameLabel": {
 																				"$ref": "AAAAAAGiL6bhjGctD8s="
 																			},
@@ -108611,7 +108611,7 @@
 																							"top": 47,
 																							"width": 221,
 																							"height": 13,
-																							"text": "cotizacion"
+																							"text": "cotizacion DTOCotizacion"
 																						},
 																						{
 																							"_type": "LabelView",
@@ -108734,7 +108734,7 @@
 																							"top": 47,
 																							"width": 251,
 																							"height": 13,
-																							"text": "anterior"
+																							"text": "antarior DTOVersionCotizacion"
 																						},
 																						{
 																							"_type": "LabelView",
@@ -109003,9 +109003,9 @@
 																									"parentStyle": true,
 																									"left": 55,
 																									"top": 725,
-																									"width": 10.83544921875,
+																									"width": 71.55712890625,
 																									"height": 13,
-																									"text": "[ ]"
+																									"text": "[ happypath]"
 																								}
 																							],
 																							"font": "Arial;13;0",
@@ -109038,9 +109038,9 @@
 																									"parentStyle": true,
 																									"left": 55,
 																									"top": 3641,
-																									"width": 179.91796875,
+																									"width": 130.0634765625,
 																									"height": 13,
-																									"text": "[RuntimeException ex en el try]"
+																									"text": "[RuntimeException ex]"
 																								}
 																							],
 																							"font": "Arial;13;0",
@@ -117959,7 +117959,7 @@
 																	"_parent": {
 																		"$ref": "AAAAAAGiL6bhjGcqq/M="
 																	},
-																	"name": "cotizacion",
+																	"name": "cotizacion DTOCotizacion",
 																	"isMultiInstance": false
 																},
 																{
@@ -117968,7 +117968,7 @@
 																	"_parent": {
 																		"$ref": "AAAAAAGiL6bhjGcqq/M="
 																	},
-																	"name": "anterior",
+																	"name": "antarior DTOVersionCotizacion",
 																	"isMultiInstance": false
 																},
 																{
@@ -118153,7 +118153,7 @@
 																				"$ref": "AAAAAAGiL6bhjmkLKlE="
 																			},
 																			"name": "Operand1",
-																			"guard": " "
+																			"guard": " happypath"
 																		},
 																		{
 																			"_type": "UMLInteractionOperand",
@@ -118162,7 +118162,7 @@
 																				"$ref": "AAAAAAGiL6bhjmkLKlE="
 																			},
 																			"name": "Operand2",
-																			"guard": "RuntimeException ex en el try"
+																			"guard": "RuntimeException ex"
 																		}
 																	]
 																}
