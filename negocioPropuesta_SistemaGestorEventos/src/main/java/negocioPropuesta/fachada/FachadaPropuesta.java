@@ -5,13 +5,13 @@ import negocioEvento.BO.ReservaBO;
 import negocioPropuesta.BO.ConfigPropuestaBO;
 import negocioPropuesta.BO.PropuestaBO;
 import negocioPropuesta.control.GestorPropuesta;
-import negocioEvento.interfaces.IEventoBO;
-import negocioEvento.interfaces.IReservaBO;
+import negocioEvento.interfaces.ISubsistemaEvento;
 import negocioPropuesta.interfaces.IConfigPropuestaBO;
 import negocioPropuesta.interfaces.IPropuestaBO;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 import dto.*;
 import java.util.List;
+import negocioEvento.fachada.FachadaEvento;
 
 /**
  * Fachada encargada de proporcionar acceso a las operaciones del
@@ -29,10 +29,9 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     public FachadaPropuesta() {
         IConfigPropuestaBO configPropuestaBO = ConfigPropuestaBO.getInstance();
         IPropuestaBO propuestaBO = PropuestaBO.getInstance();
-        IEventoBO eventoBO = new EventoBO();
-        IReservaBO reservaBO = new ReservaBO();
+        ISubsistemaEvento subsistemaEvento = new FachadaEvento();
 
-        this.gestor = new GestorPropuesta(configPropuestaBO, propuestaBO, eventoBO, reservaBO);
+        this.gestor = new GestorPropuesta(configPropuestaBO, propuestaBO, subsistemaEvento);
     }
 
     /**

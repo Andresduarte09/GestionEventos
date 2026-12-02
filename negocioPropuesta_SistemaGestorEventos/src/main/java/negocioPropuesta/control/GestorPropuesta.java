@@ -1,7 +1,6 @@
 package negocioPropuesta.control;
 
-import negocioEvento.interfaces.IEventoBO;
-import negocioEvento.interfaces.IReservaBO;
+import negocioEvento.interfaces.ISubsistemaEvento;
 import negocioPropuesta.interfaces.IConfigPropuestaBO;
 import negocioPropuesta.interfaces.IPropuestaBO;
 import dto.*;
@@ -24,8 +23,7 @@ public class GestorPropuesta {
     private int idEventoActual;
     private final IConfigPropuestaBO configPropuestaBO;
     private final IPropuestaBO propuestaBO;
-    private final IEventoBO eventoBO;
-    private final IReservaBO reservaBO;
+    private final ISubsistemaEvento subsistemaEvento;
 
     /**
      * Constructor del gestor de propuestas.
@@ -35,11 +33,10 @@ public class GestorPropuesta {
      * @param eventoBO Objeto de negocio para consultar eventos.
      * @param reservaBO Objeto de negocio para consultar reservas.
      */
-    public GestorPropuesta(IConfigPropuestaBO configPropuestaBO, IPropuestaBO propuestaBO, IEventoBO eventoBO, IReservaBO reservaBO) {
+    public GestorPropuesta(IConfigPropuestaBO configPropuestaBO, IPropuestaBO propuestaBO, ISubsistemaEvento subsistemaEvento) {
         this.configPropuestaBO = configPropuestaBO;
         this.propuestaBO = propuestaBO;
-        this.eventoBO = eventoBO;
-        this.reservaBO = reservaBO;
+        this.subsistemaEvento = subsistemaEvento;
     }
 
     /**
@@ -465,13 +462,13 @@ public class GestorPropuesta {
     * @return true si el local está disponible, false en caso contrario.
     */
    private boolean verificarDisponibilidadLocal(int idEventoActual) {
-       DTOEvento actual = eventoBO.consultar(idEventoActual);
+       DTOEvento actual = subsistemaEvento.consultarInformacionEvento(idEventoActual);
 
        if (actual == null || actual.getIdLocalEvento() <= 0 || actual.getFechaEvento() == null) {
            return false;
        }
 
-       for (DTOReserva reserva : reservaBO.consultar(actual.getFechaEvento())) {
+       for (DTOReserva reserva : subsistemaEvento.consultarReservas(actual.getFechaEvento())) {
            if (reserva.getIdEvento() == actual.getIdEvento()) {
                continue;
            }
@@ -507,7 +504,7 @@ public class GestorPropuesta {
             throw new IllegalArgumentException("Los horarios deben tener formato HH:mm.");
         }
 
-        DTOEvento eventoActual = eventoBO.consultar(idEventoActual);
+        DTOEvento eventoActual = subsistemaEvento.consultarInformacionEvento(idEventoActual);
 
         if (eventoActual == null || eventoActual.getFechaEvento() == null || eventoActual.getHoraInicio() == null || eventoActual.getHoraFin() == null) {
             throw new IllegalStateException("No se encontraron los horarios del evento.");

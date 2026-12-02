@@ -12,6 +12,7 @@ import dto.DTOLevantamiento;
 import dto.DTOLocalEvento;
 import dto.DTORecurso;
 import dto.DTOReserva;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -178,7 +179,9 @@ public class GestorEventos {
     public void limpiarRecursosSeleccionados() {
         seleccionRecursos.clear();
     }
-    
+    public List<DTOReserva> consultarReservas(LocalDate fecha) {
+        return iReservaBO.consultar(fecha);
+    }
     private void creaDetalleSolicitud(
             DTODetalleSolicitud datos) {
 
