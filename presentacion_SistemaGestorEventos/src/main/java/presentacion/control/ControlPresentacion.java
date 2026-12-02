@@ -19,6 +19,7 @@ import negocioOrden.fachada.FachadaOrden;
 import negocioOrden.interfaces.ISubsistemaOrden;
 import negocioPropuesta.fachada.FachadaPropuesta;
 import subsistemaInfraestructura.fachada.FachadaInfraestructura;
+import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
 import subsistemaInfraestructura.dto.DTORespuestaCliente;
 
 /**
@@ -62,13 +63,6 @@ public class ControlPresentacion {
 
     public DTOEvento getEvento() {
         return evento;
-    }
-
-    public List<DTOLocalEvento> consultarLocalesDisponibles() {
-        if (evento == null) {
-            return new ArrayList<>();
-        }
-        return subsistemaEvento.obtenerLocalesDisponibles(evento, evento.getUbicacion());
     }
 
     //---------------- INICIO DE SESION Y REGISTRO DE CLIENTE - F1 ----------------
@@ -140,7 +134,6 @@ public class ControlPresentacion {
     //---------------- REGISTRO DE EVENTOS ----------------
     public void iniciarRegistrarEvento(DTOCliente cliente) {
             this.cliente = cliente;
-            this.cliente = cliente;
             if (registrarEvento == null || !registrarEvento.isDisplayable()) {
                 registrarEvento = new JFrameRegistrarDatosEvento(this);
             }
@@ -193,7 +186,14 @@ public class ControlPresentacion {
         this.evento = null;
         iniciarSesion();
     }
-
+    
+    public List<DTOLocalEvento> consultarLocalesDisponibles() {
+        if (evento == null) {
+            return new ArrayList<>();
+        }
+        return subsistemaEvento.obtenerLocalesDisponibles(evento, evento.getUbicacion());
+    }
+     
     public boolean confirmarLocalSeleccionado(int idLocalEvento) {
         if (evento == null) {
             return false;
@@ -563,12 +563,18 @@ public class ControlPresentacion {
         return propuestaActual == null ? 0 : propuestaActual.getIdPropuesta();
     }
 
-    public void iniciarRegistrarCotizacion() {
-        if ((cotizacion == null || versionCotizacion == null) && !generarCotizacion()) {
-            return;
+    public boolean iniciarRegistrarCotizacion() {
+         if ((cotizacion == null || versionCotizacion == null) && !generarCotizacion()) {
+            return false;
         }
-        JFrameRegistrarCotizacion registrarCotizacion = new JFrameRegistrarCotizacion(this);
-        registrarCotizacion.setVisible(true);
+        try {
+            JFrameRegistrarCotizacion registrarCotizacion = new JFrameRegistrarCotizacion(this);
+            registrarCotizacion.setVisible(true);
+            return true;
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            JOptionPane.showMessageDialog(null, ex.getMessage(), "Error al registrar cotización", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
     }
 
     public void iniciarResumenCotizacion() {
@@ -778,20 +784,19 @@ public class ControlPresentacion {
         return subsistemaOrden.obtenerServiciosCotizados();
     }
 
-    public DTORespuestaCliente generarRespuestaClienteAleatoria() {
-        establecerContextoOrdenActual();
-        List<String> conceptos = subsistemaOrden.obtenerServiciosCotizados();
-        return FachadaInfraestructura.getInstance().generarRespuestaCliente(conceptos);
-    }
+    //arreglar
+//    public DTORespuestaCliente generarRespuestaClienteAleatoria() {
+//        establecerContextoOrdenActual();
+//        List<String> conceptos = subsistemaOrden.obtenerServiciosCotizados();
+//        return FachadaInfraestructura.getInstance().generarRespuestaCliente(conceptos);
+//    }
 
     
     public boolean registrarDecisionCotizacion(String decision, List<String> serviciosSeleccionados) {
-
         if (decision == null || decision.isBlank() || "Selecciona una decisión".equals(decision)) {
             JOptionPane.showMessageDialog(null, "Selecciona el tipo de decisión del cliente.");
             return false;
         }
-
         establecerContextoOrdenActual();
 
         List<String> todosLosConceptos = subsistemaOrden.obtenerServiciosCotizados();

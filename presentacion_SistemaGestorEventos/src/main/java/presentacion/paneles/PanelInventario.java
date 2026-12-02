@@ -71,7 +71,7 @@ public class PanelInventario extends JPanel{
         btnBuscar.addActionListener(e -> {
             if (!control.busquedaValida(txtBuscar)) {
                 JOptionPane.showMessageDialog(this,
-                        "El folio solo debe contener letras.");
+                        "El nombre solo debe contener letras, números y espacios.");
                 return;
             }
 
@@ -97,11 +97,12 @@ public class PanelInventario extends JPanel{
     public void buscarInventario(JTextField txt){
         tblConsulta.clearSelection();
         DefaultTableModel modelo = modeloSoloLectura(new String[]{"ID", "Equipo", "Disponibilidad", "Cantidad seleccionada"});
-        List<DTOEquipo> equipoPropio = control.obtenerEquiposDisponibles();
-        for (DTOEquipo equipo : equipoPropio){
-            List<DTOEquipo> equipos = control.obtenerEquiposDisponibles();
-            if(equipo.getNombre().toLowerCase().contains(txt.getText().toLowerCase())){
-                modelo.addRow(new Object[]{equipo.getIdEquipo(), equipo.getNombre(), equipo.getDisponibilidad(), equipo.getCantidadSeleccionada()});
+        String filtro = txt.getText().trim().toLowerCase();
+        for (DTOInventario inventario : control.obtenerInventarioDisponible()) {
+            for (DTOEquipo equipo : inventario.getEquipos()) {
+                if (equipo.getNombre().toLowerCase().contains(filtro)) {
+                    modelo.addRow(new Object[]{equipo.getIdEquipo(), equipo.getNombre(), equipo.getDisponibilidad(), equipo.getCantidadSeleccionada()});
+                }
             }
         }
         tblConsulta.setModel(modelo);
@@ -132,11 +133,10 @@ public class PanelInventario extends JPanel{
 
         boolean exito = control.procesarSeleccionCantidadEquipo(idEquipo, texto);
         if (exito) {
-            control.solicitarEquipos(); // Recarga la tabla
+            control.solicitarEquipos();
         } else {
             JOptionPane.showMessageDialog(this, "Cantidad inválida o excede la disponibilidad.");
         }
-        control.solicitarEquipos();
     }
     
     private DTOEquipo buscarEquipoPorId(int id) {
