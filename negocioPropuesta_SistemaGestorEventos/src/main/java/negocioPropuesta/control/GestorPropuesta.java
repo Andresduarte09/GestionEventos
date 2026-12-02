@@ -7,8 +7,8 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import negocioEvento.interfaces.ISubsistemaEvento;
-import negocioPropuesta.interfaces.IConfigPropuestaBO;
-import negocioPropuesta.interfaces.IPropuestaBO;
+import interfaces.IConfigPropuestaBO;
+import interfaces.IPropuestaBO;
 
 /**
  * Clase encargada de coordinar las operaciones de configuración,

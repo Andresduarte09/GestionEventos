@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package negocioOrden.BO;
+package bo;
 
 import adapters.CotizacionAdapter;
 import adapters.DecisionClienteAdapter;
@@ -17,7 +17,7 @@ import java.util.List;
 import modelo.Cotizacion;
 import modelo.DecisionCliente;
 import modelo.Evento;
-import negocioOrden.interfaces.IDecisionClienteBO;
+import interfaces.IDecisionClienteBO;
 
 /**
  * 

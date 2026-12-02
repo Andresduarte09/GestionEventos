@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package negocioPropuesta.BO;
+package bo;
 
 import adapters.EquipoAdapter;
 import adapters.PersonalAdapter;
@@ -11,7 +11,7 @@ import com.mycompany.persistencia.AlmacenDatos;
 import subsistemaInfraestructura.fachada.FachadaInfraestructura;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
 import subsistemaInfraestructura.excepciones.InfraestructuraException;
-import negocioPropuesta.interfaces.IConfigPropuestaBO;
+import interfaces.IConfigPropuestaBO;
 import dto.*;
 import java.util.ArrayList;
 import java.util.List;

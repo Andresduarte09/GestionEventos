@@ -44,7 +44,7 @@ public class ProveedorExternoHTTP implements IProveedorExterno {
         return consultar("/api/recursos", "idRecurso\tnombre\tdescripcion\tcapacidad\tprecioReferencia\tunidadCapacidad\ttipoRecurso\tunidadMedida\testadoEnCatalogo", 9,
                 c -> new DTORecursoProveedor(Integer.parseInt(c[0]), c[1], c[2],
                         Integer.parseInt(c[3]), Float.parseFloat(c[4]), c[5], c[6], c[7], c[8]),
-                DTORecursoProveedor::idRecurso);
+                DTORecursoProveedor::idRecursoProveedor);
     }
 
     // Se negocia TSV para no necesitar bibliotecas JSON en el cliente Java.

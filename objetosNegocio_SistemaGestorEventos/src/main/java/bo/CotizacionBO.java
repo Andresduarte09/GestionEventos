@@ -2,14 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package negocioCotizacion.BO;
+package bo;
 
 import adapters.CotizacionAdapter;
 import adapters.EventoAdapter;
 import adapters.LocalEventoAdapter;
 import adapters.RecursoAdapter;
 import adapters.VersionCotizacionAdapter;
-import negocioCotizacion.interfaces.ICotizacionBO;
+import interfaces.ICotizacionBO;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOCotizacion;
 import dto.DTODetalleCotizacion;

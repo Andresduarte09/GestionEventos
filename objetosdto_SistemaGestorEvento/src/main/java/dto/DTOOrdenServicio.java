@@ -14,9 +14,8 @@ public class DTOOrdenServicio {
     private int idOrden;
     private int idEvento;
     private int idCotizacion;
-    // Versión de la cotización que dio origen a la orden.
     private int idVersion;
-    private java.util.List<DTOConceptoCotizacion> conceptosAutorizados = java.util.List.of();
+    private List<DTOConceptoCotizacion> conceptosAutorizados = java.util.List.of();
 
     public int getIdVersion() {
         return idVersion;

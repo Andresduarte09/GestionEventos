@@ -8,16 +8,15 @@ import java.util.Objects;
 
 public class DTODetalleSolicitud {
 
-    private int idVersion;
     private int idDetalleSolicitud;
     private int idRecurso;
     private int idEvento;
-    String CategoriaSolicitada;
+    String categoriaSolicitada;
     String descripcionSolicitud;
     String preferencias;
     int cantidadEstimada;
     String observaciones;
-    private int idCotizacion;
+
 
     public DTODetalleSolicitud() {
     }
@@ -47,11 +46,11 @@ public class DTODetalleSolicitud {
     }
     
     public String getCategoriaSolicitada() {
-        return CategoriaSolicitada;
+        return categoriaSolicitada;
     }
 
     public void setCategoriaSolicitada(String CategoriaSolicitada) {
-        this.CategoriaSolicitada = CategoriaSolicitada;
+        this.categoriaSolicitada = CategoriaSolicitada;
     }
 
     public String getDescripcionSolicitud() {
@@ -111,7 +110,7 @@ public class DTODetalleSolicitud {
     @Override
     public String toString() {
         return "DTODetalleSolicitud{" + "detalleSolicitud=" + idDetalleSolicitud + ", "
-                + "CategoriaSolicitada=" + CategoriaSolicitada + ", descripcionSolicitud="
+                + "CategoriaSolicitada=" + categoriaSolicitada + ", descripcionSolicitud="
                 + descripcionSolicitud + ", preferencias=" + preferencias + ", cantidadEstimada="
                 + cantidadEstimada + ", observaciones=" + observaciones + '}';
     }

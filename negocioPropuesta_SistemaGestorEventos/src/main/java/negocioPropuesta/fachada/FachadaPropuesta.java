@@ -4,11 +4,11 @@ import dto.*;
 import java.util.List;
 import negocioEvento.fachada.FachadaEvento;
 import negocioEvento.interfaces.ISubsistemaEvento;
-import negocioPropuesta.BO.ConfigPropuestaBO;
-import negocioPropuesta.BO.PropuestaBO;
+import bo.ConfigPropuestaBO;
+import bo.PropuestaBO;
 import negocioPropuesta.control.GestorPropuesta;
-import negocioPropuesta.interfaces.IConfigPropuestaBO;
-import negocioPropuesta.interfaces.IPropuestaBO;
+import interfaces.IConfigPropuestaBO;
+import interfaces.IPropuestaBO;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 
 /**

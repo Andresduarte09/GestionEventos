@@ -1,4 +1,4 @@
-package negocioPropuesta.interfaces;
+package interfaces;
 
 import dto.DTOEquipo;
 import dto.DTOInventario;

@@ -12,16 +12,15 @@ import java.util.List;
  */
 public class DTODetalleCotizacion {
 
-    private int ID;
+    private int idDetalleCotizacion;
+    private int idLocalEvento;
+    private int idEvento;
     private LocalTime horarioFases;
-    // Condiciones del evento al momento de generar la versión.
     private LocalDate fechaEvento;
     private LocalTime horaInicioEvento;
     private LocalTime horaFinEvento;
     private String horarioDesmontaje;
     private String comentariosPropuesta;
-    private int idLocalEvento;
-    private int idEvento;
 
     public int getIdEvento() {
         return idEvento;
@@ -39,11 +38,11 @@ public class DTODetalleCotizacion {
     private List<DTOConceptoCotizacion> conceptos = new ArrayList<>();
 
     public int getID() {
-        return ID;
+        return idDetalleCotizacion;
     }
 
     public void setID(int ID) {
-        this.ID = ID;
+        this.idDetalleCotizacion = ID;
     }
 
     public LocalTime getHorarioFases() {

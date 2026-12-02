@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package negocioEvento.BO;
+package bo;
 
 import adapters.DetalleSolicitudAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
@@ -10,7 +10,7 @@ import dto.DTODetalleSolicitud;
 import dto.DTOEvento;
 import java.util.ArrayList;
 import modelo.DetalleSolicitud;
-import negocioEvento.interfaces.IDetalleSolicitudBO;
+import interfaces.IDetalleSolicitudBO;
 
 /**
  * 

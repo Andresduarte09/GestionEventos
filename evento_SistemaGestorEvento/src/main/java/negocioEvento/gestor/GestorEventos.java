@@ -4,7 +4,20 @@
  */
 package negocioEvento.gestor;
 
-import com.mycompany.persistencia.AlmacenDatos;
+import interfaces.IReservaBO;
+import interfaces.IRecursoBO;
+import interfaces.ILocalEventoBO;
+import interfaces.ILevantamientoBO;
+import interfaces.IDetalleSolicitudBO;
+import bo.ReservaBO;
+import bo.RecursoBO;
+import bo.LocalEventoBO;
+import bo.LevantamientoBO;
+import bo.DetalleSolicitudBO;
+import interfaces.IEventoBO;
+import bo.EventoBO;
+import interfaces.IClienteBO;
+import bo.ClienteBO;
 import dto.DTOCliente;
 import dto.DTODetalleSolicitud;
 import dto.DTOEvento;
@@ -17,17 +30,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import negocioEvento.BO.*;
-import negocioEvento.interfaces.*;
 
 /**
  *
  * @author Andres
  */
 public class GestorEventos {
-
-    private AlmacenDatos almacen;
-
     private IEventoBO iEventoBO;
     private IClienteBO iClienteBO;
     private IRecursoBO iRecursoBO;
@@ -40,9 +48,6 @@ public class GestorEventos {
     private Map<Integer, Integer> seleccionRecursos = new LinkedHashMap<>();
 
     public GestorEventos() {
-
-        this.almacen = AlmacenDatos.getInstance();
-
         this.iEventoBO = new EventoBO();
         this.iClienteBO = new ClienteBO();
         this.iRecursoBO = new RecursoBO();

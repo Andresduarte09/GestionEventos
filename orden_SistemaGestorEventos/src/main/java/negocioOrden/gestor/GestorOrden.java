@@ -9,10 +9,10 @@ import dto.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import negocioOrden.BO.DecisionClienteBO;
-import negocioOrden.BO.OrdenServicioBO;
-import negocioOrden.interfaces.IOrdenServicioBO;
-import negocioOrden.interfaces.IDecisionClienteBO;
+import bo.DecisionClienteBO;
+import bo.OrdenServicioBO;
+import interfaces.IOrdenServicioBO;
+import interfaces.IDecisionClienteBO;
 import negocioCotizacion.interfaces.ISubsistemaCotizacion;
 
 public class GestorOrden {

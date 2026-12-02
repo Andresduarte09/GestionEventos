@@ -177,7 +177,7 @@ public class ProveedorExternoTest {
 
         DTORecursoProveedor recurso = recursos.get(0);
 
-        assertEquals(1, recurso.idRecurso());
+        assertEquals(1, recurso.idRecursoProveedor());
         assertEquals("Bocina", recurso.nombre());
         assertEquals(500.0f, recurso.precioReferencia());
         assertEquals("Activo", recurso.estadoEnCatalogo());

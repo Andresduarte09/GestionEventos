@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package negocioPropuesta.BO;
+package bo;
 
 import adapters.EventoAdapter;
 import adapters.InventarioAdapter;
 import adapters.PropuestaAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
-import negocioPropuesta.interfaces.IPropuestaBO;
+import interfaces.IPropuestaBO;
 import dto.*;
 import java.util.ArrayList;
 import java.util.List;

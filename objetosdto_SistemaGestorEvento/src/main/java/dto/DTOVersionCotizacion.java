@@ -9,12 +9,11 @@ import java.time.LocalDate;
  */
 public class DTOVersionCotizacion {
 
+    private int idVersionCotizacion;
     private int idCotizacion;
-    private int ID;
-    private int numero;
-
+    private int numeroVersion;
     private LocalDate fechaEmision;
-    private String estado;
+    private String estadoVersion;
     private String observaciones;
     private float descuento;
     private float importeDescuento;
@@ -27,10 +26,10 @@ public class DTOVersionCotizacion {
     }
 
     public DTOVersionCotizacion(int ID, int numero, LocalDate fechaEmision, String estado, String observaciones, float descuento, float subtotal, float total) {
-        this.ID = ID;
-        this.numero = numero;
+        this.idVersionCotizacion = ID;
+        this.numeroVersion = numero;
         this.fechaEmision = fechaEmision;
-        this.estado = estado;
+        this.estadoVersion = estado;
         this.observaciones = observaciones;
         this.descuento = descuento;
         this.subtotal = subtotal;
@@ -38,19 +37,19 @@ public class DTOVersionCotizacion {
     }
 
     public int getID() {
-        return ID;
+        return idVersionCotizacion;
     }
 
     public void setID(int ID) {
-        this.ID = ID;
+        this.idVersionCotizacion = ID;
     }
 
     public int getNumero() {
-        return numero;
+        return numeroVersion;
     }
 
     public void setNumero(int numero) {
-        this.numero = numero;
+        this.numeroVersion = numero;
     }
 
     public LocalDate getFechaEmision() {
@@ -62,11 +61,11 @@ public class DTOVersionCotizacion {
     }
 
     public String getEstado() {
-        return estado;
+        return estadoVersion;
     }
 
     public void setEstado(String estado) {
-        this.estado = estado;
+        this.estadoVersion = estado;
     }
 
     public String getObservaciones() {

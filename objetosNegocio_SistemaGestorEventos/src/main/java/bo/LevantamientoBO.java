@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package negocioEvento.BO;
+package bo;
 
 import adapters.LevantamientoAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOLevantamiento;
 import modelo.Levantamiento;
-import negocioEvento.interfaces.ILevantamientoBO;
+import interfaces.ILevantamientoBO;
 
 /**
  * 

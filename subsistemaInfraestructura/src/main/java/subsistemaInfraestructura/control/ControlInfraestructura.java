@@ -70,7 +70,7 @@ public class ControlInfraestructura {
     }
 
     public DTORecursoProveedor consultarRecurso(int id) {
-        return consultarRecursos().stream().filter(r -> r.idRecurso() == id).findFirst().orElse(null);
+        return consultarRecursos().stream().filter(r -> r.idRecursoProveedor() == id).findFirst().orElse(null);
     }
 
     public DTORecursoProveedor consultarRecursoPorNombre(String nombre) {

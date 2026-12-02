@@ -10,11 +10,11 @@ import java.time.LocalTime;
 public class DTOReserva {
     int idReserva;
     int idEvento;
+    int idLocalEvento;
     LocalDate fecha;
     LocalTime horaInicio;
     LocalTime horaFin;
     String estado;
-    int idLocalEvento;
 
     public DTOReserva(){}
 

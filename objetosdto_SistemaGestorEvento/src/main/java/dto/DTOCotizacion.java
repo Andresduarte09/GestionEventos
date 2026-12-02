@@ -4,8 +4,7 @@
  */
 package dto;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.time.LocalDate; 
 
 /**
  * Representa la cotizacion asociada a una propuesta y su estado general.
@@ -13,28 +12,27 @@ import java.time.LocalTime;
  * @author lui
  */
 public class DTOCotizacion {
-    private int ID;
-    private LocalDate fecha;
+    private int idCotizacion;
+    private int idPropuesta;
+    private LocalDate fechaCreacion;
     private String estadoGeneral;
     private String reglaDescuento;
-    private final int porcentajeMaximoDescuento = 10;
-    private int idPropuesta;
 
     public DTOCotizacion() {
     }
 
     public DTOCotizacion(int ID, LocalDate fecha, String estadoGeneral) {
-        this.ID = ID;
-        this.fecha = fecha;
+        this.idCotizacion = ID;
+        this.fechaCreacion = fecha;
         this.estadoGeneral = estadoGeneral;
     }
 
     public int getID() {
-        return ID;
+        return idCotizacion;
     }
 
     public void setID(int ID) {
-        this.ID = ID;
+        this.idCotizacion = ID;
     }
 
     public int getIdPropuesta() {
@@ -46,11 +44,11 @@ public class DTOCotizacion {
     }
 
     public LocalDate getFecha() {
-        return fecha;
+        return fechaCreacion;
     }
 
     public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
+        this.fechaCreacion = fecha;
     }
 
     public String getEstadoGeneral() {
