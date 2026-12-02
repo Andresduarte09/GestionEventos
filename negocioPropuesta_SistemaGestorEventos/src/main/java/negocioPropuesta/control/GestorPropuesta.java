@@ -536,6 +536,12 @@ public class GestorPropuesta {
 
         LocalDateTime horaMaximaMontaje = inicioEvento.minusHours(maxHorasMontaje);
         LocalDateTime horaMinimaDesmontaje = finEvento.plusHours(maxHorasDesmontaje);
+        
+        // Considerar montajes realizados el día anterior.
+        if (horaMaximaMontaje.toLocalDate().isBefore(inicioEvento.toLocalDate())
+                && fechaMontaje.isAfter(inicioEvento)) {
+            fechaMontaje = fechaMontaje.minusDays(1);
+        }
 
         // Considerar desmontajes posteriores a medianoche.
         if (horaMinimaDesmontaje.toLocalDate().isAfter(finEvento.toLocalDate()) && fechaDesmontaje.isBefore(finEvento)) {
