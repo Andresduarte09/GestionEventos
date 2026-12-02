@@ -244,8 +244,9 @@
       <SubComponents>
         <Container class="javax.swing.JPanel" name="panelChecklist">
           <Properties>
-            <Property name="name" type="java.lang.String" value="panelChecklist"/>
+            <Property name="name" type="java.lang.String" value="panelChecklist" noResource="true"/>
           </Properties>
+
           <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout"/>
         </Container>
       </SubComponents>

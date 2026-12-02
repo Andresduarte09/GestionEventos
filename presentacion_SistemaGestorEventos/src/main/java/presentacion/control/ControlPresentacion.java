@@ -785,11 +785,11 @@ public class ControlPresentacion {
     }
 
     //arreglar
-//    public DTORespuestaCliente generarRespuestaClienteAleatoria() {
-//        establecerContextoOrdenActual();
-//        List<String> conceptos = subsistemaOrden.obtenerServiciosCotizados();
-//        return FachadaInfraestructura.getInstance().generarRespuestaCliente(conceptos);
-//    }
+    public DTORespuestaCliente generarRespuestaClienteAleatoria() {
+        establecerContextoOrdenActual();
+        List<String> conceptos = subsistemaOrden.obtenerServiciosCotizados();
+        return FachadaInfraestructura.getInstance().generarRespuestaCliente(conceptos);
+    }
 
     
     public boolean registrarDecisionCotizacion(String decision, List<String> serviciosSeleccionados) {

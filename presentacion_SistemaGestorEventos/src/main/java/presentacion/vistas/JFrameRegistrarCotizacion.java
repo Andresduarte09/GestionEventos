@@ -272,7 +272,7 @@ public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
         }
 
         try {
-//            respuestaCliente = control.generarRespuestaClienteAleatoria();
+            respuestaCliente = control.generarRespuestaClienteAleatoria();
             if (respuestaCliente == null) {
                 lblMedioRecepcionInfo.setText("No se pudo generar una respuesta.");
                 return;
