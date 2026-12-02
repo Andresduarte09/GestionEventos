@@ -20,10 +20,7 @@ public class SistemaGestorEventos {
     public static void main(String[] args) {
 
         java.awt.EventQueue.invokeLater(() -> {
-            ISubsistemaPropuesta propuesta = new FachadaPropuesta();
-
-            ControlPresentacion control = new ControlPresentacion(propuesta);
-
+            ControlPresentacion control = new ControlPresentacion();
             control.iniciarSesion();
         });
     }

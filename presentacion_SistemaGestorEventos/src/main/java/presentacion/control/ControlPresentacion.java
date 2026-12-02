@@ -47,7 +47,7 @@ public class ControlPresentacion {
     private DTOCliente cliente;
     private DTOEvento evento;
 
-    public ControlPresentacion(ISubsistemaPropuesta propuesta) {
+    public ControlPresentacion() {
         this.subsistemaEvento = new FachadaEvento();
         this.subsistemaPropuesta = new FachadaPropuesta();
         this.subsistemaCotizacion = new FachadaCotizacion(this.subsistemaPropuesta);
