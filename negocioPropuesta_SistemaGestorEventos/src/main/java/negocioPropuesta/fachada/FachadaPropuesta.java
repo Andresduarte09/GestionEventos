@@ -1,21 +1,21 @@
 package negocioPropuesta.fachada;
 
-import negocioEvento.BO.EventoBO;
-import negocioEvento.BO.ReservaBO;
-import negocioPropuesta.BO.ConfigPropuestaBO;
-import negocioPropuesta.BO.PropuestaBO;
-import negocioPropuesta.control.GestorPropuesta;
-import negocioEvento.interfaces.ISubsistemaEvento;
-import negocioPropuesta.interfaces.IConfigPropuestaBO;
-import negocioPropuesta.interfaces.IPropuestaBO;
-import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 import dto.*;
 import java.util.List;
 import negocioEvento.fachada.FachadaEvento;
+import negocioEvento.interfaces.ISubsistemaEvento;
+import negocioPropuesta.BO.ConfigPropuestaBO;
+import negocioPropuesta.BO.PropuestaBO;
+import negocioPropuesta.control.GestorPropuesta;
+import negocioPropuesta.interfaces.IConfigPropuestaBO;
+import negocioPropuesta.interfaces.IPropuestaBO;
+import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 
 /**
- * Fachada encargada de proporcionar acceso a las operaciones del
- * subsistema de propuestas, delegando su ejecución al gestor.
+ * Fachada encargada de proporcionar acceso a las operaciones
+ * del subsistema de propuestas.
+ *
+ * Delega la ejecución de las operaciones al gestor.
  *
  * @author Andre
  */
@@ -24,7 +24,7 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     private final GestorPropuesta gestor;
 
     /**
-     * Constructor de la fachada con las dependencias del subsistema.
+     * Constructor que inicializa las dependencias del subsistema.
      */
     public FachadaPropuesta() {
         IConfigPropuestaBO configPropuestaBO = ConfigPropuestaBO.getInstance();
@@ -35,16 +35,16 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     }
 
     /**
-     * Constructor de la fachada de propuestas.
+     * Constructor que recibe un gestor de propuestas.
      *
-     * @param gestor Gestor encargado de coordinar las operaciones del subsistema.
+     * @param gestor Gestor encargado de coordinar las operaciones.
      */
     public FachadaPropuesta(GestorPropuesta gestor) {
         this.gestor = gestor;
     }
 
     /**
-     * Obtiene el resumen de los recursos seleccionados para un evento.
+     * Obtiene el resumen de los recursos seleccionados.
      *
      * @param idEvento Identificador del evento.
      * @return Inventario con los recursos seleccionados.
@@ -65,9 +65,9 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     }
 
     /**
-     * Solicita los equipos internos y externos disponibles.
+     * Solicita los equipos disponibles.
      *
-     * @return Lista de equipos disponibles.
+     * @return Lista de equipos internos y externos.
      */
     @Override
     public List<DTOEquipo> solicitarEquipos() {
@@ -85,10 +85,10 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     }
 
     /**
-     * Actualiza el estado de selección de un servicio.
+     * Actualiza la selección de un servicio.
      *
      * @param idServicio Identificador del servicio.
-     * @param seleccionado Estado de selección del servicio.
+     * @param seleccionado Estado de selección.
      */
     @Override
     public void seleccionarServicios(int idServicio, boolean seleccionado) {
@@ -100,7 +100,7 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
      *
      * @param idEquipo Identificador del equipo.
      * @param cantidad Cantidad solicitada.
-     * @return true si se actualizó la selección, false en caso contrario.
+     * @return true si se actualizó la selección.
      */
     @Override
     public boolean seleccionarEquipos(int idEquipo, int cantidad) {
@@ -111,8 +111,8 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
      * Actualiza la cantidad seleccionada de personal.
      *
      * @param idPersonal Identificador de la especialidad.
-     * @param cantidad Cantidad de personal solicitada.
-     * @return true si se actualizó la selección, false en caso contrario.
+     * @param cantidad Cantidad solicitada.
+     * @return true si se actualizó la selección.
      */
     @Override
     public boolean seleccionarPersonal(int idPersonal, int cantidad) {
@@ -122,7 +122,7 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     /**
      * Verifica si existen servicios seleccionados.
      *
-     * @return true si existen servicios seleccionados, false en caso contrario.
+     * @return true si existen servicios seleccionados.
      */
     @Override
     public boolean verificarSeleccionServicios() {
@@ -132,7 +132,7 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     /**
      * Verifica si existen equipos seleccionados.
      *
-     * @return true si existen equipos seleccionados, false en caso contrario.
+     * @return true si existen equipos seleccionados.
      */
     @Override
     public boolean verificarSeleccionEquipo() {
@@ -142,7 +142,7 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     /**
      * Verifica si existe personal seleccionado.
      *
-     * @return true si existe personal seleccionado, false en caso contrario.
+     * @return true si existe personal seleccionado.
      */
     @Override
     public boolean verificarSeleccionPersonal() {
@@ -154,7 +154,7 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
      *
      * @param idEquipo Identificador del equipo.
      * @param cantidad Cantidad solicitada.
-     * @return true si la cantidad es válida y está disponible.
+     * @return true si la cantidad es válida.
      */
     @Override
     public boolean validarCantidadEquipo(int idEquipo, int cantidad) {
@@ -162,20 +162,20 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     }
 
     /**
-    * Envía la propuesta para su posterior cotización.
-    *
-    * @param horarioMontaje Horario de inicio del montaje.
-    * @param horarioDesmontaje Horario de finalización del desmontaje.
-    * @param comentarios Comentarios adicionales.
-    * @return Cotización pendiente de cálculo.
-    */
+     * Envía la propuesta para su posterior cotización.
+     *
+     * @param horarioMontaje Horario de inicio del montaje.
+     * @param horarioDesmontaje Horario de finalización del desmontaje.
+     * @param comentarios Comentarios adicionales.
+     * @return Cotización pendiente de cálculo.
+     */
     @Override
     public DTOCotizacion enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios) {
         return gestor.enviarPropuestaHaciaCotizacion(horarioMontaje, horarioDesmontaje, comentarios);
     }
 
     /**
-     * Actualiza los recursos seleccionados de la propuesta actual.
+     * Actualiza los recursos de la propuesta actual.
      *
      * @param cambios Inventario con los cambios solicitados.
      * @return Propuesta temporal actualizada.
@@ -228,9 +228,9 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     }
 
     /**
-     * Busca equipos del proveedor externo mediante su nombre.
+     * Busca equipos del proveedor externo por nombre.
      *
-     * @param texto Texto utilizado para realizar la búsqueda.
+     * @param texto Nombre o texto de búsqueda.
      * @return Lista de equipos encontrados.
      */
     @Override
