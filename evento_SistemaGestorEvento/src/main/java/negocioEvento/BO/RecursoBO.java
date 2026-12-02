@@ -24,6 +24,9 @@ public class RecursoBO implements IRecursoBO {
         this.almacen = almacen;
     }
 
+    public RecursoBO(){
+        this(AlmacenDatos.getInstance());
+    }
     @Override
     public DTORecurso crearRecurso(DTORecurso dto) {
         if (dto == null) {

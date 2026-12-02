@@ -18,6 +18,9 @@ public class ClienteBO implements IClienteBO {
 
     private final AlmacenDatos almacen;
 
+    public ClienteBO(){
+        this(AlmacenDatos.getInstance());
+    }
     public ClienteBO(AlmacenDatos almacen) {
         this.almacen = (almacen);
     }

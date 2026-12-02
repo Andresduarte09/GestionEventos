@@ -35,7 +35,6 @@ public class GestorEventos {
     private ILevantamientoBO iLevantamientoBO;
     private IDetalleSolicitudBO iDetalleSolicitudBO;
     private IReservaBO iReservaBO;
-
     private static final int DURACION_EVENTO_HORAS = 5;
 
     private Map<Integer, Integer> seleccionRecursos = new LinkedHashMap<>();
@@ -44,13 +43,13 @@ public class GestorEventos {
 
         this.almacen = AlmacenDatos.getInstance();
 
-        this.iEventoBO = new EventoBO(this.almacen);
-        this.iClienteBO = new ClienteBO(this.almacen);
-        this.iRecursoBO = new RecursoBO(this.almacen);
-        this.iLocalEventoBO = new LocalEventoBO(this.almacen);
-        this.iLevantamientoBO = new LevantamientoBO(this.almacen);
-        this.iDetalleSolicitudBO = new DetalleSolicitudBO(this.almacen);
-        this.iReservaBO = new ReservaBO(this.almacen);
+        this.iEventoBO = new EventoBO();
+        this.iClienteBO = new ClienteBO();
+        this.iRecursoBO = new RecursoBO();
+        this.iLocalEventoBO = new LocalEventoBO();
+        this.iLevantamientoBO = new LevantamientoBO();
+        this.iDetalleSolicitudBO = new DetalleSolicitudBO();
+        this.iReservaBO = new ReservaBO();
     }
 
     public DTOCliente obtenerCliente(String telefono) {

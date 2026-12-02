@@ -24,6 +24,9 @@ public class DetalleSolicitudBO implements IDetalleSolicitudBO {
         this.almacen = almacen;
     }
 
+    public DetalleSolicitudBO(){
+        this(AlmacenDatos.getInstance());
+    }
     @Override
     public DTODetalleSolicitud crearDetalleSolicitud(DTODetalleSolicitud detalleDTO) {
         DetalleSolicitud detalle = DetalleSolicitudAdapter.toDomain(detalleDTO);

@@ -24,6 +24,10 @@ public class LocalEventoBO implements ILocalEventoBO {
         this.almacen = almacen;
     }
 
+    public LocalEventoBO(){
+        this(AlmacenDatos.getInstance());
+    }
+    
     @Override
     public DTOLocalEvento guardar(DTOLocalEvento dto) {
         LocalEvento local = LocalEventoAdapter.toDomain(dto);

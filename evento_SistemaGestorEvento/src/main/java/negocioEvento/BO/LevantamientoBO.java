@@ -21,7 +21,11 @@ public class LevantamientoBO implements ILevantamientoBO {
     public LevantamientoBO(AlmacenDatos almacen) {
         this.almacen = almacen;
     }
-
+    
+    public LevantamientoBO(){
+        this(AlmacenDatos.getInstance());
+    }
+    
     @Override
     public DTOLevantamiento guardar(DTOLevantamiento dto) {
         Levantamiento dominio = LevantamientoAdapter.toDomain(dto);
