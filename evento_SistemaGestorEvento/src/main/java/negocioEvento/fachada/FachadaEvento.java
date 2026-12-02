@@ -5,6 +5,7 @@
 package negocioEvento.fachada;
 
 import dto.*;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import negocioEvento.gestor.GestorEventos;
@@ -66,6 +67,10 @@ public class FachadaEvento implements ISubsistemaEvento {
     @Override
     public void limpiarRecursosSeleccionados() {
         gestor.limpiarRecursosSeleccionados();
+    }
+    @Override
+    public List<DTOReserva> consultarReservas(LocalDate fecha) {
+        return gestor.consultarReservas(fecha);
     }
     
     @Override

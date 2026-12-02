@@ -9,6 +9,8 @@ import dto.DTOEvento;
 import dto.DTOLevantamiento;
 import dto.DTOLocalEvento;
 import dto.DTORecurso;
+import dto.DTOReserva;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -30,6 +32,7 @@ public interface ISubsistemaEvento {
     public void guardarRecursos(int idEvento);
     public DTORecurso consultarRecurso(int idRecurso);
     public DTOLocalEvento consultarLocal(int idLocalEvento);
+    public List<DTOReserva> consultarReservas(LocalDate fecha);
     public List<DTOLocalEvento> obtenerLocalesDisponibles(DTOEvento evento, String tipoLocal);
     public void actualizarRecursos(String categoria, Map<Integer, Integer> cantidades);
     public Map<Integer, Integer> obtenerRecursosSeleccionados();

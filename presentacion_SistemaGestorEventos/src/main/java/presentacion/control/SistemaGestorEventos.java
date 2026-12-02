@@ -4,14 +4,6 @@
 
 package presentacion.control;
 
-import com.mycompany.persistencia.AlmacenDatos;
-import negocioEvento.BO.EventoBO;
-import negocioEvento.BO.ReservaBO;
-import subsistemaInfraestructura.fachada.FachadaInfraestructura;
-import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
-import negocioPropuesta.BO.ConfigPropuestaBO;
-import negocioPropuesta.BO.PropuestaBO;
-import negocioPropuesta.control.GestorPropuesta;
 import negocioPropuesta.fachada.FachadaPropuesta;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 
@@ -20,7 +12,10 @@ public class SistemaGestorEventos {
     public static void main(String[] args) {
 
         java.awt.EventQueue.invokeLater(() -> {
+
             ControlPresentacion control = new ControlPresentacion();
+
+
             control.iniciarSesion();
         });
     }
