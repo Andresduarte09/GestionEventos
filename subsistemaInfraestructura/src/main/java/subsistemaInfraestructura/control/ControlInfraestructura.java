@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 import subsistemaInfraestructura.dto.DTOEquipoProveedor;
 import subsistemaInfraestructura.dto.DTORecursoProveedor;
+import subsistemaInfraestructura.dto.DTORespuestaCliente;
 import subsistemaInfraestructura.interfaces.IInfraestructuraBO;
 
 public class ControlInfraestructura {
@@ -95,5 +96,9 @@ public class ControlInfraestructura {
         if (cantidad < 0) throw new IllegalArgumentException("Cantidad negativa");
         DTOEquipoProveedor equipo = consultarEquipo(idEquipo);
         return equipo != null && equipo.disponibilidad() >= cantidad;
+    }
+
+    public DTORespuestaCliente generarRespuestaCliente(List<String> conceptosCotizados) {
+        return bo.generarRespuestaCliente(conceptosCotizados);
     }
 }

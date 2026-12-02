@@ -15,6 +15,8 @@ import presentacion.control.ControlPresentacion;
 public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
     private ControlPresentacion control;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JFrameRegistrarCotizacion.class.getName());
+    private final java.util.List<javax.swing.JCheckBox> checksServicios = new java.util.ArrayList<>();
+    private subsistemaInfraestructura.dto.DTORespuestaCliente respuestaCliente;
 
     /**
      * Creates new form JFrameGenerarOrden
@@ -33,15 +35,14 @@ public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
                 }
         ));
 
-        listServicios.setSelectionMode(
-                javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SELECTION
-        );
+        panelChecklist.setLayout(new javax.swing.BoxLayout(panelChecklist, javax.swing.BoxLayout.Y_AXIS));
 
         if (this.control != null) {
             this.control.establecerContextoOrdenActual();
         }
 
         cargarServiciosCotizados();
+        generarRespuestaCliente();
         mostrarDatos();
         this.setLocationRelativeTo(null);
     }
@@ -68,7 +69,7 @@ public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
         lblEstadoInfo = new javax.swing.JLabel();
         lblMedioRecepcionInfo = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        listServicios = new javax.swing.JList<>();
+        panelChecklist = new javax.swing.JPanel();
         lblTituloGenerarOrden = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -87,7 +88,7 @@ public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
         jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
 
         lblMedioRecepcion.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblMedioRecepcion.setText("Medio de recepción:");
+        lblMedioRecepcion.setText("Respuesta de cliente:");
 
         lblServiciosCotizados.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblServiciosCotizados.setText("Servicios cotizados: ");
@@ -104,14 +105,9 @@ public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
 
         lblEstadoInfo.setText("Estado");
 
-        lblMedioRecepcionInfo.setText("Medio de recepción ");
+        lblMedioRecepcionInfo.setText("Respuesta generada por el sistema");
 
-        listServicios.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        jScrollPane1.setViewportView(listServicios);
+        jScrollPane1.setViewportView(panelChecklist);
 
         lblTituloGenerarOrden.setFont(new java.awt.Font("Segoe UI", 2, 24)); // NOI18N
         lblTituloGenerarOrden.setText("Generar orden de servicio");
@@ -219,7 +215,7 @@ public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
                 ? ""
                 : String.valueOf(jComboBox1.getSelectedItem());
 
-        java.util.List<String> serviciosSeleccionados = listServicios.getSelectedValuesList();
+        java.util.List<String> serviciosSeleccionados = obtenerServiciosSeleccionados();
 
         boolean registrado = this.control != null
                 && this.control.registrarDecisionCotizacion(
@@ -250,18 +246,57 @@ public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
             lblEstadoInfo.setText(cotizacion.getEstadoGeneral());
         }
 
-        lblMedioRecepcionInfo.setText("Presencial");
+        if (respuestaCliente != null) {
+            lblMedioRecepcionInfo.setText(respuestaCliente.getMensaje());
+        }
     }
     
     private void cargarServiciosCotizados() {
-
-        javax.swing.DefaultListModel<String> modelo = new javax.swing.DefaultListModel<>();
+        panelChecklist.removeAll();
+        checksServicios.clear();
 
         for (String servicio : control.obtenerServiciosCotizados()) {
-            modelo.addElement(servicio);
+            javax.swing.JCheckBox check = new javax.swing.JCheckBox(servicio);
+            check.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+            checksServicios.add(check);
+            panelChecklist.add(check);
         }
 
-        listServicios.setModel(modelo);
+        panelChecklist.revalidate();
+        panelChecklist.repaint();
+    }
+
+    private void generarRespuestaCliente() {
+        if (control == null) {
+            return;
+        }
+
+        try {
+            respuestaCliente = control.generarRespuestaClienteAleatoria();
+            if (respuestaCliente == null) {
+                lblMedioRecepcionInfo.setText("No se pudo generar una respuesta.");
+                return;
+            }
+
+            jComboBox1.setSelectedItem(respuestaCliente.getDecision());
+            java.util.List<String> autorizados = respuestaCliente.getConceptosAutorizados();
+            for (javax.swing.JCheckBox check : checksServicios) {
+                check.setSelected(autorizados.contains(check.getText()));
+            }
+            lblMedioRecepcionInfo.setText(respuestaCliente.getMensaje());
+        } catch (RuntimeException ex) {
+            lblMedioRecepcionInfo.setText("No se pudo consultar la respuesta del cliente: " + ex.getMessage());
+        }
+    }
+
+    private java.util.List<String> obtenerServiciosSeleccionados() {
+        java.util.List<String> seleccionados = new java.util.ArrayList<>();
+        for (javax.swing.JCheckBox check : checksServicios) {
+            if (check.isSelected()) {
+                seleccionados.add(check.getText());
+            }
+        }
+        return seleccionados;
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelarRegistro;
@@ -278,6 +313,6 @@ public class JFrameRegistrarCotizacion extends javax.swing.JFrame {
     private javax.swing.JLabel lblMedioRecepcionInfo;
     private javax.swing.JLabel lblServiciosCotizados;
     private javax.swing.JLabel lblTituloGenerarOrden;
-    private javax.swing.JList<String> listServicios;
+    private javax.swing.JPanel panelChecklist;
     // End of variables declaration//GEN-END:variables
 }

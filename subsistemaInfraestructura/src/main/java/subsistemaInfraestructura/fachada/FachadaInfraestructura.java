@@ -7,6 +7,7 @@ import subsistemaInfraestructura.cliente.ProveedorExternoHTTP;
 import subsistemaInfraestructura.control.ControlInfraestructura;
 import subsistemaInfraestructura.dto.DTOEquipoProveedor;
 import subsistemaInfraestructura.dto.DTORecursoProveedor;
+import subsistemaInfraestructura.dto.DTORespuestaCliente;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
 
 public class FachadaInfraestructura implements ISubsistemaInfraestructura {
@@ -36,4 +37,5 @@ public class FachadaInfraestructura implements ISubsistemaInfraestructura {
     @Override public DTORecursoProveedor consultarRecursoPorNombre(String nombre) { return gestor.consultarRecursoPorNombre(nombre); }
     @Override public float consultarTarifaEquipo(int id) { return gestor.consultarTarifaEquipo(id); }
     @Override public boolean verificarDisponibilidad(int id, int cantidad) { return gestor.verificarDisponibilidad(id, cantidad); }
+    @Override public DTORespuestaCliente generarRespuestaCliente(List<String> conceptosCotizados) { return gestor.generarRespuestaCliente(conceptosCotizados); }
 }

@@ -3,6 +3,7 @@ import dto.DTOEquipo;
 import java.util.List;
 import subsistemaInfraestructura.dto.DTOEquipoProveedor;
 import subsistemaInfraestructura.dto.DTORecursoProveedor;
+import subsistemaInfraestructura.dto.DTORespuestaCliente;
 
 public interface ISubsistemaInfraestructura {
     // Adaptación al DTO mutable que ya usa el subsistema de propuesta.
@@ -15,4 +16,5 @@ public interface ISubsistemaInfraestructura {
     DTORecursoProveedor consultarRecursoPorNombre(String nombre);
     float consultarTarifaEquipo(int idEquipo);
     boolean verificarDisponibilidad(int idEquipo, int cantidad);
+    DTORespuestaCliente generarRespuestaCliente(List<String> conceptosCotizados);
 }

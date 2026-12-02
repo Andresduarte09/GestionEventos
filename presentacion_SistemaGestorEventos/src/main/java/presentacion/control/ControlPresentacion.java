@@ -18,6 +18,8 @@ import negocioCotizacion.interfaces.ISubsistemaCotizacion;
 import negocioOrden.fachada.FachadaOrden;
 import negocioOrden.interfaces.ISubsistemaOrden;
 import negocioPropuesta.fachada.FachadaPropuesta;
+import subsistemaInfraestructura.fachada.FachadaInfraestructura;
+import subsistemaInfraestructura.dto.DTORespuestaCliente;
 
 /**
  * Control de navegación y comunicación entre las pantallas y los subsistemas.
@@ -776,6 +778,12 @@ public class ControlPresentacion {
         return subsistemaOrden.obtenerServiciosCotizados();
     }
 
+    public DTORespuestaCliente generarRespuestaClienteAleatoria() {
+        establecerContextoOrdenActual();
+        List<String> conceptos = subsistemaOrden.obtenerServiciosCotizados();
+        return FachadaInfraestructura.getInstance().generarRespuestaCliente(conceptos);
+    }
+
     
     public boolean registrarDecisionCotizacion(String decision, List<String> serviciosSeleccionados) {
 
@@ -784,26 +792,34 @@ public class ControlPresentacion {
             return false;
         }
 
-        if ("Aceptación parcial".equals(decision)
-                && (serviciosSeleccionados == null || serviciosSeleccionados.isEmpty())) {
-            JOptionPane.showMessageDialog(null, "Selecciona los servicios que el cliente acepta.");
-            return false;
-        }
-
         establecerContextoOrdenActual();
 
+        List<String> todosLosConceptos = subsistemaOrden.obtenerServiciosCotizados();
+        List<String> conceptosSeleccionados = serviciosSeleccionados == null
+                ? new ArrayList<>() : new ArrayList<>(serviciosSeleccionados);
         List<String> conceptosAutorizados = new ArrayList<>();
 
         if ("Aceptación total".equals(decision)) {
-            conceptosAutorizados.addAll(subsistemaOrden.obtenerServiciosCotizados());
+            if (conceptosSeleccionados.size() != todosLosConceptos.size()
+                    || !conceptosSeleccionados.containsAll(todosLosConceptos)) {
+                JOptionPane.showMessageDialog(null,
+                        "Para registrar una aceptación total debes seleccionar todos los conceptos.",
+                        "Selección incompleta", JOptionPane.WARNING_MESSAGE);
+                return false;
+            }
+            conceptosAutorizados.addAll(todosLosConceptos);
         } else if ("Aceptación parcial".equals(decision)) {
-            conceptosAutorizados.addAll(serviciosSeleccionados);
+            if (conceptosSeleccionados.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Selecciona los conceptos que el cliente acepta.");
+                return false;
+            }
+            conceptosAutorizados.addAll(conceptosSeleccionados);
         }
 
         try {
             boolean procesada = subsistemaOrden.registrarDecisionCotizacion(
                     decision,
-                    serviciosSeleccionados
+                    conceptosAutorizados
             );
 
             if (!procesada) {
