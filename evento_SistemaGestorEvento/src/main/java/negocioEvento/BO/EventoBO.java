@@ -4,13 +4,14 @@
  */
 package negocioEvento.BO;
 
+import adapters.EventoAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOEvento;
+import modelo.Evento;
 import negocioEvento.interfaces.IEventoBO;
 
-
 /**
- *
+ * 
  * @author Ale
  */
 public class EventoBO implements IEventoBO {
@@ -22,32 +23,59 @@ public class EventoBO implements IEventoBO {
     }
 
     public EventoBO(AlmacenDatos almacen) {
-        this.almacen = almacen;
+        this.almacen = (almacen);
     }
 
     @Override
-    public DTOEvento guardar(DTOEvento evento) {
-        int nuevoId = almacen.getEventos().size() + 1;
-        evento.setIdEvento(nuevoId);
-        almacen.registrarEvento(evento);
-        return evento;
+    public DTOEvento guardar(DTOEvento eventoDTO) {
+        Evento evento = EventoAdapter.toDomain(eventoDTO);
+
+        int nuevoId = almacen.getEventos().stream()
+                .mapToInt(DTOEvento::getIdEvento)
+                .max()
+                .orElse(0) + 1;
+
+        Evento eventoConId = new Evento(
+                nuevoId,
+                evento.tipo(),
+                evento.fecha(),
+                evento.ubicacion(),
+                evento.fechaRegistro(),
+                evento.numeroAsistentes(),
+                evento.necesidadesIniciales(),
+                evento.horaInicio(),
+                evento.horaFin(),
+                evento.observaciones(),
+                evento.estadoAtencion(),
+                evento.idLocalEvento(),
+                evento.detalles()
+        );
+        DTOEvento dtoGuardado = EventoAdapter.toDTO(eventoConId);
+        almacen.registrarEvento(dtoGuardado);
+        return dtoGuardado;
     }
 
     @Override
     public DTOEvento consultar(int idEvento) {
-        for (DTOEvento e : almacen.getEventos()) {
-            if (e.getIdEvento() == idEvento) {
-                return e;
+        for (DTOEvento dto : almacen.getEventos()) {
+            Evento evento = EventoAdapter.toDomain(dto);
+
+            if (evento.id() == idEvento) {
+                return EventoAdapter.toDTO(evento);
             }
         }
+
         return null;
     }
 
     @Override
-    public void actualizar(DTOEvento evento) {
+    public void actualizar(DTOEvento eventoDTO) {
+        Evento evento = EventoAdapter.toDomain(eventoDTO);
+        DTOEvento dtoActualizado = EventoAdapter.toDTO(evento);
+
         for (int i = 0; i < almacen.getEventos().size(); i++) {
-            if (almacen.getEventos().get(i).getIdEvento() == evento.getIdEvento()) {
-                almacen.getEventos().set(i, evento);
+            if (almacen.getEventos().get(i).getIdEvento() == evento.id()) {
+                almacen.getEventos().set(i, dtoActualizado);
                 return;
             }
         }

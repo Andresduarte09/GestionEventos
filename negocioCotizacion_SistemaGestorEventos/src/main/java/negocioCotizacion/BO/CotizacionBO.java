@@ -4,6 +4,11 @@
  */
 package negocioCotizacion.BO;
 
+import adapters.CotizacionAdapter;
+import adapters.EventoAdapter;
+import adapters.LocalEventoAdapter;
+import adapters.RecursoAdapter;
+import adapters.VersionCotizacionAdapter;
 import negocioCotizacion.interfaces.ICotizacionBO;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOCotizacion;
@@ -14,6 +19,11 @@ import java.util.ArrayList;
 import dto.DTORecurso;
 import dto.DTOEvento;
 import dto.DTOLocalEvento;
+import modelo.Cotizacion;
+import modelo.Evento;
+import modelo.LocalEvento;
+import modelo.Recurso;
+import modelo.VersionCotizacion;
 
 /**
  *
@@ -90,18 +100,26 @@ public class CotizacionBO implements ICotizacionBO {
     @Override
     public DTORecurso consultarRecursoPorNombre(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre del recurso no es válido.");
-        }
-        DTORecurso encontrado = null;
-        for (DTORecurso recurso : almacen.getRecursos()) {
-            if (recurso.getNombre() != null && recurso.getNombre().trim().equalsIgnoreCase(nombre.trim())) {
-                if (encontrado != null) {
-                    throw new IllegalStateException("Existen varios recursos con el nombre: " + nombre);
-                }
-                encontrado = recurso;
+                throw new IllegalArgumentException("El nombre del recurso no es válido.");
             }
-        }
-        return encontrado;
+
+            DTORecurso encontrado = null;
+
+            for (DTORecurso recursoDTO : almacen.getRecursos()) {
+                Recurso recurso = RecursoAdapter.toDomain(recursoDTO);
+
+                if (recurso.nombre() != null
+                        && recurso.nombre().trim().equalsIgnoreCase(nombre.trim())) {
+                    if (encontrado != null) {
+                        throw new IllegalStateException(
+                                "Existen varios recursos con el nombre: " + nombre
+                        );
+                    }
+                    encontrado = RecursoAdapter.toDTO(recurso);
+                }
+            }
+
+            return encontrado;
     }
 
     /**
@@ -112,9 +130,11 @@ public class CotizacionBO implements ICotizacionBO {
      */
     @Override
     public DTORecurso consultarRecurso(int idRecurso) {
-        for (DTORecurso recurso : almacen.getRecursos()) {
-            if (recurso.getIdRecurso() == idRecurso) {
-                return recurso;
+        for (DTORecurso recursoDTO : almacen.getRecursos()) {
+            Recurso recurso = RecursoAdapter.toDomain(recursoDTO);
+
+            if (recurso.id() == idRecurso) {
+                return RecursoAdapter.toDTO(recurso);
             }
         }
         return null;
@@ -128,9 +148,10 @@ public class CotizacionBO implements ICotizacionBO {
      */
     @Override
     public DTOEvento consultarEvento(int idEvento) {
-        for (DTOEvento evento : almacen.getEventos()) {
-            if (evento.getIdEvento() == idEvento) {
-                return evento;
+        for (DTOEvento eventoDTO : almacen.getEventos()) {
+            Evento evento = EventoAdapter.toDomain(eventoDTO);
+            if (evento.id() == idEvento) {
+                return EventoAdapter.toDTO(evento);
             }
         }
         return null;
@@ -144,9 +165,11 @@ public class CotizacionBO implements ICotizacionBO {
      */
     @Override
     public DTOLocalEvento consultarLocal(int idLocal) {
-        for (DTOLocalEvento local : almacen.getLocalesEvento()) {
-            if (local.getIdLocalEvento() == idLocal) {
-                return local;
+        for (DTOLocalEvento localDTO : almacen.getLocalesEvento()) {
+            LocalEvento local = LocalEventoAdapter.toDomain(localDTO);
+
+            if (local.id() == idLocal) {
+                return LocalEventoAdapter.toDTO(local);
             }
         }
         return null;
@@ -164,20 +187,25 @@ public class CotizacionBO implements ICotizacionBO {
             throw new IllegalArgumentException("La cotizacion debe tener un ID valido.");
         }
 
-        if (cotizacion.getIdPropuesta() <= 0) {
+        Cotizacion cotizacionDominio =
+                CotizacionAdapter.toDomain(cotizacion);
+
+        if (cotizacionDominio.idPropuesta() <= 0) {
             throw new IllegalArgumentException("La cotizacion debe tener una propuesta valida.");
         }
 
-        if (consultar(cotizacion.getID()) != null) {
+        if (consultar(cotizacionDominio.id()) != null) {
             throw new IllegalArgumentException("Ya existe una cotizacion con ese ID.");
         }
 
-        if (consultarPorPropuesta(cotizacion.getIdPropuesta()) != null) {
+        if (consultarPorPropuesta(cotizacionDominio.idPropuesta()) != null) {
             throw new IllegalArgumentException("Ya existe una cotizacion para esta propuesta.");
         }
 
-        almacen.registrarCotizacion(cotizacion);
-        return cotizacion;
+        DTOCotizacion cotizacionAdaptada = CotizacionAdapter.toDTO(cotizacionDominio);
+
+        almacen.registrarCotizacion(cotizacionAdaptada);
+        return cotizacionAdaptada;
     }
 
     /**
@@ -188,12 +216,13 @@ public class CotizacionBO implements ICotizacionBO {
      */
     @Override
     public DTOCotizacion consultar(int idCotizacion) {
-        for (DTOCotizacion cotizacion : almacen.getCotizaciones()) {
-            if (cotizacion.getID() == idCotizacion) {
-                return cotizacion;
+        for (DTOCotizacion cotizacionDTO : almacen.getCotizaciones()) {
+            Cotizacion cotizacion = CotizacionAdapter.toDomain(cotizacionDTO);
+
+            if (cotizacion.id() == idCotizacion) {
+                return CotizacionAdapter.toDTO(cotizacion);
             }
         }
-
         return null;
     }
 
@@ -206,12 +235,16 @@ public class CotizacionBO implements ICotizacionBO {
     @Override
     public DTOCotizacion consultarPorPropuesta(int idPropuesta) {
         if (idPropuesta <= 0) {
-            throw new IllegalArgumentException("El ID de la propuesta debe ser mayor que cero.");
+            throw new IllegalArgumentException(
+                    "El ID de la propuesta debe ser mayor que cero."
+            );
         }
 
-        for (DTOCotizacion cotizacion : almacen.getCotizaciones()) {
-            if (cotizacion.getIdPropuesta() == idPropuesta) {
-                return cotizacion;
+        for (DTOCotizacion cotizacionDTO : almacen.getCotizaciones()) {
+            Cotizacion cotizacion = CotizacionAdapter.toDomain(cotizacionDTO);
+
+            if (cotizacion.idPropuesta() == idPropuesta) {
+                return CotizacionAdapter.toDTO(cotizacion);
             }
         }
 
@@ -239,16 +272,21 @@ public class CotizacionBO implements ICotizacionBO {
             throw new IllegalArgumentException("La propuesta debe tener un ID valido.");
         }
 
-        DTOCotizacion asociada = consultarPorPropuesta(cotizacion.getIdPropuesta());
+        DTOCotizacion asociada =
+                consultarPorPropuesta(cotizacion.getIdPropuesta());
 
         if (asociada != null && asociada.getID() != cotizacion.getID()) {
-            throw new IllegalArgumentException("La propuesta ya tiene otra cotizacion asociada.");
+            throw new IllegalArgumentException(
+                    "La propuesta ya tiene otra cotizacion asociada."
+            );
         }
 
-        existente.setFecha(cotizacion.getFecha());
-        existente.setEstadoGeneral(cotizacion.getEstadoGeneral());
-        existente.setReglaDescuento(cotizacion.getReglaDescuento());
-        existente.setIdPropuesta(cotizacion.getIdPropuesta());
+        Cotizacion cotizacionDominio = CotizacionAdapter.toDomain(cotizacion);
+
+        existente.setFecha(cotizacionDominio.fecha());
+        existente.setEstadoGeneral(cotizacionDominio.estado());
+        existente.setReglaDescuento(cotizacionDominio.reglaDescuento());
+        existente.setIdPropuesta(cotizacionDominio.idPropuesta());
     }
 
     /**
@@ -263,27 +301,43 @@ public class CotizacionBO implements ICotizacionBO {
             throw new IllegalArgumentException("La version debe tener un ID valido.");
         }
 
-        if (version.getIdCotizacion() <= 0 || consultar(version.getIdCotizacion()) == null) {
+        VersionCotizacion versionDominio =
+                VersionCotizacionAdapter.toDomain(version);
+
+        if (versionDominio.idCotizacion() <= 0
+                || consultar(versionDominio.idCotizacion()) == null) {
             throw new IllegalArgumentException("La cotizacion asociada no existe.");
         }
 
-        if (version.getNumero() <= 0) {
-            throw new IllegalArgumentException("El numero de version debe ser mayor que cero.");
+        if (versionDominio.numero() <= 0) {
+            throw new IllegalArgumentException(
+                    "El numero de version debe ser mayor que cero."
+            );
         }
 
-        if (consultarVersion(version.getID()) != null) {
-            throw new IllegalArgumentException("Ya existe una version con ese ID.");
+        if (consultarVersion(versionDominio.id()) != null) {
+            throw new IllegalArgumentException(
+                    "Ya existe una version con ese ID."
+            );
         }
 
-        for (DTOVersionCotizacion existente : almacen.getVersionesCotizacion()) {
-            if (existente.getIdCotizacion() == version.getIdCotizacion()
-                    && existente.getNumero() == version.getNumero()) {
-                throw new IllegalArgumentException("Ya existe ese numero de version para la cotizacion.");
+        for (DTOVersionCotizacion existenteDTO
+                : almacen.getVersionesCotizacion()) {
+            VersionCotizacion existente = VersionCotizacionAdapter.toDomain(existenteDTO);
+
+            if (existente.idCotizacion() == versionDominio.idCotizacion()
+                    && existente.numero() == versionDominio.numero()) {
+                throw new IllegalArgumentException(
+                        "Ya existe ese numero de version para la cotizacion."
+                );
             }
         }
 
-        almacen.registrarVersionCotizacion(version);
-        return version;
+        DTOVersionCotizacion versionAdaptada =
+                VersionCotizacionAdapter.toDTO(versionDominio);
+
+        almacen.registrarVersionCotizacion(versionAdaptada);
+        return versionAdaptada;
     }
 
     /**

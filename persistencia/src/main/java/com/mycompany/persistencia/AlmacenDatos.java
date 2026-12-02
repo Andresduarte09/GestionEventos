@@ -189,7 +189,7 @@ public class AlmacenDatos {
     private DTODetalleSolicitud crearDetalleSolicitud(int id, String categoria, String descripcion,
             String preferencias, int cantidad, String observaciones) {
         DTODetalleSolicitud d = new DTODetalleSolicitud();
-//        d.setDetalleSolicitud(id);
+        d.setIdDetalleSolicitud(id);
         d.setCategoriaSolicitada(categoria);
         d.setDescripcionSolicitud(descripcion);
         d.setPreferencias(preferencias);

@@ -4,20 +4,21 @@
  */
 package negocioEvento.BO;
 
+import adapters.ReservaAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOReserva;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import modelo.Reserva;
 import negocioEvento.interfaces.IReservaBO;
 
-
 /**
- *
+ * 
  * @author Andres
  */
 public class ReservaBO implements IReservaBO {
-    
+
     private final AlmacenDatos almacen;
 
     public ReservaBO() {
@@ -30,34 +31,68 @@ public class ReservaBO implements IReservaBO {
 
     @Override
     public List<DTOReserva> consultar(LocalDate fecha) {
-        List<DTOReserva> reservasEncontradas = new ArrayList<>();
-        for (DTOReserva r : almacen.getReservas()) {
-            if (r.getFecha() != null && r.getFecha().equals(fecha)) {
-                reservasEncontradas.add(r);
+        List<DTOReserva> resultado = new ArrayList<>();
+
+        for (DTOReserva dto : almacen.getReservas()) {
+            Reserva reserva = ReservaAdapter.toDomain(dto);
+
+            if (reserva.fecha() != null && reserva.fecha().equals(fecha)) {
+                resultado.add(ReservaAdapter.toDTO(reserva));
             }
         }
-        return reservasEncontradas;
+
+        return resultado;
     }
 
     @Override
-    public void guardar(DTOReserva reserva) {
-        //esta parte actualiza una reserva del evento
-        //si ya estaba reservado
-        for (DTOReserva existente : almacen.getReservas()) {
-            if (existente.getIdEvento() == reserva.getIdEvento()) {
-                existente.setFecha(reserva.getFecha());
-                existente.setHoraInicio(reserva.getHoraInicio());
-                existente.setHoraFin(reserva.getHoraFin());
-                existente.setIdLocalEvento(reserva.getIdLocalEvento());
-                existente.setEstado(reserva.getEstado());
+    public void guardar(DTOReserva dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("La reserva no puede ser nula.");
+        }
+
+        Reserva reservaNueva = ReservaAdapter.toDomain(dto);
+
+        for (int i = 0; i < almacen.getReservas().size(); i++) {
+            Reserva existente = ReservaAdapter.toDomain(
+                    almacen.getReservas().get(i)
+            );
+
+            if (existente.idEvento() == reservaNueva.idEvento()) {
+                Reserva actualizada = new Reserva(
+                        existente.id(),
+                        reservaNueva.idEvento(),
+                        reservaNueva.fecha(),
+                        reservaNueva.horaInicio(),
+                        reservaNueva.horaFin(),
+                        reservaNueva.estado(),
+                        reservaNueva.idLocalEvento()
+                );
+
+                almacen.getReservas().set(
+                        i,
+                        ReservaAdapter.toDTO(actualizada)
+                );
                 return;
             }
         }
 
-        int nuevoId = almacen.getReservas().stream().mapToInt(DTOReserva::getIdReserva).max().orElse(0) + 1;
+        int nuevoId = almacen.getReservas().stream()
+                .mapToInt(DTOReserva::getIdReserva)
+                .max()
+                .orElse(0) + 1;
 
-        reserva.setIdReserva(nuevoId);
-        reserva.setEstado("Reservado");
-        almacen.getReservas().add(reserva);
+        Reserva reservaGuardada = new Reserva(
+                nuevoId,
+                reservaNueva.idEvento(),
+                reservaNueva.fecha(),
+                reservaNueva.horaInicio(),
+                reservaNueva.horaFin(),
+                "Reservado",
+                reservaNueva.idLocalEvento()
+        );
+
+        almacen.getReservas().add(
+                ReservaAdapter.toDTO(reservaGuardada)
+        );
     }
 }
