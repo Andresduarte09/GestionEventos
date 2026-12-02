@@ -4,19 +4,20 @@
  */
 package negocioEvento.BO;
 
+import adapters.LocalEventoAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOLocalEvento;
 import java.util.ArrayList;
 import java.util.List;
+import modelo.LocalEvento;
 import negocioEvento.interfaces.ILocalEventoBO;
 
-
 /**
- *
+ * 
  * @author Ale
  */
 public class LocalEventoBO implements ILocalEventoBO {
-    
+
     private final AlmacenDatos almacen;
 
     public LocalEventoBO(AlmacenDatos almacen) {
@@ -24,29 +25,41 @@ public class LocalEventoBO implements ILocalEventoBO {
     }
 
     @Override
-    public DTOLocalEvento guardar(DTOLocalEvento local) {
-        almacen.getLocalesEvento().add(local);
-        return local;
+    public DTOLocalEvento guardar(DTOLocalEvento dto) {
+        LocalEvento local = LocalEventoAdapter.toDomain(dto);
+        DTOLocalEvento dtoGuardado = LocalEventoAdapter.toDTO(local);
+        almacen.getLocalesEvento().add(dtoGuardado);
+        return dtoGuardado;
     }
 
     @Override
     public DTOLocalEvento consultar(int idLocalEvento) {
-        for (DTOLocalEvento l : almacen.getLocalesEvento()) {
-            if (l.getIdLocalEvento() == idLocalEvento) {
-                return l;
+        for (DTOLocalEvento dto : almacen.getLocalesEvento()) {
+            LocalEvento local = LocalEventoAdapter.toDomain(dto);
+
+            if (local.id() == idLocalEvento) {
+                return LocalEventoAdapter.toDTO(local);
             }
         }
         return null;
     }
 
     @Override
-    public List<DTOLocalEvento> obtenerLocalFiltrado(String tipoLocal, int asistentes) {
-        List<DTOLocalEvento> filtrados = new ArrayList<>();
-        for (DTOLocalEvento l : almacen.getLocalesEvento()) {
-            boolean coincide = (tipoLocal == null || l.getTipoLocal().equalsIgnoreCase(tipoLocal));
+    public List<DTOLocalEvento> obtenerLocalFiltrado(
+            String tipoLocal,
+            int asistentes) {
 
-            if (coincide && l.getCapacidad() >= asistentes) {
-                filtrados.add(l);
+        List<DTOLocalEvento> filtrados = new ArrayList<>();
+
+        for (DTOLocalEvento dto : almacen.getLocalesEvento()) {
+            LocalEvento local = LocalEventoAdapter.toDomain(dto);
+
+            boolean coincideTipo = tipoLocal == null
+                    || (local.tipo() != null
+                    && local.tipo().equalsIgnoreCase(tipoLocal));
+
+            if (coincideTipo && local.capacidad() >= asistentes) {
+                filtrados.add(LocalEventoAdapter.toDTO(local));
             }
         }
         return filtrados;

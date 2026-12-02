@@ -4,6 +4,9 @@
  */
 package negocioPropuesta.BO;
 
+import adapters.EventoAdapter;
+import adapters.InventarioAdapter;
+import adapters.PropuestaAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import negocioPropuesta.interfaces.IPropuestaBO;
 import dto.*;
@@ -11,6 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
+import modelo.Evento;
+import modelo.Inventario;
+import modelo.Propuesta;
 
 /**
  * Clase encargada de administrar las propuestas y conservar
@@ -62,41 +68,43 @@ public class PropuestaBO implements IPropuestaBO {
     * @throws IllegalArgumentException Si el evento no existe o la propuesta no tiene inventario.
     */
    @Override
-   public synchronized DTOPropuesta guardar(DTOPropuesta propuesta) {
-       if (propuesta == null) {
-           return null;
-       }
+    public synchronized DTOPropuesta guardar(DTOPropuesta propuesta) {
+        if (propuesta == null) {
+            return null;
+        }
 
-       if (!existeEvento(propuesta.getIdEvento())) {
-           throw new IllegalArgumentException("El evento no existe.");
-       }
+        Propuesta propuestaDominio = PropuestaAdapter.toDomain(propuesta);
 
-       if (propuesta.getInventario() == null) {
-           throw new IllegalArgumentException("La propuesta no tiene inventario.");
-       }
+        if (!existeEvento(propuestaDominio.idEvento())) {
+            throw new IllegalArgumentException("El evento no existe.");
+        }
 
-       // Conservar el identificador y folio de la propuesta existente.
-       if (propuesta.getIdPropuesta() <= 0) {
-           for (DTOPropuesta anterior : propuestas) {
-               if (anterior.getIdEvento() == propuesta.getIdEvento()) {
-                   propuesta.setIdPropuesta(anterior.getIdPropuesta());
-                   propuesta.setFolio(anterior.getFolio());
-                   break;
-               }
-           }
-       }
+        if (propuestaDominio.inventario() == null) {
+            throw new IllegalArgumentException("La propuesta no tiene inventario.");
+        }
 
-       // Generar un identificador para una propuesta nueva.
-       if (propuesta.getIdPropuesta() <= 0) {
-           int id = 1;
+        // Conservar el identificador y folio de la propuesta existente.
+        if (propuesta.getIdPropuesta() <= 0) {
+            for (DTOPropuesta anterior : propuestas) {
+                if (anterior.getIdEvento() == propuesta.getIdEvento()) {
+                    propuesta.setIdPropuesta(anterior.getIdPropuesta());
+                    propuesta.setFolio(anterior.getFolio());
+                    break;
+                }
+            }
+        }
 
-           for (DTOPropuesta p : propuestas) {
-               if (p.getIdPropuesta() >= id) {
-                   id = p.getIdPropuesta() + 1;
-               }
-           }
-           propuesta.setIdPropuesta(id);
-       }
+        // Generar un identificador para una propuesta nueva.
+        if (propuesta.getIdPropuesta() <= 0) {
+            int id = 1;
+
+            for (DTOPropuesta p : propuestas) {
+                if (p.getIdPropuesta() >= id) {
+                    id = p.getIdPropuesta() + 1;
+                }
+            }
+            propuesta.setIdPropuesta(id);
+        }
 
        // Generar el folio si todavía no existe.
        if (propuesta.getFolio() == null || propuesta.getFolio().isBlank()) {
@@ -117,9 +125,12 @@ public class PropuestaBO implements IPropuestaBO {
      */
     @Override
     public synchronized DTOPropuesta consultar(int idPropuesta) {
-        for (DTOPropuesta propuesta : propuestas) {
-            if (propuesta.getIdPropuesta() == idPropuesta) {
-                return copiarPropuesta(propuesta);
+        for (DTOPropuesta propuestaDTO : propuestas) {
+            modelo.Propuesta propuestaDominio =
+                    PropuestaAdapter.toDomain(propuestaDTO);
+
+            if (propuestaDominio.id() == idPropuesta) {
+                return copiarPropuesta(propuestaDTO);
             }
         }
         return null;
@@ -157,10 +168,15 @@ public class PropuestaBO implements IPropuestaBO {
         }
 
         DTOInventario seleccion = consultarSeleccion(idEvento);
-        DTOInventario copia = copiarInventario(cambios);
+
+        Inventario cambiosDominio = InventarioAdapter.toDomain(cambios);
+
+        DTOInventario copia = InventarioAdapter.toDTO(cambiosDominio);
 
         for (DTOServicio cambio : copia.getServicios()) {
-            seleccion.getServicios().removeIf(s -> s.getIdServicio() == cambio.getIdServicio());
+            seleccion.getServicios().removeIf(
+                    s -> s.getIdServicio() == cambio.getIdServicio()
+            );
 
             if (cambio.isSeleccionado()) {
                 seleccion.getServicios().add(cambio);
@@ -168,7 +184,9 @@ public class PropuestaBO implements IPropuestaBO {
         }
 
         for (DTOEquipo cambio : copia.getEquipos()) {
-            seleccion.getEquipos().removeIf(e -> e.getIdEquipo() == cambio.getIdEquipo());
+            seleccion.getEquipos().removeIf(
+                    e -> e.getIdEquipo() == cambio.getIdEquipo()
+            );
 
             if (cambio.getCantidadSeleccionada() > 0) {
                 seleccion.getEquipos().add(cambio);
@@ -176,7 +194,9 @@ public class PropuestaBO implements IPropuestaBO {
         }
 
         for (DTOPersonal cambio : copia.getPersonal()) {
-            seleccion.getPersonal().removeIf(p -> p.getIdEspecialidad() == cambio.getIdEspecialidad());
+            seleccion.getPersonal().removeIf(
+                    p -> p.getIdEspecialidad() == cambio.getIdEspecialidad()
+            );
 
             if (cambio.getCantidad() > 0) {
                 seleccion.getPersonal().add(cambio);
@@ -193,8 +213,10 @@ public class PropuestaBO implements IPropuestaBO {
      * @return true si el evento existe, false en caso contrario.
      */
     private boolean existeEvento(int idEvento) {
-        for (DTOEvento evento : almacen.getEventos()) {
-            if (evento.getIdEvento() == idEvento) {
+        for (DTOEvento eventoDTO : almacen.getEventos()) {
+            Evento evento = EventoAdapter.toDomain(eventoDTO);
+
+            if (evento.id() == idEvento) {
                 return true;
             }
         }

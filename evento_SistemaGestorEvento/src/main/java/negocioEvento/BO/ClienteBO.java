@@ -3,13 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package negocioEvento.BO;
+
+import adapters.ClienteAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOCliente;
+import modelo.Cliente;
 import negocioEvento.interfaces.IClienteBO;
 
-
 /**
- *
+ * 
  * @author Ale
  */
 public class ClienteBO implements IClienteBO {
@@ -17,25 +19,41 @@ public class ClienteBO implements IClienteBO {
     private final AlmacenDatos almacen;
 
     public ClienteBO(AlmacenDatos almacen) {
-        this.almacen = almacen;
+        this.almacen = (almacen);
     }
 
     @Override
-    public DTOCliente guardar(DTOCliente cliente) {
-        int nuevoId = almacen.getClientes().size() + 1;
-        cliente.setIdCliente(nuevoId);
-        almacen.registrarCliente(cliente);
-        return cliente;
+    public DTOCliente guardar(DTOCliente clienteDTO) {
+        Cliente cliente = ClienteAdapter.toDomain(clienteDTO);
+
+        int nuevoId = almacen.getClientes().stream()
+                .mapToInt(DTOCliente::getIdCliente)
+                .max()
+                .orElse(0) + 1;
+
+        Cliente clienteConId = new Cliente(
+                nuevoId,
+                cliente.nombre(),
+                cliente.correo(),
+                cliente.telefono(),
+                cliente.telefonoAlt()
+        );
+
+        DTOCliente dtoGuardado = ClienteAdapter.toDTO(clienteConId);
+        almacen.registrarCliente(dtoGuardado);
+        return dtoGuardado;
     }
 
     @Override
     public DTOCliente consultarPorTelefono(String telefono) {
-        for (DTOCliente c : almacen.getClientes()) {
-            if (c.getTelefono() != null && c.getTelefono().equals(telefono)) {
-                return c;
+        for (DTOCliente dto : almacen.getClientes()) {
+            Cliente cliente = ClienteAdapter.toDomain(dto);
+
+            if (cliente.telefono() != null
+                    && cliente.telefono().equals(telefono)) {
+                return ClienteAdapter.toDTO(cliente);
             }
         }
         return null;
     }
 }
-

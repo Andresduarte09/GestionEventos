@@ -50,6 +50,11 @@
             <version>1.11.4</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>objetosNegocio_SistemaGestorEventos</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>  
     <build>
         <plugins>

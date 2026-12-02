@@ -4,15 +4,16 @@
  */
 package negocioEvento.BO;
 
+import adapters.RecursoAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTORecurso;
 import java.util.ArrayList;
 import java.util.List;
+import modelo.Recurso;
 import negocioEvento.interfaces.IRecursoBO;
 
-
 /**
- *
+ * 
  * @author Andres
  */
 public class RecursoBO implements IRecursoBO {
@@ -24,22 +25,36 @@ public class RecursoBO implements IRecursoBO {
     }
 
     @Override
-    public DTORecurso crearRecurso(DTORecurso recurso) {
-        almacen.getRecursos().add(recurso);
-        return recurso;
-    }
+    public DTORecurso crearRecurso(DTORecurso dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("El recurso no puede ser nulo.");
+        }
 
+        Recurso recurso = RecursoAdapter.toDomain(dto);
+        DTORecurso dtoGuardado = RecursoAdapter.toDTO(recurso);
+        almacen.getRecursos().add(dtoGuardado);
+        return dtoGuardado;
+    }
     @Override
     public DTORecurso consultarRecurso(int idRecurso) {
-        for (DTORecurso r : almacen.getRecursos()) {
-            if (r.getIdRecurso() == idRecurso) {
-                return r;
+        for (DTORecurso dto : almacen.getRecursos()) {
+            Recurso recurso = RecursoAdapter.toDomain(dto);
+
+            if (recurso.id() == idRecurso) {
+                return RecursoAdapter.toDTO(recurso);
             }
         }
         return null;
     }
     @Override
     public List<DTORecurso> obtenerTodosLosRecursos() {
-        return new ArrayList<>(almacen.getRecursos());
+        List<DTORecurso> resultado = new ArrayList<>();
+
+        for (DTORecurso dto : almacen.getRecursos()) {
+            resultado.add(
+                    RecursoAdapter.toDTO(RecursoAdapter.toDomain(dto))
+            );
+        }
+        return resultado;
     }
 }

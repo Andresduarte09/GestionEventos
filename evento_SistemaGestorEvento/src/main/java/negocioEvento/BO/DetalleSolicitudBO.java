@@ -3,14 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package negocioEvento.BO;
+
+import adapters.DetalleSolicitudAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTODetalleSolicitud;
 import dto.DTOEvento;
+import java.util.ArrayList;
+import modelo.DetalleSolicitud;
 import negocioEvento.interfaces.IDetalleSolicitudBO;
 
-
 /**
- *
+ * 
  * @author Andres
  */
 public class DetalleSolicitudBO implements IDetalleSolicitudBO {
@@ -22,31 +25,51 @@ public class DetalleSolicitudBO implements IDetalleSolicitudBO {
     }
 
     @Override
-    public DTODetalleSolicitud crearDetalleSolicitud(DTODetalleSolicitud detalle) {
+    public DTODetalleSolicitud crearDetalleSolicitud(DTODetalleSolicitud detalleDTO) {
+        DetalleSolicitud detalle = DetalleSolicitudAdapter.toDomain(detalleDTO);
         int nuevoId = almacen.getDetallesSolicitud().stream()
-                .mapToInt(DTODetalleSolicitud::getIdDetalleSolicitud).max().orElse(0) + 1;
-        detalle.setIdDetalleSolicitud(nuevoId);
-        almacen.getDetallesSolicitud().add(detalle);
+                .mapToInt(DTODetalleSolicitud::getIdDetalleSolicitud)
+                .max()
+                .orElse(0) + 1;
 
-        for (DTOEvento e : almacen.getEventos()) {
-            if (e.getIdEvento() == detalle.getIdEvento()) {
-                if (e.getDetallesSolicitud() == null) {
-                    e.setDetallesSolicitud(new java.util.ArrayList<>());
+        DetalleSolicitud detalleConId = new DetalleSolicitud(
+                nuevoId,
+                detalle.idEvento(),
+                detalle.idRecurso(),
+                detalle.categoria(),
+                detalle.descripcion(),
+                detalle.preferencias(),
+                detalle.cantidad(),
+                detalle.observaciones()
+        );
+
+        DTODetalleSolicitud dtoGuardado =
+                DetalleSolicitudAdapter.toDTO(detalleConId);
+
+        almacen.getDetallesSolicitud().add(dtoGuardado);
+
+        for (DTOEvento evento : almacen.getEventos()) {
+            if (evento.getIdEvento() == detalleConId.idEvento()) {
+                if (evento.getDetallesSolicitud() == null) {
+                    evento.setDetallesSolicitud(new ArrayList<>());
                 }
-                e.getDetallesSolicitud().add(detalle);
+                evento.getDetallesSolicitud().add(dtoGuardado);
                 break;
             }
         }
-        return detalle;
+
+        return dtoGuardado;
     }
 
     @Override
     public void eliminarPorEvento(int idEvento) {
-        almacen.getDetallesSolicitud().removeIf(d -> d.getIdEvento() == idEvento);
+        almacen.getDetallesSolicitud()
+                .removeIf(detalle -> detalle.getIdEvento() == idEvento);
 
-        for (DTOEvento e : almacen.getEventos()) {
-            if (e.getIdEvento() == idEvento && e.getDetallesSolicitud() != null) {
-                e.getDetallesSolicitud().clear();
+        for (DTOEvento evento : almacen.getEventos()) {
+            if (evento.getIdEvento() == idEvento
+                    && evento.getDetallesSolicitud() != null) {
+                evento.getDetallesSolicitud().clear();
             }
         }
     }

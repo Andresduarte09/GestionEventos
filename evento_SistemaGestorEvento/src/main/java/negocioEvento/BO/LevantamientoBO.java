@@ -4,13 +4,14 @@
  */
 package negocioEvento.BO;
 
+import adapters.LevantamientoAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOLevantamiento;
+import modelo.Levantamiento;
 import negocioEvento.interfaces.ILevantamientoBO;
 
-
 /**
- *
+ * 
  * @author Ale
  */
 public class LevantamientoBO implements ILevantamientoBO {
@@ -22,18 +23,24 @@ public class LevantamientoBO implements ILevantamientoBO {
     }
 
     @Override
-    public DTOLevantamiento guardar(DTOLevantamiento levantamiento) {
-        almacen.getLevantamientos().add(levantamiento);
-        return levantamiento;
+    public DTOLevantamiento guardar(DTOLevantamiento dto) {
+        Levantamiento dominio = LevantamientoAdapter.toDomain(dto);
+        DTOLevantamiento dtoGuardado = LevantamientoAdapter.toDTO(dominio);
+        almacen.getLevantamientos().add(dtoGuardado);
+        return dtoGuardado;
     }
 
     @Override
     public DTOLevantamiento consultarPorEvento(int idEvento) {
-        for (DTOLevantamiento l : almacen.getLevantamientos()) {
-            if (l.getIdEvento() == idEvento) { 
-                return l;
+        for (DTOLevantamiento dto : almacen.getLevantamientos()) {
+            Levantamiento levantamiento =
+                    LevantamientoAdapter.toDomain(dto);
+
+            if (levantamiento.idEvento() == idEvento) {
+                return LevantamientoAdapter.toDTO(levantamiento);
             }
         }
+
         return null;
     }
 }

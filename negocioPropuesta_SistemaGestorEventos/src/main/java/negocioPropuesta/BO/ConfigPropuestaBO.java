@@ -4,6 +4,9 @@
  */
 package negocioPropuesta.BO;
 
+import adapters.EquipoAdapter;
+import adapters.PersonalAdapter;
+import adapters.ServicioAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
 import subsistemaInfraestructura.fachada.FachadaInfraestructura;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
@@ -14,6 +17,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
+import modelo.Equipo;
+import modelo.Personal;
+import modelo.Servicio;
 
 /**
  * Clase encargada de consultar los recursos disponibles y verificar
@@ -231,9 +237,20 @@ public class ConfigPropuestaBO implements IConfigPropuestaBO {
      * @return Copia del equipo.
      */
     private DTOEquipo copiarEquipo(DTOEquipo equipo) {
-        DTOEquipo copia = new DTOEquipo(equipo.getIdEquipo(), equipo.getNombre(), equipo.getDisponibilidad(), 0);
-        copia.setPrecioReferencia(equipo.getPrecioReferencia());
-        return copia;
+       if (equipo == null) {
+            return null;
+        }
+
+        Equipo equipoDominio = EquipoAdapter.toDomain(equipo);
+
+        Equipo copia = new Equipo(
+                equipoDominio.id(),
+                equipoDominio.nombre(),
+                equipoDominio.disponibilidad(),
+                0,
+                equipoDominio.precioReferencia()
+        );
+        return EquipoAdapter.toDTO(copia);
     }
 
     /**
@@ -243,9 +260,22 @@ public class ConfigPropuestaBO implements IConfigPropuestaBO {
      * @return Copia del servicio.
      */
     private DTOServicio copiarServicio(DTOServicio servicio) {
-        DTOServicio copia = new DTOServicio(servicio.getIdServicio(), servicio.getNombre(), servicio.getDescripcion(), false, servicio.getObservaciones());
-        copia.setPrecioReferencia(servicio.getPrecioReferencia());
-        return copia;
+        if (servicio == null) {
+            return null;
+        }
+
+        Servicio servicioDominio = ServicioAdapter.toDomain(servicio);
+
+        Servicio copia = new Servicio(
+                servicioDominio.id(),
+                servicioDominio.nombre(),
+                servicioDominio.descripcion(),
+                false,
+                servicioDominio.observaciones(),
+                servicioDominio.precioReferencia()
+        );
+
+        return ServicioAdapter.toDTO(copia);
     }
 
     /**
@@ -255,8 +285,22 @@ public class ConfigPropuestaBO implements IConfigPropuestaBO {
      * @return Copia del personal.
      */
     private DTOPersonal copiarPersonal(DTOPersonal personal) {
-        DTOPersonal copia = new DTOPersonal(personal.getIdEspecialidad(), personal.getEspecialidad(), 0, personal.getHorasMontaje(), personal.getHorasOperacion(), personal.getHorasDesmontaje());
-        copia.setPrecioReferencia(personal.getPrecioReferencia());
-        return copia;
+        if (personal == null) {
+            return null;
+        }
+
+        Personal personalDominio = PersonalAdapter.toDomain(personal);
+
+        Personal copia = new Personal(
+                personalDominio.id(),
+                personalDominio.especialidad(),
+                0,
+                personalDominio.horasMontaje(),
+                personalDominio.horasOperacion(),
+                personalDominio.horasDesmontaje(),
+                personalDominio.precioReferencia()
+        );
+
+        return PersonalAdapter.toDTO(copia);
     }
 }

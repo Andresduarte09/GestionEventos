@@ -4,57 +4,112 @@
  */
 package negocioOrden.BO;
 
+import adapters.CotizacionAdapter;
+import adapters.DecisionClienteAdapter;
+import adapters.EventoAdapter;
 import com.mycompany.persistencia.AlmacenDatos;
-import dto.*;
+import dto.DTOCotizacion;
 import dto.DTODecisionCliente;
-import java.time.LocalDate;
+import dto.DTOEvento;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
-
+import modelo.Cotizacion;
+import modelo.DecisionCliente;
+import modelo.Evento;
 import negocioOrden.interfaces.IDecisionClienteBO;
 
+/**
+ * 
+ * @author Armen
+ */
 public class DecisionClienteBO implements IDecisionClienteBO {
 
     private final AlmacenDatos almacen;
 
     public DecisionClienteBO(AlmacenDatos almacen) {
-        if (almacen == null) {
-            throw new IllegalArgumentException("AlmacenDatos no puede ser nulo.");
-        }
         this.almacen = almacen;
     }
 
     @Override
     public DTOCotizacion consultarCotizacion(int idCotizacion) {
-        return almacen.getCotizaciones().stream().filter(c -> c.getID() == idCotizacion).findFirst().orElse(null);
+        for (DTOCotizacion dto : almacen.getCotizaciones()) {
+            Cotizacion cotizacion = CotizacionAdapter.toDomain(dto);
+
+            if (cotizacion.id() == idCotizacion) {
+                return CotizacionAdapter.toDTO(cotizacion);
+            }
+        }
+
+        return null;
     }
 
     @Override
     public DTOEvento consultarEvento(int idEvento) {
-        return almacen.getEventos().stream().filter(e -> e.getIdEvento() == idEvento).findFirst().orElse(null);
+        for (DTOEvento dto : almacen.getEventos()) {
+            Evento evento = EventoAdapter.toDomain(dto);
+
+            if (evento.id() == idEvento) {
+                return EventoAdapter.toDTO(evento);
+            }
+        }
+
+        return null;
     }
 
     @Override
     public DTODecisionCliente consultarDecisionVersion(int idVersion) {
-        return almacen.getDecisionesCliente().stream().filter(d -> d.getIdVersion() == idVersion)
-                .max(java.util.Comparator.comparingInt(DTODecisionCliente::getIdDecision)).orElse(null);
+        DTODecisionCliente dto = almacen.getDecisionesCliente().stream()
+                .filter(d -> DecisionClienteAdapter.toDomain(d).idVersion()
+                        == idVersion)
+                .max(Comparator.comparingInt(DTODecisionCliente::getIdDecision))
+                .orElse(null);
+
+        return DecisionClienteAdapter.toDTO(
+                DecisionClienteAdapter.toDomain(dto)
+        );
     }
 
     @Override
-    public DTODecisionCliente guardar(DTODecisionCliente decision) {
-        int id = almacen.getDecisionesCliente().stream().mapToInt(DTODecisionCliente::getIdDecision).max().orElse(0) + 1;
-        decision.setIdDecision(id);
-        almacen.registrarDecisionCliente(decision);
-        return decision;
+    public DTODecisionCliente guardar(DTODecisionCliente dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("La decisión no puede ser nula.");
+        }
+
+        DecisionCliente decision = DecisionClienteAdapter.toDomain(dto);
+
+        int id = almacen.getDecisionesCliente().stream()
+                .mapToInt(DTODecisionCliente::getIdDecision)
+                .max()
+                .orElse(0) + 1;
+
+        DecisionCliente decisionConId = new DecisionCliente(
+                id,
+                decision.idCotizacion(),
+                decision.idVersion(),
+                decision.fecha(),
+                decision.tipo(),
+                decision.observaciones(),
+                decision.conceptosAutorizados()
+        );
+
+        DTODecisionCliente dtoGuardado =
+                DecisionClienteAdapter.toDTO(decisionConId);
+
+        almacen.registrarDecisionCliente(dtoGuardado);
+        return dtoGuardado;
     }
 
     @Override
     public List<DTODecisionCliente> consultarDecisiones() {
-        if (almacen.getDecisionesCliente() == null) {
-            return new ArrayList<>();
+        List<DTODecisionCliente> resultado = new ArrayList<>();
+
+        for (DTODecisionCliente dto : almacen.getDecisionesCliente()) {
+            DecisionCliente decision =
+                    DecisionClienteAdapter.toDomain(dto);
+            resultado.add(DecisionClienteAdapter.toDTO(decision));
         }
 
-        return new ArrayList<>(almacen.getDecisionesCliente());
+        return resultado;
     }
-
 }
