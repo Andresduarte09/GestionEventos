@@ -159,4 +159,16 @@ public interface ISubsistemaPropuesta {
      * @return Inventario de la propuesta o null si no existe.
      */
     DTOInventario consultarRecursosPropuesta(int idPropuesta);
+    
+     /**
+     * Prepara la propuesta actual con los recursos seleccionados del evento.
+     *
+     * @param folio Folio de la propuesta.
+     * @param horarioMontaje Horario de inicio del montaje.
+     * @param horarioDesmontaje Horario de finalización del desmontaje.
+     * @param comentarios Comentarios adicionales.
+     * @return Propuesta preparada.
+     */
+    DTOPropuesta guardarPropuestaActual(String folio, String horarioMontaje, String horarioDesmontaje, String comentarios);
+    
 }

@@ -429,7 +429,7 @@ public class GestorPropuesta {
      * @param comentarios Comentarios adicionales.
      * @return Propuesta preparada para guardar.
      */
-    private DTOPropuesta guardarPropuestaActual(String folio, String horarioMontaje, String horarioDesmontaje, String comentarios) {
+    public DTOPropuesta guardarPropuestaActual(String folio, String horarioMontaje, String horarioDesmontaje, String comentarios) {
         return crearPropuesta(folio, horarioMontaje, horarioDesmontaje, comentarios);
     }
 

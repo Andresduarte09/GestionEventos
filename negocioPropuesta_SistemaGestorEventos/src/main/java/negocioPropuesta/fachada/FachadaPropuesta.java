@@ -175,6 +175,21 @@ public class FachadaPropuesta implements ISubsistemaPropuesta {
     }
 
     /**
+     * Prepara la propuesta actual con los recursos seleccionados del evento.
+     *
+     * @param folio Folio de la propuesta.
+     * @param horarioMontaje Horario de inicio del montaje.
+     * @param horarioDesmontaje Horario de finalización del desmontaje.
+     * @param comentarios Comentarios adicionales.
+     * @return Propuesta preparada.
+     */
+    @Override
+    public DTOPropuesta guardarPropuestaActual(String folio, String horarioMontaje, String horarioDesmontaje, String comentarios) {
+        return gestor.guardarPropuestaActual(folio, horarioMontaje, horarioDesmontaje, comentarios);
+    }
+    
+    
+    /**
      * Actualiza los recursos de la propuesta actual.
      *
      * @param cambios Inventario con los cambios solicitados.
