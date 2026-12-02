@@ -115,7 +115,7 @@ public final class OrdenServicioAdapter {
                                     dominio.numeroAsistentes(),
                                     null,
                                     dominio.ubicacionEvento(),
-                                    0,
+                                    dominio.subtotal(),
                                     List.of(),
                                     List.copyOf(dominio.conceptosAutorizados())
                             )
