@@ -20,7 +20,36 @@ public class DTOConceptoCotizacion {
      */
     public DTOConceptoCotizacion() {
     }
+    
+    /**
+    * Construye un concepto conservando el importe ya registrado.
+    * Útil al convertir datos históricos o importes calculados previamente.
+    */
+    public DTOConceptoCotizacion(String tipo, String nombre, int cantidad, float precioUnitario,
+            float importe, String unidadMedida) {
+        if (unidadMedida == null || unidadMedida.isBlank()) {
+            throw new IllegalArgumentException("La unidad de medida es obligatoria.");
+        }
 
+        if (tipo == null || tipo.isBlank() || nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El concepto debe tener tipo y nombre.");
+        }
+
+        if (cantidad <= 0 || !Float.isFinite(precioUnitario) || precioUnitario < 0) {
+            throw new IllegalArgumentException("La cantidad o tarifa del concepto no es válida.");
+        }
+
+        if (!Float.isFinite(importe) || importe < 0) {
+            throw new IllegalArgumentException("El importe del concepto no es válido.");
+        }
+        this.tipo = tipo;
+        this.nombre = nombre;
+        this.cantidad = cantidad;
+        this.precioUnitario = precioUnitario;
+        this.importe = importe;
+        this.unidadMedida = unidadMedida;
+    }
+    
     /**
      * Inicializa el concepto con sus datos y calcula su importe.
      *

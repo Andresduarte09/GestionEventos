@@ -15,7 +15,8 @@ public final class ConceptoCotizacionAdapter {
 
     private ConceptoCotizacionAdapter() {
     }
-
+    
+    
     public static ConceptoCotizacion toDomain(DTOConceptoCotizacion dto) {
         if (dto == null) {
             return null;
@@ -41,6 +42,7 @@ public final class ConceptoCotizacionAdapter {
                 dominio.nombre(),
                 dominio.cantidad(),
                 dominio.precioUnitario(),
+                dominio.importe(),
                 dominio.unidadMedida()
         );
     }
