@@ -6,6 +6,7 @@ package presentacion.vistas;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -13,10 +14,12 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 import presentacion.control.ControlPresentacion;
 
@@ -62,25 +65,50 @@ public class JFrameBienvenida extends JFrame {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.CENTER;
 
-        JLabel titulo = new JLabel(
-                "<html><div style='text-align:center'>"
-                + "Sistema para<br>gestionar eventos"
-                + "</div></html>",
+        JPanel textos = new JPanel();
+        textos.setOpaque(false);
+        textos.setLayout(new javax.swing.BoxLayout(
+                textos,
+                javax.swing.BoxLayout.Y_AXIS
+        ));
+
+        JLabel tituloLinea1 = new JLabel(
+                "Sistema para",
                 SwingConstants.CENTER
         );
-        titulo.setFont(new Font("SansSerif", Font.BOLD, 34));
-        titulo.setForeground(TEXTO);
+        tituloLinea1.setFont(new Font("SansSerif", Font.BOLD, 34));
+        tituloLinea1.setForeground(TEXTO);
+        tituloLinea1.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel descripcion = new JLabel(
-                "<html><div style='text-align:center; width:500px;'>"
-                + "Organiza solicitudes, recursos y propuestas para eventos. "
-                + "Inicia el registro de un evento o consulta eventos "
-                + "confirmados para revisar cuáles se pueden modificar."
-                + "</div></html>",
+        JLabel tituloLinea2 = new JLabel(
+                "gestionar eventos",
                 SwingConstants.CENTER
+        );
+        tituloLinea2.setFont(new Font("SansSerif", Font.BOLD, 34));
+        tituloLinea2.setForeground(TEXTO);
+        tituloLinea2.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JTextArea descripcion = new JTextArea(
+                "Este es un sistema para recibir la solicitud de un evento y procesarla. "
+                + "Se ingresan los datos y se determinan los datos de la propuesta  "
+                + "para calcular la cotizacion y generar una orden del evento."
         );
         descripcion.setFont(new Font("SansSerif", Font.PLAIN, 17));
         descripcion.setForeground(new Color(91, 105, 100));
+        descripcion.setOpaque(false);
+        descripcion.setEditable(false);
+        descripcion.setFocusable(false);
+        descripcion.setLineWrap(true);
+        descripcion.setWrapStyleWord(true);
+        descripcion.setBorder(BorderFactory.createEmptyBorder());
+        descripcion.setAlignmentX(Component.CENTER_ALIGNMENT);
+        descripcion.setMaximumSize(new Dimension(500, 90));
+
+        textos.add(tituloLinea1);
+        textos.add(Box.createVerticalStrut(2));
+        textos.add(tituloLinea2);
+        textos.add(Box.createVerticalStrut(24));
+        textos.add(descripcion);
 
         JButton comenzar = new JButton("Comenzar");
         comenzar.setFont(new Font("SansSerif", Font.BOLD, 23));
@@ -96,8 +124,8 @@ public class JFrameBienvenida extends JFrame {
         });
 
         gbc.gridy = 0;
-        gbc.insets = new Insets(0, 0, 26, 0);
-        centro.add(titulo, gbc);
+        gbc.insets = new Insets(0, 0, 30, 0);
+        centro.add(textos, gbc);
 
         gbc.gridy = 1;
         gbc.insets = new Insets(0, 0, 34, 0);

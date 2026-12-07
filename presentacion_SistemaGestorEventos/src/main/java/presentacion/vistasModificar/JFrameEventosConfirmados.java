@@ -217,11 +217,6 @@ public class JFrameEventosConfirmados extends JFrame {
         filtroEventos.addActionListener(event -> actualizarTabla());
         filtroTipo.addActionListener(event -> actualizarTabla());
         ordenFecha.addActionListener(event -> actualizarTabla());
-
-        tabla.getSelectionModel().addListSelectionListener(
-                this::cambioSeleccion
-        );
-
         setContentPane(raiz);
     }
 
@@ -247,8 +242,6 @@ public class JFrameEventosConfirmados extends JFrame {
         return panel;
     }
 
-    private void cambioSeleccion(ListSelectionEvent event) {
-    }
 
     private void actualizarTabla() {
         List<DTOEvento> eventos = new ArrayList<>();
