@@ -11,6 +11,7 @@ import dto.DTOEvento;
 import java.util.ArrayList;
 import modelo.DetalleSolicitud;
 import interfaces.IDetalleSolicitudBO;
+import java.util.List;
 
 /**
  * 
@@ -75,5 +76,25 @@ public class DetalleSolicitudBO implements IDetalleSolicitudBO {
                 evento.getDetallesSolicitud().clear();
             }
         }
+    }
+    
+    @Override
+    public List<DTODetalleSolicitud> consultarPorEvento(int idEvento) {
+        if (idEvento <= 0) {
+            throw new IllegalArgumentException(
+                    "El identificador del evento no es válido."
+            );
+        }
+        List<DTODetalleSolicitud> resultado = new ArrayList<>();
+        for (DTODetalleSolicitud dto : almacen.getDetallesSolicitud()) {
+            if (dto != null && dto.getIdEvento() == idEvento) {
+                resultado.add(
+                        DetalleSolicitudAdapter.toDTO(
+                                DetalleSolicitudAdapter.toDomain(dto)
+                        )
+                );
+            }
+        }
+        return resultado;
     }
 }

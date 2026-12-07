@@ -56,8 +56,10 @@ public class AlmacenDatos {
         cargarClientes();
         cargarLocalesEvento();
         cargarEventos();
+        cargarEventosConfirmados();
         cargarDetallesSolicitud();
         cargarRecursos();
+        cargarRecursosConfirmados();
         cargarEquiposPersonalYServicios();
         cargarInventarios();
         cargarLevantamientos();
@@ -163,33 +165,34 @@ public class AlmacenDatos {
     //Detalles de solicitud
     private void cargarDetallesSolicitud() {
         // Evento 1: Boda
-        detallesSolicitud.add(crearDetalleSolicitud(1, "Audio", "Audio para ceremonia y baile", "Micrófono inalámbrico para el oficiante", 1, "Para 150 personas"));
-        detallesSolicitud.add(crearDetalleSolicitud(2, "Iluminación", "Iluminación de pista", "Luces LED en tonos cálidos", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(3, "Pantallas", "Pantalla para proyección de fotos", "", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(4, "Necesidades extra", "Barra de postres", "", 1, "La proporciona el cliente"));
+        detallesSolicitud.add(crearDetalleSolicitud(1, 1, "Audio", "Audio para ceremonia y baile", "Micrófono inalámbrico para el oficiante", 1, "Para 150 personas"));
+        detallesSolicitud.add(crearDetalleSolicitud(2, 1, "Iluminación", "Iluminación de pista", "Luces LED en tonos cálidos", 1, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(3, 1, "Pantallas", "Pantalla para proyección de fotos", "", 1, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(4, 1, "Necesidades extra", "Barra de postres", "", 1, "La proporciona el cliente"));
         // Evento 2: Graduación
-        detallesSolicitud.add(crearDetalleSolicitud(5, "Audio", "Audio profesional para auditorio", "Dos micrófonos de solapa", 1, "300 asistentes"));
-        detallesSolicitud.add(crearDetalleSolicitud(6, "Pantallas", "Pantallas laterales", "Pantalla LED", 2, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(7, "Decoración", "Decoración de escenario", "Colores azul y dorado", 1, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(5, 2, "Audio", "Audio profesional para auditorio", "Dos micrófonos de solapa", 1, "300 asistentes"));
+        detallesSolicitud.add(crearDetalleSolicitud(6, 2,"Pantallas", "Pantallas laterales", "Pantalla LED", 2, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(7, 2, "Decoración", "Decoración de escenario", "Colores azul y dorado", 1, ""));
         // Evento 3: Cumpleaños infantil
-        detallesSolicitud.add(crearDetalleSolicitud(8, "Entretenimiento", "Brincolín", "", 1, "Para 25 niños"));
-        detallesSolicitud.add(crearDetalleSolicitud(9, "Entretenimiento", "Payaso", "Show de 2 horas", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(10, "Comida", "Menú infantil", "Sin cacahuate", 60, "Alergias por confirmar"));
+        detallesSolicitud.add(crearDetalleSolicitud(8, 3, "Entretenimiento", "Brincolín", "", 1, "Para 25 niños"));
+        detallesSolicitud.add(crearDetalleSolicitud(9, 3, "Entretenimiento", "Payaso", "Show de 2 horas", 1, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(10, 3,"Comida", "Menú infantil", "Sin cacahuate", 60, "Alergias por confirmar"));
         // Evento 4: Posada empresarial
-        detallesSolicitud.add(crearDetalleSolicitud(11, "Comida", "Cena de tres tiempos", "Opción vegetariana", 120, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(12, "Audio", "Audio para presentaciones", "", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(13, "Decoración", "Ambientación navideña", "Árboles y esferas", 1, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(11, 4,"Comida", "Cena de tres tiempos", "Opción vegetariana", 120, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(12, 4,"Audio", "Audio para presentaciones", "", 1, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(13, 4, "Decoración", "Ambientación navideña", "Árboles y esferas", 1, ""));
         // Evento 5: XV años
-        detallesSolicitud.add(crearDetalleSolicitud(14, "Entretenimiento", "DJ", "Música variada", 1, "Seis horas"));
-        detallesSolicitud.add(crearDetalleSolicitud(15, "Iluminación", "Luces robóticas", "", 6, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(16, "Pantallas", "Pantalla LED", "Para el vals", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(17, "Decoración", "Centros de mesa", "Flores blancas", 20, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(14, 5, "Entretenimiento", "DJ", "Música variada", 1, "Seis horas"));
+        detallesSolicitud.add(crearDetalleSolicitud(15, 5, "Iluminación", "Luces robóticas", "", 6, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(16, 5, "Pantallas", "Pantalla LED", "Para el vals", 1, ""));
+        detallesSolicitud.add(crearDetalleSolicitud(17, 5, "Decoración", "Centros de mesa", "Flores blancas", 20, ""));
     }
 
-    private DTODetalleSolicitud crearDetalleSolicitud(int id, String categoria, String descripcion,
+    private DTODetalleSolicitud crearDetalleSolicitud(int id, int idEvento, String categoria, String descripcion,
             String preferencias, int cantidad, String observaciones) {
         DTODetalleSolicitud d = new DTODetalleSolicitud();
         d.setIdDetalleSolicitud(id);
+        d.setIdEvento(idEvento);
         d.setCategoriaSolicitada(categoria);
         d.setDescripcionSolicitud(descripcion);
         d.setPreferencias(preferencias);
@@ -478,7 +481,94 @@ public class AlmacenDatos {
 
         return detalle;
     }
+    
+    private void cargarEventosConfirmados() {
+        String[] nombres = {
+            "Carlos Andrés Duarte Méndez",
+            "Vanessa Guadalupe Mendoza Cazares",
+            "Luis Alonso Ortiz Aguirre",
+            "Jorge Mayorquin Urbina Urias",
+            "Axel Hiram Alduenda Perez",
+            "Paul Adalberto Estrella Zepeda",
+            "Georgina Renee Méndez Lopez",
+            "Cirilo Andrés Duarte Ruiz",
+            "Liam Alexander Duarte Méndez"
+        };
 
+        String[] tipos = {
+            "Cumpleaños",
+            "Boda",
+            "Festejo",
+            "Cumpleaños",
+            "Festejo",
+            "Boda",
+            "Festejo",
+            "Cumpleaños",
+            "Festejo"
+        };
+
+        LocalDate hoy = LocalDate.now();
+
+        for (int i = 0; i < nombres.length; i++) {
+            int idCliente = 20 + i;
+            int idEvento = 20 + i;
+
+            clientes.add(new DTOCliente(
+                    idCliente,
+                    nombres[i],
+                    "",
+                    "",
+                    ""
+            ));
+
+            DTOEvento evento = new DTOEvento();
+            evento.setIdEvento(idEvento);
+            evento.setIdCliente(idCliente);
+            evento.setTipoEvento(tipos[i]);
+            evento.setUbicacion("Salón de eventos");
+            evento.setFechaRegistro(hoy);
+            evento.setFechaEvento(hoy.plusDays(14 + (i * 7)));
+            evento.setHoraInicio(LocalTime.of(14 + (i % 6), 0));
+            evento.setHoraFin(LocalTime.of(20, 0));
+            evento.setNumAsistentes(80 + i * 15);
+            evento.setNecesidadesIniciales("");
+            evento.setObservaciones("Evento de demostración");
+            evento.setEstadoAtencion("Orden generada");
+
+            eventos.add(evento);
+        }
+
+        /*
+         * El evento de demostración existente con ID 2 no tenía relación
+         * con un cliente. Se asigna al primer cliente de demo para que la
+         * lista pueda mostrar un nombre durante la prueba.
+         */
+        for (DTOEvento evento : eventos) {
+            if (evento.getIdEvento() == 2) {
+                evento.setIdCliente(20);
+                break;
+            }
+        }
+    }
+    
+    private void cargarRecursosConfirmados() {
+        int idDetalle = 100;
+
+        for (int idEvento = 20; idEvento <= 28; idEvento++) {
+            DTODetalleSolicitud detalle = new DTODetalleSolicitud();
+            detalle.setIdDetalleSolicitud(idDetalle++);
+            detalle.setIdEvento(idEvento);
+            detalle.setIdRecurso(9);
+            detalle.setCategoriaSolicitada("Comida");
+            detalle.setDescripcionSolicitud("Pastel");
+            detalle.setCantidadEstimada(2 + (idEvento % 4));
+            detalle.setPreferencias("");
+            detalle.setObservaciones("Recurso de demostración");
+
+            detallesSolicitud.add(detalle);
+        }
+    }
+    
     //Getters
     public List<DTOCliente> getClientes() {
         return clientes;

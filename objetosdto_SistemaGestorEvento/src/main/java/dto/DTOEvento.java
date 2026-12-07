@@ -12,6 +12,7 @@ import java.util.List;
 public class DTOEvento {
 
     int idEvento;
+    int idCliente;
     String tipoEvento;
     LocalDate fechaEvento;
     String ubicacion;
@@ -38,7 +39,14 @@ public class DTOEvento {
     public void setIdEvento(int idEvento) {
         this.idEvento = idEvento;
     }
+    
+    public int getIdCliente() {
+        return idCliente;
+    }
 
+    public void setIdCliente(int idCliente) {
+        this.idCliente = idCliente;
+    }
     public String getTipoEvento() {
         return tipoEvento;
     }

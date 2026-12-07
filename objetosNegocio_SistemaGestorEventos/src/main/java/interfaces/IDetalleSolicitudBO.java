@@ -4,6 +4,7 @@
  */
 package interfaces;
 import dto.DTODetalleSolicitud;
+import java.util.List;
 
 
 /**
@@ -12,5 +13,6 @@ import dto.DTODetalleSolicitud;
  */
 public interface IDetalleSolicitudBO {
     public DTODetalleSolicitud crearDetalleSolicitud(DTODetalleSolicitud detalle);
-     public void eliminarPorEvento(int idEvento);
+    public void eliminarPorEvento(int idEvento);
+    public List<DTODetalleSolicitud> consultarPorEvento(int idEvento);
 }

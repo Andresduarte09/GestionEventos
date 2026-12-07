@@ -9,6 +9,8 @@ import com.mycompany.persistencia.AlmacenDatos;
 import dto.DTOEvento;
 import modelo.Evento;
 import interfaces.IEventoBO;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 
@@ -37,6 +39,7 @@ public class EventoBO implements IEventoBO {
 
         Evento eventoConId = new Evento(
                 nuevoId,
+                evento.idCliente(),
                 evento.tipo(),
                 evento.fecha(),
                 evento.ubicacion(),
@@ -79,5 +82,21 @@ public class EventoBO implements IEventoBO {
                 return;
             }
         }
+    }
+    
+    @Override
+    public List<DTOEvento> consultarTodos() {
+        List<DTOEvento> resultado = new ArrayList<>();
+
+        for (DTOEvento dto : almacen.getEventos()) {
+            if (dto != null) {
+                resultado.add(
+                        EventoAdapter.toDTO(
+                                EventoAdapter.toDomain(dto)
+                        )
+                );
+            }
+        }
+        return resultado;
     }
 }

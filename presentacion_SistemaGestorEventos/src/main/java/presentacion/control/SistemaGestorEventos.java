@@ -4,19 +4,15 @@
 
 package presentacion.control;
 
-import negocioPropuesta.fachada.FachadaPropuesta;
-import negocioPropuesta.interfaces.ISubsistemaPropuesta;
+import javax.swing.SwingUtilities;
+import presentacion.vistas.JFrameBienvenida;
 
 public class SistemaGestorEventos {
 
-    public static void main(String[] args) {
-
-        java.awt.EventQueue.invokeLater(() -> {
-
-            ControlPresentacion control = new ControlPresentacion();
-
-
-            control.iniciarSesion();
+        public static void main(String[] args) {
+            SwingUtilities.invokeLater(() -> {
+                ControlPresentacion control = new ControlPresentacion();
+                new JFrameBienvenida(control).setVisible(true);
         });
     }
 }

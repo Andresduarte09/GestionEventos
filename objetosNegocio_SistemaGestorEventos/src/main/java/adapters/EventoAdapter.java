@@ -36,6 +36,7 @@ public final class EventoAdapter {
 
         return new Evento(
                 dto.getIdEvento(),
+                dto.getIdCliente(),
                 dto.getTipoEvento(),
                 dto.getFechaEvento(),
                 dto.getUbicacion(),
@@ -58,6 +59,7 @@ public final class EventoAdapter {
 
         DTOEvento dto = new DTOEvento();
         dto.setIdEvento(dominio.id());
+        dto.setIdCliente(dominio.idCliente());
         dto.setTipoEvento(dominio.tipo());
         dto.setFechaEvento(dominio.fecha());
         dto.setUbicacion(dominio.ubicacion());

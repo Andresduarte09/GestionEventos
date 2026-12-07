@@ -27,9 +27,11 @@ import dto.DTORecurso;
 import dto.DTOReserva;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -290,5 +292,131 @@ public class GestorEventos {
         evento.setIdLocalEvento(idLocalEvento);
         iEventoBO.actualizar(evento);
         return evento;
+    }
+    public DTOCliente consultarClientePorId(int idCliente) {
+        if (idCliente <= 0) {
+            return null;
+        }
+        return iClienteBO.consultarPorId(idCliente);
+    }
+    
+    public List<DTOEvento> consultarTodosLosEventos() {
+        return iEventoBO.consultarTodos();
+    }
+
+    public List<DTODetalleSolicitud> consultarRecursosEvento(int idEvento) {
+        if (idEvento <= 0) {
+            throw new IllegalArgumentException(
+                    "El identificador del evento no es válido."
+            );
+        }
+
+        if (iEventoBO.consultar(idEvento) == null) {
+            throw new IllegalStateException(
+                    "No existe el evento con ID " + idEvento + "."
+            );
+        }
+
+        return iDetalleSolicitudBO.consultarPorEvento(idEvento);
+    }
+
+    /**
+     * Reemplaza los recursos solicitados para un evento.
+     *
+     * Valida toda la lista antes de borrar los detalles actuales.
+     * Una cantidad de cero retira ese recurso.
+     */
+    public void reemplazarRecursosEvento(
+            int idEvento,
+            List<DTODetalleSolicitud> recursos) {
+
+        if (idEvento <= 0) {
+            throw new IllegalArgumentException(
+                    "El identificador del evento no es válido."
+            );
+        }
+
+        if (iEventoBO.consultar(idEvento) == null) {
+            throw new IllegalStateException(
+                    "No existe el evento con ID " + idEvento + "."
+            );
+        }
+
+        if (recursos == null) {
+            throw new IllegalArgumentException(
+                    "La lista de recursos no puede ser nula."
+            );
+        }
+
+        /*
+         * Validar antes de eliminar los datos existentes. Se evita borrar
+         * el contenido actual si la nueva selección contiene un recurso inválido.
+         */
+        Set<Integer> idsRecursos = new HashSet<>();
+
+        for (DTODetalleSolicitud detalle : recursos) {
+            if (detalle == null) {
+                throw new IllegalArgumentException(
+                        "La lista contiene un recurso nulo."
+                );
+            }
+
+            if (detalle.getIdRecurso() <= 0) {
+                throw new IllegalArgumentException(
+                        "Un recurso no tiene un identificador válido."
+                );
+            }
+
+            if (detalle.getCantidadEstimada() < 0) {
+                throw new IllegalArgumentException(
+                        "La cantidad de un recurso no puede ser negativa."
+                );
+            }
+
+            if (!idsRecursos.add(detalle.getIdRecurso())) {
+                throw new IllegalArgumentException(
+                        "La lista contiene un recurso duplicado."
+                );
+            }
+
+            if (iRecursoBO.consultarRecurso(detalle.getIdRecurso()) == null) {
+                throw new IllegalArgumentException(
+                        "No existe el recurso con ID "
+                        + detalle.getIdRecurso() + "."
+                );
+            }
+        }
+
+        /*
+         * Las validaciones terminaron; ahora se reemplazan los detalles.
+         * Se reutilizan las operaciones que ya tiene el subsistema.
+         */
+        iDetalleSolicitudBO.eliminarPorEvento(idEvento);
+
+        for (DTODetalleSolicitud detalle : recursos) {
+            if (detalle.getCantidadEstimada() == 0) {
+                continue;
+            }
+
+            DTODetalleSolicitud nuevo = new DTODetalleSolicitud();
+            nuevo.setIdEvento(idEvento);
+            nuevo.setIdRecurso(detalle.getIdRecurso());
+            nuevo.setCantidadEstimada(detalle.getCantidadEstimada());
+            nuevo.setPreferencias(detalle.getPreferencias());
+            nuevo.setObservaciones(detalle.getObservaciones());
+
+            /*
+             * crearRecurso valida el ID contra el catálogo, completa categoría
+             * y descripción, y finalmente persiste el detalle.
+             */
+            DTODetalleSolicitud guardado = crearRecurso(nuevo);
+
+            if (guardado == null) {
+                throw new IllegalStateException(
+                        "No se pudo guardar el recurso con ID "
+                        + detalle.getIdRecurso() + "."
+                );
+            }
+        }
     }
 }

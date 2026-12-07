@@ -14,6 +14,7 @@ import java.util.List;
  */
 public record Evento(
         int id,
+        int idCliente,
         String tipo,
         LocalDate fecha,
         String ubicacion,

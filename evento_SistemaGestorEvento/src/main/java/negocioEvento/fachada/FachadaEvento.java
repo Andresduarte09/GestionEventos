@@ -32,7 +32,12 @@ public class FachadaEvento implements ISubsistemaEvento {
     public DTOCliente registrarCliente(DTOCliente datos) {
         return gestor.crearCliente(datos);
     }
-
+    
+    @Override
+    public DTOCliente consultarClientePorId(int idCliente) {
+        return gestor.consultarClientePorId(idCliente);
+    }
+    
     @Override
     public DTOEvento registrarDatosEvento(DTOEvento datos) {
         return gestor.crearEvento(datos);
@@ -106,5 +111,23 @@ public class FachadaEvento implements ISubsistemaEvento {
     @Override
     public DTOEvento seleccionarLocal(int idEvento, int idLocalEvento) {
         return gestor.seleccionarLocal(idEvento, idLocalEvento);
+    }
+    
+    //metodos de cu modificarevento
+    @Override
+    public List<DTOEvento> consultarTodosLosEventos() {
+        return gestor.consultarTodosLosEventos();
+    }
+
+    @Override
+    public List<DTODetalleSolicitud> consultarRecursosEvento(int idEvento) {
+        return gestor.consultarRecursosEvento(idEvento);
+    }
+
+    @Override
+    public void reemplazarRecursosEvento(
+            int idEvento,
+            List<DTODetalleSolicitud> recursos) {
+        gestor.reemplazarRecursosEvento(idEvento, recursos);
     }
 }

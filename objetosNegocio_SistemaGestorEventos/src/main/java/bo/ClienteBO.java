@@ -59,4 +59,17 @@ public class ClienteBO implements IClienteBO {
         }
         return null;
     }
+    
+    @Override
+    public DTOCliente consultarPorId(int idCliente) {
+        for (DTOCliente dto : almacen.getClientes()) {
+            if (dto != null && dto.getIdCliente() == idCliente) {
+                return ClienteAdapter.toDTO(
+                        ClienteAdapter.toDomain(dto)
+                );
+            }
+        }
+
+        return null;
+    }
 }

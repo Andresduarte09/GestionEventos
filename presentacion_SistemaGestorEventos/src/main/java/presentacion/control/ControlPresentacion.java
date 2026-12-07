@@ -15,10 +15,12 @@ import negocioEvento.interfaces.ISubsistemaEvento;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 import negocioCotizacion.fachada.FachadaCotizacion;
 import negocioCotizacion.interfaces.ISubsistemaCotizacion;
+import negocioModificacion.interfaces.ISubsistemaModificacion;
 import negocioOrden.fachada.FachadaOrden;
 import negocioOrden.interfaces.ISubsistemaOrden;
 import negocioPropuesta.fachada.FachadaPropuesta;
 import subsistemaInfraestructura.fachada.FachadaInfraestructura;
+import negocioModificacion.fachada.FachadaModificacion;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
 import subsistemaInfraestructura.dto.DTORespuestaCliente;
 
@@ -33,7 +35,10 @@ public class ControlPresentacion {
     private ISubsistemaPropuesta subsistemaPropuesta;
     private ISubsistemaCotizacion subsistemaCotizacion;
     private ISubsistemaOrden subsistemaOrden;
-
+    
+    //cu modificar eventos
+    private ISubsistemaModificacion subsistemaModificacion;
+    
     private JFrameRecursosEvento recursosFrmEvento;
     private JFrameConfigurarPropuesta configurarPropuesta;
     private JFrameResumenCotizacion resumenCotizacion;
@@ -55,6 +60,9 @@ public class ControlPresentacion {
         this.subsistemaPropuesta = new FachadaPropuesta();
         this.subsistemaCotizacion = new FachadaCotizacion(this.subsistemaPropuesta);
         this.subsistemaOrden = new FachadaOrden(this.subsistemaCotizacion);
+        
+        //subsistema para modificar
+        this.subsistemaModificacion = new FachadaModificacion(this.subsistemaEvento, this.subsistemaPropuesta);
     }
 
     public DTOCliente getCliente() {
@@ -170,6 +178,7 @@ public class ControlPresentacion {
             registrado = subsistemaEvento.actualizarEvento(this.evento);
         } else {
             DTOEvento nuevo = new DTOEvento();
+            nuevo.setIdCliente(cliente.getIdCliente());
             nuevo.setTipoEvento(tipoEvento);
             nuevo.setUbicacion(ubicacion);
             nuevo.setFechaEvento(fecha);
@@ -295,7 +304,19 @@ public class ControlPresentacion {
     public void cancelarRevisarAnalisisEvaluacion() {
         iniciarAnalisisEvaluacion();
     }
+    
+    public List<DTOLocalEvento> consultarLocalesDisponibles(DTOEvento evento, String tipoLocal) {
 
+        if (evento == null || tipoLocal == null || tipoLocal.isBlank()) {
+            return new ArrayList<>();
+        }
+
+        return subsistemaEvento.obtenerLocalesDisponibles(evento, tipoLocal);
+    }
+    
+    public DTOLocalEvento consultarLocalEvento(int idLocalEvento) {
+        return subsistemaEvento.consultarLocal(idLocalEvento);
+    }
     //---------------- CONFIGURACION DE PROPUESTAS - F3 ----------------
     public List<DTOServicio> consultarServiciosDisponibles() {
         return subsistemaPropuesta.solicitarServicios();
@@ -932,5 +953,208 @@ public class ControlPresentacion {
             return false;
         }
     }
+    
+    //METODOS DEL CU MODIFICAR EVENTO
+    public void mostrarBienvenida() {
+        new JFrameBienvenida(this).setVisible(true);
+    }
+    
+    public void iniciarConsultaEventosConfirmados() {
+        try {
+            JFrameEventosConfirmados ventana =
+                    new JFrameEventosConfirmados(this);
+            ventana.setVisible(true);
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "No se pudieron consultar los eventos confirmados: "
+                            + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
 
+    public List<DTOEvento> obtenerEventosConfirmados() {
+        try {
+            List<DTOEvento> eventos =
+                    subsistemaModificacion.obtenerEventosConfirmados();
+
+            return eventos == null ? new ArrayList<>() : eventos;
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "No se pudieron cargar los eventos confirmados: "
+                            + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return new ArrayList<>();
+        }
+    }
+
+    public List<DTOEvento> obtenerEventosModificables() {
+        try {
+            List<DTOEvento> eventos =
+                    subsistemaModificacion.obtenerEventosModificables();
+
+            return eventos == null ? new ArrayList<>() : eventos;
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "No se pudieron cargar los eventos modificables: "
+                            + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return new ArrayList<>();
+        }
+    }
+
+    public boolean iniciarModificarEvento(int idEvento) {
+        try {
+            DTOEvento evento =
+                    subsistemaModificacion.consultarEventoSeleccionado(idEvento);
+
+            if (evento == null) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "No se encontró el evento seleccionado.",
+                        "Evento no encontrado",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return false;
+            }
+
+            List<DTODetalleSolicitud> recursos =
+                    subsistemaModificacion.consultarRecursosEvento(idEvento);
+
+            JFrameModificarEvento ventana =
+                    new JFrameModificarEvento(this, evento, recursos);
+
+            ventana.setVisible(true);
+            return true;
+
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    ex.getMessage(),
+                    "No se puede modificar el evento",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return false;
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "No se pudo abrir la modificación: " + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return false;
+        }
+    }
+    public boolean confirmarCambiosModificacion(
+        DTOEvento datosEvento,
+        List<DTODetalleSolicitud> recursosEvento) {
+        try {
+            boolean guardado = subsistemaModificacion.confirmar(
+                    datosEvento,
+                    recursosEvento,
+                    null
+            );
+
+            if (!guardado) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "No se pudieron guardar todos los cambios.",
+                        "Error al modificar",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+
+            return guardado;
+
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    ex.getMessage(),
+                    "No se pueden guardar los cambios",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return false;
+
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Ocurrió un error al guardar los cambios: "
+                    + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return false;
+        }
+    }
+    
+    public String obtenerNombreClienteEvento(DTOEvento evento) {
+        if (evento == null || evento.getIdCliente() <= 0) {
+            return "Cliente no asociado";
+        }
+
+        DTOCliente cliente =
+                subsistemaEvento.consultarClientePorId(
+                        evento.getIdCliente()
+                );
+
+        if (cliente == null
+                || cliente.getNombre() == null
+                || cliente.getNombre().isBlank()) {
+            return "Cliente no asociado";
+        }
+
+        return cliente.getNombre();
+    }
+    
+    public boolean confirmarCambiosModificacion(
+        DTOEvento datosEvento,
+        List<DTODetalleSolicitud> recursosEvento,
+        int idLocalEvento) {
+        try {
+            if (datosEvento == null) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Los datos del evento no pueden ser nulos.",
+                        "Datos inválidos",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return false;
+            }
+
+            datosEvento.setIdLocalEvento(idLocalEvento);
+
+            return subsistemaModificacion.confirmar(
+                    datosEvento,
+                    recursosEvento,
+                    null
+            );
+
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    ex.getMessage(),
+                    "No se pudieron guardar los cambios",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return false;
+
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Ocurrió un error al guardar los cambios: "
+                            + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return false;
+        }
+    }
 }

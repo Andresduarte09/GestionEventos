@@ -19,9 +19,10 @@ import java.util.Map;
  * @author Andres
  */
 public interface ISubsistemaEvento {
-
+    //metodos para el cu base 
     public DTOCliente ingresarTelefono(String telefono);
     public DTOCliente registrarCliente(DTOCliente datos);
+    public DTOCliente consultarClientePorId(int idCliente);
     public DTOEvento registrarDatosEvento(DTOEvento datos);
     public DTOEvento actualizarEvento(DTOEvento evento);
     public DTOEvento consultarInformacionEvento(int idEvento);
@@ -37,4 +38,9 @@ public interface ISubsistemaEvento {
     public void actualizarRecursos(String categoria, Map<Integer, Integer> cantidades);
     public Map<Integer, Integer> obtenerRecursosSeleccionados();
     public DTOEvento seleccionarLocal(int idEvento, int idLocalEvento);
+    
+    //metodos para el cu modificarEvento
+    public List<DTOEvento> consultarTodosLosEventos();
+    public List<DTODetalleSolicitud> consultarRecursosEvento(int idEvento);
+    public void reemplazarRecursosEvento(int idEvento, List<DTODetalleSolicitud> recursos);
 }

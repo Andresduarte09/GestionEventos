@@ -13,4 +13,5 @@ import dto.DTOCliente;
 public interface IClienteBO {
     public DTOCliente guardar(DTOCliente cliente);
     public DTOCliente consultarPorTelefono(String telefono);
+    DTOCliente consultarPorId(int idCliente);
 }
