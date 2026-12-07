@@ -1,5 +1,7 @@
 package presentacion.control;
 
+import presentacion.vistasModificar.JFrameModificarEvento;
+import presentacion.vistasModificar.JFrameEventosConfirmados;
 import presentacion.vistas.*;
 import dto.*;
 import java.util.ArrayList;

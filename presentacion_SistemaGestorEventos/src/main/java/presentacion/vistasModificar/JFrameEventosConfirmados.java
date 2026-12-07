@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package presentacion.vistas;
+package presentacion.vistasModificar;
 
 import dto.DTOEvento;
 import java.awt.BorderLayout;
@@ -155,36 +155,23 @@ public class JFrameEventosConfirmados extends JFrame {
         DefaultTableCellRenderer renderizador =
                 new DefaultTableCellRenderer() {
             @Override
-            public java.awt.Component getTableCellRendererComponent(
-                    JTable table,
-                    Object value,
-                    boolean selected,
-                    boolean focus,
-                    int row,
-                    int column) {
+            public java.awt.Component getTableCellRendererComponent(JTable table, Object value, boolean selected, boolean focus,
+                    int row,int column) {
 
                 java.awt.Component componente =
                         super.getTableCellRendererComponent(
                                 table, value, selected, focus, row, column
                         );
 
-                componente.setBackground(
-                        selected
-                                ? new Color(44, 161, 137)
-                                : TURQUESA
-                );
+                componente.setBackground(selected ? new Color(44, 161, 137): TURQUESA);
                 componente.setForeground(Color.WHITE);
-                setBorder(
-                        BorderFactory.createEmptyBorder(0, 12, 0, 8)
-                );
+                setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 8));
                 return componente;
             }
         };
 
         for (int i = 0; i < tabla.getColumnCount(); i++) {
-            tabla.getColumnModel()
-                    .getColumn(i)
-                    .setCellRenderer(renderizador);
+            tabla.getColumnModel().getColumn(i).setCellRenderer(renderizador);
         }
 
         tabla.getColumnModel().getColumn(0).setPreferredWidth(420);
@@ -261,8 +248,6 @@ public class JFrameEventosConfirmados extends JFrame {
     }
 
     private void cambioSeleccion(ListSelectionEvent event) {
-        // La selección no necesita lógica adicional; evita que se
-        // confunda el listener de selección con los filtros.
     }
 
     private void actualizarTabla() {
@@ -270,33 +255,27 @@ public class JFrameEventosConfirmados extends JFrame {
 
         if ("Solo eventos modificables".equals(
                 filtroEventos.getSelectedItem())) {
-            List<DTOEvento> modificables =
-                    control.obtenerEventosModificables();
+            List<DTOEvento> modificables = control.obtenerEventosModificables();
 
             if (modificables != null) {
                 eventos.addAll(modificables);
             }
+            
         } else {
             eventos.addAll(todosConfirmados);
         }
 
-        String tipoSeleccionado =
-                (String) filtroTipo.getSelectedItem();
+        String tipoSeleccionado = (String) filtroTipo.getSelectedItem();
 
-        if (tipoSeleccionado != null
-                && !"Todos los eventos".equals(tipoSeleccionado)) {
+        if (tipoSeleccionado != null && !"Todos los eventos".equals(tipoSeleccionado)) {
             eventos.removeIf(evento ->
-                    evento == null
-                    || evento.getTipoEvento() == null
-                    || !tipoSeleccionado.equalsIgnoreCase(
+                    evento == null || evento.getTipoEvento() == null || !tipoSeleccionado.equalsIgnoreCase(
                             evento.getTipoEvento().trim()
                     )
             );
         }
 
-        Comparator<DTOEvento> comparador = crearComparadorFechaHora(
-                "Más lejano".equals(ordenFecha.getSelectedItem())
-        );
+        Comparator<DTOEvento> comparador = crearComparadorFechaHora("Más lejano".equals(ordenFecha.getSelectedItem()));
         eventos.sort(comparador);
 
         eventosMostrados.clear();

@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package presentacion.vistas;
+package presentacion.vistasModificar;
 
 import com.github.lgooddatepicker.components.DatePicker;
 import com.github.lgooddatepicker.components.DatePickerSettings;
@@ -12,6 +12,7 @@ import dto.DTOLocalEvento;
 import dto.DTOEvento;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
@@ -48,71 +49,42 @@ public class JFrameModificarEvento extends JFrame {
     private final ControlPresentacion control;
     private final DTOEvento eventoOriginal;
     private final List<DTODetalleSolicitud> recursos;
-    private final List<DTODetalleSolicitud> recursosVisibles =
-            new ArrayList<>();
-    private final List<DTOLocalEvento> localesDisponibles =
-            new ArrayList<>();
+    private final List<DTODetalleSolicitud> recursosVisibles = new ArrayList<>();
+    private final List<DTOLocalEvento> localesDisponibles = new ArrayList<>();
 
-    private final JComboBox<String> comboTipo =
-            new JComboBox<>(new String[]{
+    private final JComboBox<String> comboTipo =new JComboBox<>(new String[]{
                 "Cumpleaños", "Boda", "Festejo"
             });
 
-    private final JComboBox<DTOLocalEvento> comboUbicacion =
-            new JComboBox<>();
+    private final JComboBox<DTOLocalEvento> comboUbicacion = new JComboBox<>();
 
     private final DatePickerSettings fechaSettings;
     private final DatePicker fechaPicker;
 
-    private final TimePicker horaInicioPicker =
-            new TimePicker();
+    private final TimePicker horaInicioPicker = new TimePicker();
 
-    private final TimePicker horaFinPicker =
-            new TimePicker();
+    private final TimePicker horaFinPicker = new TimePicker();
 
-    private final JTextField txtAsistentes =
-            new JTextField();
+    private final JTextField txtAsistentes = new JTextField();
 
-    private final DefaultListModel<String> modeloCategorias =
-            new DefaultListModel<>();
+    private final DefaultListModel<String> modeloCategorias =new DefaultListModel<>();
 
-    private final JList<String> listaCategorias =
-            new JList<>(modeloCategorias);
+    private final JList<String> listaCategorias = new JList<>(modeloCategorias);
 
-    private final JTable tablaRecursos =
-            new JTable();
+    private final JTable tablaRecursos = new JTable();
 
     private int filaFormulario;
 
-    public JFrameModificarEvento(
-            ControlPresentacion control,
-            DTOEvento evento,
-            List<DTODetalleSolicitud> recursos) {
-
-        if (control == null || evento == null) {
-            throw new IllegalArgumentException(
-                    "El controlador y el evento son obligatorios."
-            );
-        }
-
+    public JFrameModificarEvento(ControlPresentacion control, DTOEvento evento, List<DTODetalleSolicitud> recursos) {
         this.control = control;
         this.eventoOriginal = copiarEvento(evento);
         this.recursos = copiarRecursos(recursos);
         this.fechaSettings = new DatePickerSettings();
         this.fechaSettings.setAllowKeyboardEditing(false);
         this.fechaPicker = new DatePicker(fechaSettings);
-
-        this.fechaSettings.setDateRangeLimits(
-                LocalDate.now().plusDays(8),
-                null
-        );
-
-        this.fechaPicker.setPreferredSize(
-                new Dimension(220, 36)
-        );
-        this.fechaPicker.setMinimumSize(
-                new Dimension(200, 32)
-        );
+        this.fechaSettings.setDateRangeLimits(LocalDate.now().plusDays(8),null);
+        this.fechaPicker.setPreferredSize(new Dimension(220, 36));
+        this.fechaPicker.setMinimumSize(new Dimension(200, 32));
 
         setTitle("Modificar evento");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -154,13 +126,11 @@ public class JFrameModificarEvento extends JFrame {
                         selected,
                         focus
                 );
-
                 if (value instanceof DTOLocalEvento local) {
                     setText(local.getNombreLocal());
                 } else if (value == null) {
                     setText("Selecciona un local recomendado");
                 }
-
                 return this;
             }
         });
@@ -200,38 +170,21 @@ public class JFrameModificarEvento extends JFrame {
         agregarCampo(formulario, "Fecha", fechaPicker);
         agregarCampo(formulario, "Hora de inicio", horaInicioPicker);
         agregarCampo(formulario, "Hora de fin", horaFinPicker);
-        agregarCampo(
-                formulario,
-                "Número de asistentes",
-                txtAsistentes
-        );
+        agregarCampo(formulario,"Número de asistentes",txtAsistentes);
 
         listaCategorias.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION
         );
         listaCategorias.setFixedCellHeight(46);
-        listaCategorias.setFont(
-                new Font("SansSerif", Font.PLAIN, 15)
-        );
-        listaCategorias.setBorder(
-                BorderFactory.createEmptyBorder(8, 8, 8, 8)
-        );
+        listaCategorias.setFont(new Font("SansSerif", Font.PLAIN, 15));
+        listaCategorias.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
-        JPanel panelCategorias =
-                new JPanel(new BorderLayout());
+        JPanel panelCategorias = new JPanel(new BorderLayout());
         panelCategorias.setBackground(GRIS);
-        panelCategorias.setBorder(
-                BorderFactory.createEmptyBorder(12, 12, 12, 12)
-        );
+        panelCategorias.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
 
-        JScrollPane scrollCategorias =
-                new JScrollPane(listaCategorias);
-        scrollCategorias.setBorder(
-                BorderFactory.createLineBorder(
-                        new Color(206, 93, 229),
-                        2
-                )
-        );
+        JScrollPane scrollCategorias = new JScrollPane(listaCategorias);
+        scrollCategorias.setBorder(BorderFactory.createLineBorder(new Color(206, 93, 229),2));
         panelCategorias.add(
                 scrollCategorias,
                 BorderLayout.CENTER
@@ -243,8 +196,7 @@ public class JFrameModificarEvento extends JFrame {
         tablaRecursos.setRowHeight(42);
         tablaRecursos.getTableHeader().setReorderingAllowed(false);
 
-        JPanel panelRecursos =
-                new JPanel(new BorderLayout(8, 8));
+        JPanel panelRecursos =new JPanel(new BorderLayout(8, 8));
         panelRecursos.setBackground(GRIS);
         panelRecursos.setBorder(
                 BorderFactory.createEmptyBorder(12, 12, 12, 12)
@@ -325,11 +277,7 @@ public class JFrameModificarEvento extends JFrame {
         setContentPane(raiz);
     }
 
-    private void agregarCampo(
-            JPanel panel,
-            String etiqueta,
-            java.awt.Component componente) {
-
+    private void agregarCampo(JPanel panel, String etiqueta, Component componente) {
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridy = filaFormulario;
         gbc.insets = new Insets(8, 8, 8, 8);
