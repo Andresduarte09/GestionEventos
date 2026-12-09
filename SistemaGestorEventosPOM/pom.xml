@@ -15,6 +15,7 @@
         <module>../orden_SistemaGestorEventos</module>
         <module>../subsistemaInfraestructura</module>
         <module>../objetosNegocio_SistemaGestorEventos</module>
+        <module>../negocioModificacion_SistemaGestorEventos</module>
     </modules>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

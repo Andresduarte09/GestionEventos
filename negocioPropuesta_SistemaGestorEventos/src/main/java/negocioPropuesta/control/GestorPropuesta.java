@@ -1,10 +1,6 @@
 package negocioPropuesta.control;
 
 import dto.*;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.List;
 import negocioEvento.interfaces.ISubsistemaEvento;
 import interfaces.IConfigPropuestaBO;
@@ -13,12 +9,9 @@ import interfaces.IPropuestaBO;
 /**
  * Clase encargada de coordinar las operaciones de configuración,
  * validación, almacenamiento y envío de propuestas a cotización.
- *
  * @author Andre
  */
 public class GestorPropuesta {
-
-    private DTOInventario seleccionActual;
     private int idEventoActual;
     private final IConfigPropuestaBO configPropuestaBO;
     private final IPropuestaBO propuestaBO;
@@ -26,7 +19,6 @@ public class GestorPropuesta {
 
     /**
      * Constructor del gestor de propuestas.
-     *
      * @param configPropuestaBO Objeto de negocio para consultar recursos.
      * @param propuestaBO Objeto de negocio para administrar propuestas.
      * @param subsistemaEvento Subsistema para consultar eventos y reservas.
@@ -39,7 +31,6 @@ public class GestorPropuesta {
 
     /**
      * Obtiene el identificador del evento actual.
-     *
      * @return Identificador del evento actual.
      */
     public int getIdEventoActual() {
@@ -48,47 +39,40 @@ public class GestorPropuesta {
 
     /**
      * Solicita los servicios disponibles y recupera su selección.
-     *
      * @return Lista de servicios con su estado de selección.
      */
     public List<DTOServicio> solicitarServicios() {
         List<DTOServicio> servicios = configPropuestaBO.consultarServicios();
         DTOInventario seleccion = capturarSeleccionActual();
-
         for (DTOServicio servicio : servicios) {
             servicio.setSeleccionado(seleccion.getServicios().stream().anyMatch(s -> s.getIdServicio() == servicio.getIdServicio()));
         }
-
         return servicios;
     }
 
     /**
      * Solicita los equipos disponibles y sus cantidades seleccionadas.
-     *
      * @return Lista de equipos internos y externos.
      */
     public List<DTOEquipo> solicitarEquipos() {
-        List<DTOEquipo> equipos = aplicarSeleccionEquipos(configPropuestaBO.consultarEquipos());
-
-        for (DTOEquipo elegido : capturarSeleccionActual().getEquipos()) {
+        DTOInventario seleccion = capturarSeleccionActual();
+        List<DTOEquipo> equipos = configPropuestaBO.aplicarSeleccionEquipos(configPropuestaBO.consultarEquipos(), seleccion);
+        for (DTOEquipo elegido : seleccion.getEquipos()) {
             if (equipos.stream().noneMatch(e -> e.getIdEquipo() == elegido.getIdEquipo())) {
                 elegido.setDisponibilidad(0);
                 equipos.add(elegido);
             }
         }
-
         return equipos;
     }
 
     /**
      * Solicita el personal disponible y sus cantidades seleccionadas.
-     *
      * @return Lista de personal operativo.
      */
     public List<DTOPersonal> solicitarPersonal() {
         List<DTOPersonal> personal = configPropuestaBO.consultarPersonal();
         DTOInventario seleccion = capturarSeleccionActual();
-
         for (DTOPersonal persona : personal) {
             for (DTOPersonal elegido : seleccion.getPersonal()) {
                 if (persona.getIdEspecialidad() == elegido.getIdEspecialidad()) {
@@ -96,13 +80,11 @@ public class GestorPropuesta {
                 }
             }
         }
-
         return personal;
     }
 
     /**
      * Verifica la disponibilidad de los recursos seleccionados.
-     *
      * @param seleccion Inventario con los recursos seleccionados.
      * @return true si los recursos están disponibles.
      */
@@ -112,22 +94,17 @@ public class GestorPropuesta {
 
     /**
      * Establece el evento actual y obtiene su resumen de recursos.
-     *
      * @param idEvento Identificador del evento.
      * @return Inventario con los recursos seleccionados.
      */
     public DTOInventario obtenerResumen(int idEvento) {
         DTOInventario resumen = propuestaBO.consultarSeleccion(idEvento);
-
         idEventoActual = idEvento;
-        seleccionActual = resumen;
-
-        return propuestaBO.consultarSeleccion(idEvento);
+        return resumen;
     }
 
     /**
      * Actualiza el estado de selección de un servicio.
-     *
      * @param idServicio Identificador del servicio.
      * @param seleccionado Estado de selección.
      * @throws IllegalArgumentException Si el servicio no existe.
@@ -136,22 +113,17 @@ public class GestorPropuesta {
         for (DTOServicio servicio : configPropuestaBO.consultarServicios()) {
             if (servicio.getIdServicio() == idServicio) {
                 servicio.setSeleccionado(seleccionado);
-
                 DTOInventario cambios = new DTOInventario();
                 cambios.getServicios().add(servicio);
-
-                aplicarCambios(cambios);
-
+                propuestaBO.actualizarSeleccion(idEventoActual, cambios);
                 return;
             }
         }
-
         throw new IllegalArgumentException("Servicio inexistente.");
     }
 
     /**
      * Actualiza la cantidad seleccionada de un equipo.
-     *
      * @param idEquipo Identificador del equipo.
      * @param cantidad Cantidad solicitada.
      * @return true si se actualizó la selección.
@@ -160,42 +132,32 @@ public class GestorPropuesta {
         if (cantidad < 0) {
             return false;
         }
-
         // Permite retirar equipos que ya no aparecen en el catálogo.
         if (cantidad == 0) {
             for (DTOEquipo equipo : capturarSeleccionActual().getEquipos()) {
                 if (equipo.getIdEquipo() == idEquipo) {
                     equipo.setCantidadSeleccionada(0);
-
                     DTOInventario cambios = new DTOInventario();
                     cambios.getEquipos().add(equipo);
-
-                    aplicarCambios(cambios);
-
+                    propuestaBO.actualizarSeleccion(idEventoActual, cambios);
                     return true;
                 }
             }
         }
-
         for (DTOEquipo equipo : configPropuestaBO.consultarEquipos()) {
             if (equipo.getIdEquipo() == idEquipo && cantidad <= equipo.getDisponibilidad()) {
                 equipo.setCantidadSeleccionada(cantidad);
-
                 DTOInventario cambios = new DTOInventario();
                 cambios.getEquipos().add(equipo);
-
-                aplicarCambios(cambios);
-
+                propuestaBO.actualizarSeleccion(idEventoActual, cambios);
                 return true;
             }
         }
-
         return false;
     }
 
     /**
      * Actualiza la cantidad seleccionada de una especialidad.
-     *
      * @param idPersonal Identificador de la especialidad.
      * @param cantidad Cantidad de personal solicitada.
      * @return true si se actualizó la selección.
@@ -204,26 +166,20 @@ public class GestorPropuesta {
         if (cantidad < 0) {
             return false;
         }
-
         for (DTOPersonal personal : configPropuestaBO.consultarPersonal()) {
             if (personal.getIdEspecialidad() == idPersonal) {
                 personal.setCantidad(cantidad);
-
                 DTOInventario cambios = new DTOInventario();
                 cambios.getPersonal().add(personal);
-
-                aplicarCambios(cambios);
-
+                propuestaBO.actualizarSeleccion(idEventoActual, cambios);
                 return true;
             }
         }
-
         return false;
     }
 
     /**
      * Verifica si existen servicios seleccionados.
-     *
      * @return true si existen servicios seleccionados.
      */
     public boolean verificarSeleccionServicios() {
@@ -232,7 +188,6 @@ public class GestorPropuesta {
 
     /**
      * Verifica si existen equipos seleccionados.
-     *
      * @return true si existen equipos seleccionados.
      */
     public boolean verificarSeleccionEquipo() {
@@ -241,7 +196,6 @@ public class GestorPropuesta {
 
     /**
      * Verifica si existe personal seleccionado.
-     *
      * @return true si existe personal seleccionado.
      */
     public boolean verificarSeleccionPersonal() {
@@ -251,7 +205,6 @@ public class GestorPropuesta {
     /**
      * Valida que la cantidad solicitada de un equipo sea positiva
      * y no supere su disponibilidad.
-     *
      * @param idEquipo Identificador del equipo.
      * @param cantidad Cantidad solicitada.
      * @return true si la cantidad es válida.
@@ -260,19 +213,16 @@ public class GestorPropuesta {
         if (cantidad <= 0) {
             return false;
         }
-
         for (DTOEquipo equipo : solicitarEquipos()) {
             if (equipo.getIdEquipo() == idEquipo) {
                 return cantidad <= equipo.getDisponibilidad();
             }
         }
-
         return false;
     }
 
     /**
      * Valida y guarda la propuesta para su posterior cotización.
-     *
      * @param horarioMontaje Horario de inicio del montaje.
      * @param horarioDesmontaje Horario de finalización del desmontaje.
      * @param comentarios Comentarios adicionales.
@@ -282,43 +232,33 @@ public class GestorPropuesta {
      */
     public DTOCotizacion enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios) {
         DTOInventario seleccion = capturarSeleccionActual();
-
         if (seleccion.getServicios().isEmpty()) {
             throw new IllegalStateException("Selecciona al menos un servicio para cotizar.");
         }
-
         if (seleccion.getEquipos().isEmpty()) {
             throw new IllegalStateException("Selecciona al menos un equipo para cotizar.");
         }
-
         if (seleccion.getPersonal().isEmpty()) {
             throw new IllegalStateException("Selecciona al menos un personal para cotizar.");
         }
-
-        validarHorario(horarioMontaje, horarioDesmontaje);
-
+        DTOEvento evento = subsistemaEvento.consultarInformacionEvento(idEventoActual);
+        configPropuestaBO.validarHorario(horarioMontaje, horarioDesmontaje, evento, seleccion);
         if (!verificarDisponibilidadLocal(idEventoActual)) {
             throw new IllegalStateException("El local no está disponible.");
         }
-
         DTOPropuesta propuesta = guardarPropuestaActual(null, horarioMontaje, horarioDesmontaje, comentarios);
-
         propuesta = propuestaBO.guardar(propuesta);
-
         if (propuesta == null || propuesta.getIdPropuesta() <= 0) {
             throw new IllegalStateException("No se pudo guardar la propuesta.");
         }
-
         DTOCotizacion cotizacion = new DTOCotizacion();
         cotizacion.setIdPropuesta(propuesta.getIdPropuesta());
-
         return cotizacion;
     }
 
     /**
      * Actualiza los recursos de la propuesta utilizando los datos
      * del catálogo y conservando los recursos que no fueron modificados.
-     *
      * @param cambios Inventario con los cambios solicitados.
      * @return Propuesta temporal actualizada.
      * @throws IllegalArgumentException Si los recursos no están disponibles.
@@ -328,75 +268,17 @@ public class GestorPropuesta {
         if (!verificarSeleccion(cambios)) {
             throw new IllegalArgumentException("Los recursos seleccionados no están disponibles.");
         }
-
-        DTOInventario normalizados = new DTOInventario();
-
-        if (cambios.getServicios() != null) {
-            for (DTOServicio servicio : configPropuestaBO.consultarServicios()) {
-                for (DTOServicio cambio : cambios.getServicios()) {
-                    if (servicio.getIdServicio() == cambio.getIdServicio()) {
-                        servicio.setSeleccionado(cambio.isSeleccionado());
-                        normalizados.getServicios().add(servicio);
-                    }
-                }
-            }
-        }
-
-        if (cambios.getEquipos() != null && !cambios.getEquipos().isEmpty()) {
-            for (DTOEquipo equipo : configPropuestaBO.consultarEquipos()) {
-                for (DTOEquipo cambio : cambios.getEquipos()) {
-                    if (equipo.getIdEquipo() == cambio.getIdEquipo()) {
-                        equipo.setCantidadSeleccionada(cambio.getCantidadSeleccionada());
-                        normalizados.getEquipos().add(equipo);
-                    }
-                }
-            }
-        }
-
-        if (cambios.getPersonal() != null) {
-            for (DTOPersonal personal : configPropuestaBO.consultarPersonal()) {
-                for (DTOPersonal cambio : cambios.getPersonal()) {
-                    if (personal.getIdEspecialidad() == cambio.getIdEspecialidad()) {
-                        personal.setCantidad(cambio.getCantidad());
-                        normalizados.getPersonal().add(personal);
-                    }
-                }
-            }
-        }
-
-        // Conserva los recursos que no fueron modificados.
         DTOInventario anterior = capturarSeleccionActual();
-
-        for (DTOServicio servicio : anterior.getServicios()) {
-            if (normalizados.getServicios().stream().noneMatch(s -> s.getIdServicio() == servicio.getIdServicio())) {
-                normalizados.getServicios().add(servicio);
-            }
-        }
-
-        for (DTOEquipo equipo : anterior.getEquipos()) {
-            if (normalizados.getEquipos().stream().noneMatch(e -> e.getIdEquipo() == equipo.getIdEquipo())) {
-                normalizados.getEquipos().add(equipo);
-            }
-        }
-
-        for (DTOPersonal personal : anterior.getPersonal()) {
-            if (normalizados.getPersonal().stream().noneMatch(p -> p.getIdEspecialidad() == personal.getIdEspecialidad())) {
-                normalizados.getPersonal().add(personal);
-            }
-        }
-
+        DTOInventario normalizados = configPropuestaBO.normalizarCambios(cambios, anterior);
         if (!verificarSeleccion(normalizados)) {
             throw new IllegalArgumentException("Los recursos seleccionados no están disponibles.");
         }
-
-        aplicarCambios(normalizados);
-
-        return crearPropuesta(null, null, null, "");
+        propuestaBO.actualizarSeleccion(idEventoActual, normalizados);
+        return guardarPropuestaActual(null, null, null, "");
     }
 
     /**
      * Consulta una propuesta mediante su identificador.
-     *
      * @param idPropuesta Identificador de la propuesta.
      * @return Propuesta encontrada o null si no existe.
      */
@@ -406,69 +288,33 @@ public class GestorPropuesta {
 
     /**
      * Consulta los recursos asociados a una propuesta guardada.
-     *
      * @param idPropuesta Identificador de la propuesta.
      * @return Inventario de la propuesta o null si no existe.
      */
     public DTOInventario consultarRecursosPropuesta(int idPropuesta) {
         DTOPropuesta propuesta = propuestaBO.consultar(idPropuesta);
-
-        if (propuesta == null) {
-            return null;
-        }
-
-        return propuesta.getInventario();
+        return propuesta == null ? null : propuesta.getInventario();
     }
 
     /**
      * Prepara la propuesta actual para su posterior almacenamiento.
-     *
      * @param folio Folio de la propuesta.
      * @param horarioMontaje Horario de inicio del montaje.
      * @param horarioDesmontaje Horario de finalización del desmontaje.
      * @param comentarios Comentarios adicionales.
      * @return Propuesta preparada para guardar.
-     */
-    public DTOPropuesta guardarPropuestaActual(String folio, String horarioMontaje, String horarioDesmontaje, String comentarios) {
-        return crearPropuesta(folio, horarioMontaje, horarioDesmontaje, comentarios);
-    }
-
-    /**
-     * Construye una propuesta con los recursos del evento actual.
-     *
-     * @param folio Folio de la propuesta.
-     * @param horarioMontaje Horario de inicio del montaje.
-     * @param horarioDesmontaje Horario de finalización del desmontaje.
-     * @param comentarios Comentarios adicionales.
-     * @return Propuesta construida.
      * @throws IllegalStateException Si el evento o los recursos no son válidos.
      */
-    private DTOPropuesta crearPropuesta(String folio, String horarioMontaje, String horarioDesmontaje, String comentarios) {
-        if (idEventoActual <= 0) {
-            throw new IllegalStateException("No se ha establecido un evento.");
-        }
-
-        seleccionActual = capturarSeleccionActual();
-
-        if (!verificarSeleccion(seleccionActual)) {
+    public DTOPropuesta guardarPropuestaActual(String folio, String horarioMontaje, String horarioDesmontaje, String comentarios) {
+        DTOInventario seleccion = capturarSeleccionActual();
+        if (!verificarSeleccion(seleccion)) {
             throw new IllegalStateException("Los recursos seleccionados no están disponibles.");
         }
-
-        DTOPropuesta propuesta = new DTOPropuesta();
-
-        propuesta.setIdEvento(idEventoActual);
-        propuesta.setFolio(folio);
-        propuesta.setHorarioMontaje(horarioMontaje);
-        propuesta.setHorarioDesmontaje(horarioDesmontaje);
-        propuesta.setComentarios(comentarios == null ? "" : comentarios.trim());
-        propuesta.setInventario(seleccionActual);
-
-        return propuesta;
+        return propuestaBO.crearPropuesta(idEventoActual, folio, horarioMontaje, horarioDesmontaje, comentarios, seleccion);
     }
 
     /**
      * Recupera los recursos seleccionados para el evento actual.
-     *
      * @return Inventario con los recursos seleccionados.
      * @throws IllegalStateException Si no se ha establecido un evento.
      */
@@ -476,128 +322,43 @@ public class GestorPropuesta {
         if (idEventoActual <= 0) {
             throw new IllegalStateException("No se ha establecido un evento.");
         }
-
         return propuestaBO.consultarSeleccion(idEventoActual);
     }
 
     /**
      * Verifica la disponibilidad del local en la fecha del evento.
-     *
      * @param idEventoActual Identificador del evento.
      * @return true si el local se encuentra disponible.
      */
     private boolean verificarDisponibilidadLocal(int idEventoActual) {
         DTOEvento actual = subsistemaEvento.consultarInformacionEvento(idEventoActual);
-
         if (actual == null || actual.getIdLocalEvento() <= 0 || actual.getFechaEvento() == null) {
             return false;
         }
-
         for (DTOReserva reserva : subsistemaEvento.consultarReservas(actual.getFechaEvento())) {
             if (reserva.getIdEvento() == actual.getIdEvento()) {
                 continue;
             }
-
             if (reserva.getIdLocalEvento() == actual.getIdLocalEvento()) {
                 return false;
             }
         }
-
         return true;
-    }
-
-    /**
-     * Valida los horarios de montaje y desmontaje considerando
-     * las horas requeridas por el personal y los cambios de día.
-     *
-     * @param horarioMontaje Horario de inicio del montaje.
-     * @param horarioDesmontaje Horario de finalización del desmontaje.
-     * @throws IllegalArgumentException Si los horarios son incorrectos.
-     * @throws IllegalStateException Si no se encuentran los horarios del evento.
-     */
-    private void validarHorario(String horarioMontaje, String horarioDesmontaje) {
-        if (horarioMontaje == null || horarioMontaje.isBlank() || horarioDesmontaje == null || horarioDesmontaje.isBlank()) {
-            throw new IllegalArgumentException("Debes ingresar ambos horarios.");
-        }
-
-        LocalTime montaje;
-        LocalTime desmontaje;
-
-        try {
-            montaje = LocalTime.parse(horarioMontaje.trim());
-            desmontaje = LocalTime.parse(horarioDesmontaje.trim());
-        } catch (DateTimeParseException ex) {
-            throw new IllegalArgumentException("Los horarios deben tener formato HH:mm.");
-        }
-
-        DTOEvento eventoActual = subsistemaEvento.consultarInformacionEvento(idEventoActual);
-
-        if (eventoActual == null || eventoActual.getFechaEvento() == null || eventoActual.getHoraInicio() == null || eventoActual.getHoraFin() == null) {
-            throw new IllegalStateException("No se encontraron los horarios del evento.");
-        }
-
-        int maxHorasMontaje = 0;
-        int maxHorasDesmontaje = 0;
-
-        for (DTOPersonal personal : capturarSeleccionActual().getPersonal()) {
-            if (personal.getCantidad() > 0) {
-                maxHorasMontaje = Math.max(maxHorasMontaje, personal.getHorasMontaje());
-                maxHorasDesmontaje = Math.max(maxHorasDesmontaje, personal.getHorasDesmontaje());
-            }
-        }
-
-        LocalDateTime inicioEvento = LocalDateTime.of(eventoActual.getFechaEvento(), eventoActual.getHoraInicio());
-        LocalDateTime finEvento = LocalDateTime.of(eventoActual.getFechaEvento(), eventoActual.getHoraFin());
-
-        // Considera eventos que terminan al día siguiente.
-        if (finEvento.isBefore(inicioEvento)) {
-            finEvento = finEvento.plusDays(1);
-        }
-
-        LocalDateTime fechaMontaje = LocalDateTime.of(inicioEvento.toLocalDate(), montaje);
-        LocalDateTime fechaDesmontaje = LocalDateTime.of(finEvento.toLocalDate(), desmontaje);
-
-        LocalDateTime horaMaximaMontaje = inicioEvento.minusHours(maxHorasMontaje);
-        LocalDateTime horaMinimaDesmontaje = finEvento.plusHours(maxHorasDesmontaje);
-
-        // Considera montajes realizados el día anterior.
-        if (horaMaximaMontaje.toLocalDate().isBefore(inicioEvento.toLocalDate()) && fechaMontaje.isAfter(inicioEvento)) {
-            fechaMontaje = fechaMontaje.minusDays(1);
-        }
-
-        // Considera desmontajes posteriores a medianoche.
-        if (horaMinimaDesmontaje.toLocalDate().isAfter(finEvento.toLocalDate()) && fechaDesmontaje.isBefore(finEvento)) {
-            fechaDesmontaje = fechaDesmontaje.plusDays(1);
-        }
-
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("HH:mm (dd/MM/yyyy)");
-
-        if (fechaMontaje.isAfter(horaMaximaMontaje)) {
-            throw new IllegalArgumentException("El montaje debe comenzar como máximo a las " + horaMaximaMontaje.format(formato) + ".\nHoras requeridas: " + maxHorasMontaje);
-        }
-
-        if (fechaDesmontaje.isBefore(horaMinimaDesmontaje)) {
-            throw new IllegalArgumentException("El desmontaje debe finalizar como mínimo a las " + horaMinimaDesmontaje.format(formato) + ".\nHoras requeridas: " + maxHorasDesmontaje);
-        }
     }
 
     /**
      * Consulta los inventarios y recupera las selecciones
      * correspondientes al evento actual.
-     *
      * @return Lista de inventarios con los recursos seleccionados.
      */
     public List<DTOInventario> consultarInventariosDisponibles() {
         List<DTOInventario> inventarios = configPropuestaBO.consultarInventarios();
         DTOInventario seleccion = capturarSeleccionActual();
-
         for (DTOInventario inventario : inventarios) {
-            aplicarSeleccionEquipos(inventario.getEquipos());
-
+            configPropuestaBO.aplicarSeleccionEquipos(inventario.getEquipos(), seleccion);
             for (DTOServicio servicio : inventario.getServicios()) {
                 servicio.setSeleccionado(seleccion.getServicios().stream().anyMatch(s -> s.getIdServicio() == servicio.getIdServicio()));
             }
-
             for (DTOPersonal personal : inventario.getPersonal()) {
                 for (DTOPersonal elegido : seleccion.getPersonal()) {
                     if (personal.getIdEspecialidad() == elegido.getIdEspecialidad()) {
@@ -606,57 +367,23 @@ public class GestorPropuesta {
                 }
             }
         }
-
         return inventarios;
     }
 
     /**
      * Consulta los equipos externos y sus cantidades seleccionadas.
-     *
      * @return Lista de equipos externos.
      */
     public List<DTOEquipo> consultarEquiposExternos() {
-        return aplicarSeleccionEquipos(configPropuestaBO.consultarEquiposExternos());
+        return configPropuestaBO.aplicarSeleccionEquipos(configPropuestaBO.consultarEquiposExternos(), capturarSeleccionActual());
     }
 
     /**
      * Busca equipos externos y recupera sus cantidades seleccionadas.
-     *
      * @param texto Nombre o texto de búsqueda.
      * @return Lista de equipos encontrados.
      */
     public List<DTOEquipo> buscarEquiposExternos(String texto) {
-        return aplicarSeleccionEquipos(configPropuestaBO.buscarEquiposExternos(texto));
-    }
-
-    /**
-     * Aplica las cantidades seleccionadas a los equipos consultados.
-     *
-     * @param equipos Lista de equipos consultados.
-     * @return Lista de equipos con sus cantidades seleccionadas.
-     */
-    private List<DTOEquipo> aplicarSeleccionEquipos(List<DTOEquipo> equipos) {
-        DTOInventario seleccion = capturarSeleccionActual();
-
-        for (DTOEquipo equipo : equipos) {
-            for (DTOEquipo elegido : seleccion.getEquipos()) {
-                if (equipo.getIdEquipo() == elegido.getIdEquipo()) {
-                    equipo.setCantidadSeleccionada(elegido.getCantidadSeleccionada());
-                }
-            }
-        }
-
-        return equipos;
-    }
-
-    /**
-     * Delega la actualización de los recursos al objeto de negocio
-     * y recupera la selección actualizada.
-     *
-     * @param cambios Inventario con los cambios solicitados.
-     */
-    private void aplicarCambios(DTOInventario cambios) {
-        propuestaBO.actualizarSeleccion(idEventoActual, cambios);
-        seleccionActual = capturarSeleccionActual();
+        return configPropuestaBO.aplicarSeleccionEquipos(configPropuestaBO.buscarEquiposExternos(texto), capturarSeleccionActual());
     }
 }
