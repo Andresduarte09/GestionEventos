@@ -51,7 +51,6 @@ public class GestorModificacion {
      */
     public List<DTOEvento> recuperarEventosConfirmados() {
         List<DTOEvento> todos = subsistemaEvento.consultarTodosLosEventos();
-
         List<DTOEvento> confirmados = new ArrayList<>();
 
         if (todos == null) {
@@ -59,12 +58,21 @@ public class GestorModificacion {
         }
 
         for (DTOEvento evento : todos) {
-            if (evento != null) {
+            if (esEventoConfirmado(evento)) {
                 confirmados.add(evento);
             }
         }
 
         return confirmados;
+    }
+
+    private boolean esEventoConfirmado(DTOEvento evento) {
+        return evento != null
+                && ESTADO_CONFIRMADO.equalsIgnoreCase(
+                        evento.getEstadoAtencion() == null
+                                ? ""
+                                : evento.getEstadoAtencion().trim()
+                );
     }
 
     /**
@@ -90,6 +98,7 @@ public class GestorModificacion {
      */
     public DTOEvento cargarEventoSeleccionado(int idEvento) {
         DTOEvento evento = subsistemaEvento.consultarInformacionEvento(idEvento);
+        validarElegibilidadActual(evento);
         return evento;
     }
 
@@ -128,7 +137,11 @@ public class GestorModificacion {
         if (!validarDatosEditados(datosEvento)) {
             throw new IllegalArgumentException("Los datos editados del evento son inválidos.");
         }
-
+        if (!validarFechaParaElegibilidad(datosEvento.getFechaEvento())) {
+            throw new IllegalArgumentException(
+                "La fecha del evento debe ser posterior a los próximos siete días."
+            );
+        }
         List<DTODetalleSolicitud> recursosValidados = validarYPrepararRecursos(datosEvento.getIdEvento(), recursosEvento);
 
         DTOEvento datosConfirmar = copiarEvento(datosEvento);
@@ -144,10 +157,17 @@ public class GestorModificacion {
         return true;
     }
     private static final int DIAS_MINIMOS_ANTICIPACION = 7;
+    private static final String ESTADO_CONFIRMADO = "Orden generada";
     private void validarElegibilidadActual(DTOEvento eventoActual) {
+        if (!esEventoConfirmado(eventoActual)) {
+            throw new IllegalStateException(
+                    "El evento no tiene una orden generada y no se puede modificar."
+            );
+        }
+
         if (!validarFechaParaElegibilidad(eventoActual.getFechaEvento())) {
             throw new IllegalStateException(
-                    "El evento ya está dentro del plazo de "
+                    "El evento está dentro del plazo de "
                     + DIAS_MINIMOS_ANTICIPACION
                     + " días y no se puede modificar."
             );
@@ -168,11 +188,7 @@ public class GestorModificacion {
     }
 
     private boolean validarFechaParaElegibilidad(LocalDate fechaEvento) {
-        if (fechaEvento == null) {
-            return false;
-        }
-        LocalDate limite = LocalDate.now().plusDays(DIAS_MINIMOS_ANTICIPACION);
-        return fechaEvento.isAfter(limite);
+        return fechaEvento != null && fechaEvento.isAfter(LocalDate.now().plusDays(DIAS_MINIMOS_ANTICIPACION));
     }
 
     private List<DTODetalleSolicitud> validarYPrepararRecursos(int idEvento, List<DTODetalleSolicitud> recursos) {

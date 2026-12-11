@@ -327,13 +327,16 @@ public class JFrameModificarEvento extends JFrame {
     }
 
     private void cargarLocalesRecomendados() {
+        Object seleccionActual = comboUbicacion.getSelectedItem();
+        int idLocalPreferido = seleccionActual instanceof DTOLocalEvento local
+                ? local.getIdLocalEvento()
+                : eventoOriginal.getIdLocalEvento();
+
         LocalDate fecha = fechaPicker.getDate();
         LocalTime horaInicio = horaInicioPicker.getTime();
         LocalTime horaFin = horaFinPicker.getTime();
 
-        if (fecha == null
-                || horaInicio == null
-                || horaFin == null) {
+        if (fecha == null || horaInicio == null || horaFin == null) {
             return;
         }
 
@@ -347,35 +350,26 @@ public class JFrameModificarEvento extends JFrame {
         borrador.setHoraInicio(horaInicio);
         borrador.setHoraFin(horaFin);
 
-        String textoAsistentes =
-                txtAsistentes.getText().trim();
-
-        if (textoAsistentes.matches("\\d+")) {
-            borrador.setNumAsistentes(
-                    Integer.parseInt(textoAsistentes)
-            );
+        String asistentes = txtAsistentes.getText().trim();
+        if (asistentes.matches("\\d+")) {
+            borrador.setNumAsistentes(Integer.parseInt(asistentes));
         }
 
         List<DTOLocalEvento> recomendados =
-                control.consultarLocalesDisponibles(
-                        borrador,
-                        tipoLocal
-                );
+                control.consultarLocalesDisponibles(borrador, tipoLocal);
 
-        localesDisponibles.clear();
         comboUbicacion.removeAllItems();
-
         if (recomendados != null) {
-            localesDisponibles.addAll(recomendados);
-
             for (DTOLocalEvento local : recomendados) {
-                comboUbicacion.addItem(local);
+                if (local != null) {
+                    comboUbicacion.addItem(local);
+                }
             }
         }
 
-        for (int i = 0; i < localesDisponibles.size(); i++) {
-            if (localesDisponibles.get(i).getIdLocalEvento()
-                    == eventoOriginal.getIdLocalEvento()) {
+        for (int i = 0; i < comboUbicacion.getItemCount(); i++) {
+            DTOLocalEvento local = comboUbicacion.getItemAt(i);
+            if (local.getIdLocalEvento() == idLocalPreferido) {
                 comboUbicacion.setSelectedIndex(i);
                 return;
             }

@@ -9,6 +9,10 @@ import dto.DTOEvento;
 import dto.DTOInventario;
 import java.util.List;
 
+/**
+ * 
+ * @author Andres
+ */
 public interface ISubsistemaModificacion {
 
     /**

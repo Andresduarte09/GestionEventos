@@ -57,7 +57,6 @@ public class AlmacenDatos {
         cargarClientes();
         cargarLocalesEvento();
         cargarEventos();
-        cargarEventosConfirmados();
         cargarDetallesSolicitud();
         cargarRecursos();
         cargarRecursosConfirmados();
@@ -77,6 +76,15 @@ public class AlmacenDatos {
         clientes.add(new DTOCliente(4, "Fernanda Guadalupe Soto Armenta", "fer.soto@outlook.com", "6447781122", "6441002244"));
         clientes.add(new DTOCliente(5, "Jorge Luis Camacho Beltrán", "jorge.camacho@gmail.com", "6449905511", ""));
         clientes.add(new DTOCliente(6, "Daniela Montserrat Ibarra Félix", "dani.ibarra@hotmail.com", "6442266880", "6443390012"));
+        clientes.add(new DTOCliente(20, "Carlos Andrés Duarte Méndez", "carlos.duarte20@example.com", "0000000020", "0000001020"));
+        clientes.add(new DTOCliente(21, "Vanessa Guadalupe Mendoza Cazares", "vanessa.mendoza21@example.com", "0000000021", "0000001021"));
+        clientes.add(new DTOCliente(22, "Luis Alonso Ortiz Aguirre", "luis.ortiz22@example.com", "0000000022", "0000001022"));
+        clientes.add(new DTOCliente(23, "Jorge Mayorquin Urbina Urias", "jorge.mayorquin23@example.com", "0000000023", "0000001023"));
+        clientes.add(new DTOCliente(24, "Axel Hiram Alduenda Perez", "axel.alduenda24@example.com", "0000000024", "0000001024"));
+        clientes.add(new DTOCliente(25, "Paul Adalberto Estrella Zepeda", "paul.estrella25@example.com", "0000000025", "0000001025"));
+        clientes.add(new DTOCliente(26, "Georgina Renee Méndez Lopez", "georgina.mendez26@example.com", "0000000026", "0000001026"));
+        clientes.add(new DTOCliente(27, "Cirilo Andrés Duarte Ruiz", "cirilo.duarte27@example.com", "0000000027", "0000001027"));
+        clientes.add(new DTOCliente(28, "Liam Alexander Duarte Méndez", "liam.duarte28@example.com", "0000000028", "0000001028"));
     }
 
     //Locales de evento
@@ -131,18 +139,77 @@ public class AlmacenDatos {
     //Eventos
     private void cargarEventos() {
         LocalDate hoy = LocalDate.now();
-        eventos.add(crearEvento(1, 1, "Boda", hoy.plusDays(15), "Salón",
-                LocalDate.of(2026, 10, 10), 150, "Audio para ceremonia y baile, iluminación de pista y pantalla para fotos",
-                LocalTime.of(18, 0), LocalTime.of(23, 0), "Los novios solicitan barra de postres", "Orden generada", 1));
-        eventos.add(crearEvento(3, 2, "Festejo", hoy.plusDays(22), "Jardín",
-                LocalDate.of(2026, 10, 22), 60, "Brincolín, payaso y alimentos para niños",
-                LocalTime.of(15, 0), LocalTime.of(19, 0), "El cliente confirmará el menú", "Orden generada", 5));
-        eventos.add(crearEvento(4, 3, "Boda", hoy.plusDays(29), "Salón",
-                LocalDate.of(2026, 10, 5), 120, "Cena, audio y decoración navideña",
-                LocalTime.of(20, 0), LocalTime.of(23, 0), "Presupuesto máximo definido por la empresa", "Orden generada", 4));
-        eventos.add(crearEvento(5, 4, "Boda", hoy.plusDays(36), "Jardín",
-                LocalDate.of(2026, 10, 26), 200, "DJ, iluminación robótica, pantalla LED y decoración",
-                LocalTime.of(19, 0), LocalTime.of(23, 30), "Falta la primera visita al lugar", "Orden generada", 2));
+
+        //eventos q no deberian dejar modificar
+        eventos.add(crearEvento(1, 1, "Boda", hoy.plusDays(2), "Salón",
+                LocalDate.of(2026, 10, 10), 150,
+                "Audio para ceremonia y baile, iluminación de pista y pantalla para fotos",
+                LocalTime.of(18, 0), LocalTime.of(23, 0),
+                "Los novios solicitan barra de postres", "Orden generada", 1));
+
+        eventos.add(crearEvento(3, 2, "Festejo", hoy.plusDays(3), "Jardín",
+                LocalDate.of(2026, 10, 22), 60,
+                "Brincolín, payaso y alimentos para niños",
+                LocalTime.of(15, 0), LocalTime.of(19, 0),
+                "El cliente confirmará el menú", "Orden generada", 5));
+
+        eventos.add(crearEvento(4, 3, "Boda", hoy.plusDays(6), "Salón",
+                LocalDate.of(2026, 10, 5), 120,
+                "Cena, audio y decoración navideña",
+                LocalTime.of(20, 0), LocalTime.of(23, 0),
+                "Presupuesto máximo definido por la empresa", "Orden generada", 4));
+
+        eventos.add(crearEvento(5, 4, "Boda", hoy.plusDays(5), "Jardín",
+                LocalDate.of(2026, 10, 26), 200,
+                "DJ, iluminación robótica, pantalla LED y decoración",
+                LocalTime.of(19, 0), LocalTime.of(23, 30),
+                "Falta la primera visita al lugar", "Orden generada", 2));
+
+        //eventos q se deberian dejar modificar
+        eventos.add(crearEvento(20, 20, "Cumpleaños", hoy.plusDays(14),
+                "Salón de eventos", hoy, 80, "",
+                LocalTime.of(14, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
+
+        eventos.add(crearEvento(21, 21, "Boda", hoy.plusDays(21),
+                "Salón de eventos", hoy, 95, "",
+                LocalTime.of(15, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
+
+        eventos.add(crearEvento(22, 22, "Festejo", hoy.plusDays(28),
+                "Salón de eventos", hoy, 110, "",
+                LocalTime.of(16, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
+
+        eventos.add(crearEvento(23, 23, "Cumpleaños", hoy.plusDays(35),
+                "Salón de eventos", hoy, 125, "",
+                LocalTime.of(17, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
+
+        eventos.add(crearEvento(24, 24, "Festejo", hoy.plusDays(42),
+                "Salón de eventos", hoy, 140, "",
+                LocalTime.of(18, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
+
+        eventos.add(crearEvento(25, 25, "Boda", hoy.plusDays(49),
+                "Salón de eventos", hoy, 155, "",
+                LocalTime.of(19, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
+
+        eventos.add(crearEvento(26, 26, "Festejo", hoy.plusDays(56),
+                "Salón de eventos", hoy, 170, "",
+                LocalTime.of(14, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
+
+        eventos.add(crearEvento(27, 27, "Cumpleaños", hoy.plusDays(63),
+                "Salón de eventos", hoy, 185, "",
+                LocalTime.of(15, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
+
+        eventos.add(crearEvento(28, 28, "Festejo", hoy.plusDays(70),
+                "Salón de eventos", hoy, 200, "",
+                LocalTime.of(16, 0), LocalTime.of(20, 0),
+                "dsadasdas", "Orden generada", 0));
     }
 
     private DTOEvento crearEvento(int id, int idCliente, String tipo, LocalDate fecha, String ubicacion, LocalDate registro,
@@ -210,7 +277,7 @@ public class AlmacenDatos {
         agregarRecurso(10, "Gelatina", "Postre: gelatina individual", 1, 25f, "porción", "Comida", "porción", "Activo");
         agregarRecurso(11, "Agua de jamaica", "Bebida: agua fresca", 1, 20f, "porción", "Comida", "vaso", "Activo");
         agregarRecurso(12, "Refresco", "Bebida: refresco embotellado", 1, 25f, "porción", "Comida", "pieza", "Activo");
-        
+
         // Entretenimiento
         agregarRecurso(13, "DJ", "Música: DJ con equipo básico por 5 horas", 300, 4500f, "personas", "Entretenimiento", "servicio", "Activo");
         agregarRecurso(14, "Banda en vivo", "Música: banda musical en vivo", 300, 6000f, "personas", "Entretenimiento", "servicio", "Activo");
@@ -237,7 +304,7 @@ public class AlmacenDatos {
         agregarRecurso(29, "Proyector", "Proyección: proyector de alta luminosidad", 100, 1200f, "personas", "Pantallas", "pieza", "Activo");
         agregarRecurso(30, "Pantalla de proyección", "Proyección: pantalla con tripié", 100, 500f, "personas", "Pantallas", "pieza", "Activo");
         agregarRecurso(31, "Televisión", "Televisión: pantalla de 55 pulgadas", 30, 800f, "personas", "Pantallas", "pieza", "Activo");
-        
+
         // Personal - tarifas simuladas por hora
         agregarRecurso(32, "Técnico de audio", "Operación y supervisión de audio",
                 1, 100f, "trabajador", "Personal", "hora", "Activo");
@@ -493,66 +560,7 @@ public class AlmacenDatos {
 
         return detalle;
     }
-    
-    private void cargarEventosConfirmados() {
-        String[] nombres = {
-            "Carlos Andrés Duarte Méndez",
-            "Vanessa Guadalupe Mendoza Cazares",
-            "Luis Alonso Ortiz Aguirre",
-            "Jorge Mayorquin Urbina Urias",
-            "Axel Hiram Alduenda Perez",
-            "Paul Adalberto Estrella Zepeda",
-            "Georgina Renee Méndez Lopez",
-            "Cirilo Andrés Duarte Ruiz",
-            "Liam Alexander Duarte Méndez"
-        };
 
-        String[] tipos = {
-            "Cumpleaños",
-            "Boda",
-            "Festejo",
-            "Cumpleaños",
-            "Festejo",
-            "Boda",
-            "Festejo",
-            "Cumpleaños",
-            "Festejo"
-        };
-
-        LocalDate hoy = LocalDate.now();
-
-        for (int i = 0; i < nombres.length; i++) {
-            int idCliente = 20 + i;
-            int idEvento = 20 + i;
-
-            clientes.add(new DTOCliente(
-                    idCliente,
-                    nombres[i],
-                    "",
-                    "",
-                    ""
-            ));
-
-            DTOEvento evento = new DTOEvento();
-            evento.setIdEvento(idEvento);
-            evento.setIdCliente(idCliente);
-            evento.setTipoEvento(tipos[i]);
-            evento.setUbicacion("Salón de eventos");
-            evento.setFechaRegistro(hoy);
-            evento.setFechaEvento(hoy.plusDays(14 + (i * 7)));
-            evento.setHoraInicio(LocalTime.of(14 + (i % 6), 0));
-            evento.setHoraFin(LocalTime.of(20, 0));
-            evento.setNumAsistentes(80 + i * 15);
-            evento.setNecesidadesIniciales("");
-            evento.setObservaciones("dsadasdas");
-            evento.setEstadoAtencion("Orden generada");
-
-            eventos.add(evento);
-        }
-
-       
-    }
-    
     private void cargarRecursosConfirmados() {
         int idDetalle = 100;
 
@@ -598,7 +606,7 @@ public class AlmacenDatos {
         detalle.setIdRecurso(idRecurso);
         detallesSolicitud.add(detalle);
     }
-    
+
     //Getters
     public List<DTOCliente> getClientes() {
         return clientes;
