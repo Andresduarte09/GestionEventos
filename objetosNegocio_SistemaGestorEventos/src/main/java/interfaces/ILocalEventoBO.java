@@ -12,8 +12,20 @@ import java.util.List;
  * @author Andres
  */
 public interface ILocalEventoBO {
-    //faltan?
     public DTOLocalEvento guardar(DTOLocalEvento local);
     public DTOLocalEvento consultar(int idLocalEvento);
     public List<DTOLocalEvento> obtenerLocalFiltrado(String tipoLocal, int asistentes);
+    
+    //Metodos para caso individual gestionar localesEvento
+    
+    /**
+     * obtiene los locales que cumplen con los filtros
+    */
+    public List<DTOLocalEvento> obtenerLocales(String nombre, String tipoLocal, int capacidad);
+    public DTOLocalEvento actualizarLocal(DTOLocalEvento datos);
+    public boolean existeLocal(String nombre, String tipoLocal);
+    public void eliminarLocal(int idLocalEvento);
+    public boolean tieneReservasActivas(int idLocalEvento);
+
+    
 }
