@@ -4,6 +4,8 @@
  */
 package presentacion.validaciones;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import javax.swing.JTextField;
 
 /**
@@ -66,11 +68,11 @@ public class Validaciones {
         return texto != null && !texto.trim().isEmpty();
     }
     
-    public static boolean fechaValida(java.time.LocalDate fecha) {
+    public static boolean fechaValida(LocalDate fecha) {
         return fecha != null && !fecha.isBefore(java.time.LocalDate.now());
     }
 
-    public static boolean horaValida(java.time.LocalTime hora) {
+    public static boolean horaValida(LocalTime hora) {
         return hora != null;
     }
 
@@ -95,7 +97,7 @@ public class Validaciones {
             return false;
         }
     }
-    public static String validarDatosEvento(String tipoEvento, String ubicacion, java.time.LocalDate fecha, java.time.LocalTime hora,
+    public static String validarDatosEvento(String tipoEvento, String ubicacion, LocalDate fecha, LocalTime hora,
             String asistentesTexto){
         if (!textoValido(tipoEvento)) {
             return "Selecciona un tipo de evento.";

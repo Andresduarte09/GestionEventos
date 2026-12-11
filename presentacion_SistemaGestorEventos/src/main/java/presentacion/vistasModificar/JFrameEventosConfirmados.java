@@ -36,8 +36,7 @@ public class JFrameEventosConfirmados extends JFrame {
     private static final Color TURQUESA = new Color(119, 213, 198);
     private static final Color MAGENTA = new Color(213, 45, 165);
     private static final Color MORADO = new Color(140, 27, 105);
-    private static final DateTimeFormatter FECHA =
-            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private final ControlPresentacion control;
     private final List<DTOEvento> todosConfirmados = new ArrayList<>();

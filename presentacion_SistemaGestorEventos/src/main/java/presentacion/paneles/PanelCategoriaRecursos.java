@@ -152,7 +152,7 @@ public abstract class PanelCategoriaRecursos extends JPanel {
         this.control.actualizarRecurso(this.tituloCategoria, getCantidades());
    }
     
-    private Icon cargarImagen(String nombre){
+   private Icon cargarImagen(String nombre){
         URL url = getClass().getResource("/imagenes/" + carpetaImagenes + "/" + aArchivo(nombre) + ".png");
         if (url != null){
             ImageIcon original = new ImageIcon(url);
@@ -238,7 +238,6 @@ public abstract class PanelCategoriaRecursos extends JPanel {
             cantidad = nueva;
             actualizar();
             
-            // 🚨 ESTA ES LA LÍNEA QUE TE BORRARON EN EL PULL
             if (panelPadre != null) {
                 panelPadre.notificarCambios();
             }

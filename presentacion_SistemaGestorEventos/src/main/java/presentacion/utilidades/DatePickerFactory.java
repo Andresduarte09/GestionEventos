@@ -18,7 +18,6 @@ public class DatePickerFactory {
 
     public static DatePicker crearDatePicker(LocalDate fechaMinima) {
         DatePickerSettings settings = new DatePickerSettings();
-
         DatePicker datePicker = new DatePicker(settings);
         settings.setDateRangeLimits(fechaMinima, null);
 

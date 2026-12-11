@@ -36,7 +36,6 @@ public class PanelResumen extends JPanel {
     private JTextArea txtResumenPropuesta, txtComentarios;
     private JTextField txtHorarioMontaje, txtHorarioDesmontaje;
     private JButton btnVolver, btnEnviarCotizacion;
-    private JFrameConfigurarPropuesta configurarPropuesta;
 
     public PanelResumen(ControlPresentacion control) {
         this.control = control;

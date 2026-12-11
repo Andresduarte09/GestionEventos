@@ -128,24 +128,27 @@ public class AlmacenDatos {
 
     //Eventos
     private void cargarEventos() {
-        eventos.add(crearEvento(1, "Boda", LocalDate.of(2026, 12, 12), "Salón de eventos Los Arcos, Ciudad Obregón",
+        LocalDate hoy = LocalDate.now();
+        eventos.add(crearEvento(1, 1, "Boda", hoy.plusDays(15), "Salón",
                 LocalDate.of(2026, 10, 10), 150, "Audio para ceremonia y baile, iluminación de pista y pantalla para fotos",
-                LocalTime.of(18, 0), LocalTime.of(1, 0), "Los novios solicitan barra de postres", "Cotizada"));
-        eventos.add(crearEvento(3, "Cumpleaños infantil", LocalDate.of(2026, 11, 28), "Jardín Las Palmas, Ciudad Obregón",
+                LocalTime.of(18, 0), LocalTime.of(23, 0), "Los novios solicitan barra de postres", "Orden generada", 1));
+        eventos.add(crearEvento(3, 2, "Festejo", hoy.plusDays(22), "Jardín",
                 LocalDate.of(2026, 10, 22), 60, "Brincolín, payaso y alimentos para niños",
-                LocalTime.of(15, 0), LocalTime.of(19, 0), "El cliente confirmará el menú", "En levantamiento"));
-        eventos.add(crearEvento(4, "Posada empresarial", LocalDate.of(2026, 12, 11), "Salón de hotel, Ciudad Obregón",
+                LocalTime.of(15, 0), LocalTime.of(19, 0), "El cliente confirmará el menú", "Orden generada", 5));
+        eventos.add(crearEvento(4, 3, "Boda", hoy.plusDays(29), "Salón",
                 LocalDate.of(2026, 10, 5), 120, "Cena, audio y decoración navideña",
-                LocalTime.of(20, 0), LocalTime.of(0, 0), "Presupuesto máximo definido por la empresa", "Rechazada"));
-        eventos.add(crearEvento(5, "XV años", LocalDate.of(2027, 2, 6), "Terraza Vista Hermosa, Ciudad Obregón",
+                LocalTime.of(20, 0), LocalTime.of(23, 0), "Presupuesto máximo definido por la empresa", "Orden generada", 4));
+        eventos.add(crearEvento(5, 4, "Boda", hoy.plusDays(36), "Jardín",
                 LocalDate.of(2026, 10, 26), 200, "DJ, iluminación robótica, pantalla LED y decoración",
-                LocalTime.of(19, 0), LocalTime.of(1, 30), "Falta la primera visita al lugar", "Solicitud registrada"));
+                LocalTime.of(19, 0), LocalTime.of(23, 30), "Falta la primera visita al lugar", "Orden generada", 2));
     }
 
-    private DTOEvento crearEvento(int id, String tipo, LocalDate fecha, String ubicacion, LocalDate registro,
-            int asistentes, String necesidades, LocalTime inicio, LocalTime fin, String observaciones, String estado) {
+    private DTOEvento crearEvento(int id, int idCliente, String tipo, LocalDate fecha, String ubicacion, LocalDate registro,
+            int asistentes, String necesidades, LocalTime inicio, LocalTime fin, String observaciones, String estado,
+            int idLocalEvento) {
         DTOEvento e = new DTOEvento();
         e.setIdEvento(id);
+        e.setIdCliente(idCliente);
         e.setTipoEvento(tipo);
         e.setFechaEvento(fecha);
         e.setUbicacion(ubicacion);
@@ -156,29 +159,24 @@ public class AlmacenDatos {
         e.setHoraFin(fin);
         e.setObservaciones(observaciones);
         e.setEstadoAtencion(estado);
+        e.setIdLocalEvento(idLocalEvento);
         return e;
     }
 
-    //Detalles de solicitud
     private void cargarDetallesSolicitud() {
-        // Evento 1: Boda
-        detallesSolicitud.add(crearDetalleSolicitud(1, 1, "Audio", "Audio para ceremonia y baile", "Micrófono inalámbrico para el oficiante", 1, "Para 150 personas"));
-        detallesSolicitud.add(crearDetalleSolicitud(2, 1, "Iluminación", "Iluminación de pista", "Luces LED en tonos cálidos", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(3, 1, "Pantallas", "Pantalla para proyección de fotos", "", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(4, 1, "Necesidades extra", "Barra de postres", "", 1, "La proporciona el cliente"));
-        // Evento 3: Cumpleaños infantil
-        detallesSolicitud.add(crearDetalleSolicitud(8, 3, "Entretenimiento", "Brincolín", "", 1, "Para 25 niños"));
-        detallesSolicitud.add(crearDetalleSolicitud(9, 3, "Entretenimiento", "Payaso", "Show de 2 horas", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(10, 3,"Comida", "Menú infantil", "Sin cacahuate", 60, "Alergias por confirmar"));
-        // Evento 4: Posada empresarial
-        detallesSolicitud.add(crearDetalleSolicitud(11, 4,"Comida", "Cena de tres tiempos", "Opción vegetariana", 120, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(12, 4,"Audio", "Audio para presentaciones", "", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(13, 4, "Decoración", "Ambientación navideña", "Árboles y esferas", 1, ""));
-        // Evento 5: XV años
-        detallesSolicitud.add(crearDetalleSolicitud(14, 5, "Entretenimiento", "DJ", "Música variada", 1, "Seis horas"));
-        detallesSolicitud.add(crearDetalleSolicitud(15, 5, "Iluminación", "Luces robóticas", "", 6, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(16, 5, "Pantallas", "Pantalla LED", "Para el vals", 1, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(17, 5, "Decoración", "Centros de mesa", "Flores blancas", 20, ""));
+        agregarRecursoConfirmado(1, 1, 3, "Audio", "Micrófono inalámbrico", "Para el oficiante", 1, "Para 150 personas");
+        agregarRecursoConfirmado(2, 1, 19, "Iluminación", "Luces LED", "Luces LED en tonos cálidos", 1, "");
+        agregarRecursoConfirmado(3, 1, 30, "Pantallas", "Pantalla de proyección", "", 1, "Para proyección de fotos");
+        agregarRecursoConfirmado(8, 3, 16, "Entretenimiento", "Brincolín", "", 1, "Para 25 niños");
+        agregarRecursoConfirmado(9, 3, 15, "Entretenimiento", "Payaso", "Show de 2 horas", 1, "");
+        agregarRecursoConfirmado(10, 3, 7, "Comida", "Pasta", "Sin cacahuate", 60, "Alergias por confirmar");
+        agregarRecursoConfirmado(11, 4, 8, "Comida", "Pollo asado", "Opción vegetariana", 120, "");
+        agregarRecursoConfirmado(12, 4, 4, "Audio", "Sistema de audio completo", "", 1, "");
+        agregarRecursoConfirmado(13, 4, 25, "Decoración", "Centros de mesa", "Árboles y esferas", 1, "");
+        agregarRecursoConfirmado(14, 5, 13, "Entretenimiento", "DJ", "Música variada", 1, "Seis horas");
+        agregarRecursoConfirmado(15, 5, 21, "Iluminación", "Luces robóticas", "", 6, "");
+        agregarRecursoConfirmado(16, 5, 28, "Pantallas", "Pantalla LED", "Para el vals", 1, "");
+        agregarRecursoConfirmado(17, 5, 25, "Decoración", "Centros de mesa", "Flores blancas", 20, "");
     }
 
     private DTODetalleSolicitud crearDetalleSolicitud(int id, int idEvento, String categoria, String descripcion,
