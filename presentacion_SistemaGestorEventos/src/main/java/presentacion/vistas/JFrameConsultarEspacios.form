@@ -43,15 +43,15 @@
               <Component id="lblFin" min="-2" pref="310" max="-2" attributes="0" />
             </Group>
             <Group type="102" attributes="0">
-              <Component id="txtHoraInicio" min="-2" pref="310" max="-2" attributes="0" />
+              <Component id="cmbHoraInicio" min="-2" pref="310" max="-2" attributes="0" />
               <EmptySpace min="30" pref="30" max="30" attributes="0" />
-              <Component id="txtHoraFin" min="-2" pref="310" max="-2" attributes="0" />
+              <Component id="cmbHoraFin" min="-2" pref="310" max="-2" attributes="0" />
             </Group>
             <Group type="102" attributes="0">
               <Component id="lblTipo" min="-2" pref="650" max="-2" attributes="0" />
             </Group>
             <Group type="102" attributes="0">
-              <Component id="txtTipoLocal" min="-2" pref="650" max="-2" attributes="0" />
+              <Component id="cmbTipoLocal" min="-2" pref="650" max="-2" attributes="0" />
             </Group>
             <Group type="102" attributes="0">
               <Component id="btnRegresar" min="-2" pref="145" max="-2" attributes="0" />
@@ -91,8 +91,8 @@
           </Group>
           <EmptySpace min="12" pref="12" max="12" attributes="0" />
           <Group type="103" groupAlignment="0" attributes="0">
-            <Component id="txtHoraInicio" min="-2" pref="32" max="-2" attributes="0" />
-            <Component id="txtHoraFin" min="-2" pref="32" max="-2" attributes="0" />
+            <Component id="cmbHoraInicio" min="-2" pref="32" max="-2" attributes="0" />
+            <Component id="cmbHoraFin" min="-2" pref="32" max="-2" attributes="0" />
           </Group>
           <EmptySpace min="12" pref="12" max="12" attributes="0" />
           <Group type="103" groupAlignment="0" attributes="0">
@@ -100,7 +100,7 @@
           </Group>
           <EmptySpace min="12" pref="12" max="12" attributes="0" />
           <Group type="103" groupAlignment="0" attributes="0">
-            <Component id="txtTipoLocal" min="-2" pref="32" max="-2" attributes="0" />
+            <Component id="cmbTipoLocal" min="-2" pref="32" max="-2" attributes="0" />
           </Group>
           <EmptySpace min="12" pref="12" max="12" attributes="0" />
           <Group type="103" groupAlignment="0" attributes="0">
@@ -125,12 +125,12 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblDatos">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Datos del evento" />
+        <Property name="text" type="java.lang.String" value="Datos de consulta" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblFecha">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Fecha del evento" />
+        <Property name="text" type="java.lang.String" value="Fecha (AAAA-MM-DD)" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblAsistentes">
@@ -140,32 +140,28 @@
     </Component>
     <Component class="javax.swing.JTextField" name="txtFecha">
       <Properties>
-        <Property name="editable" type="boolean" value="false" />
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtAsistentes">
       <Properties>
-        <Property name="editable" type="boolean" value="false" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblInicio">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Hora de inicio" />
+        <Property name="text" type="java.lang.String" value="Hora de inicio (HH:mm)" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblFin">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Hora de finalizacion" />
+        <Property name="text" type="java.lang.String" value="Hora de fin (dia siguiente si es menor)" />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtHoraInicio">
+    <Component class="javax.swing.JComboBox" name="cmbHoraInicio">
       <Properties>
-        <Property name="editable" type="boolean" value="false" />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtHoraFin">
+    <Component class="javax.swing.JComboBox" name="cmbHoraFin">
       <Properties>
-        <Property name="editable" type="boolean" value="false" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblTipo">
@@ -173,9 +169,11 @@
         <Property name="text" type="java.lang.String" value="Tipo de espacio" />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtTipoLocal">
+    <Component class="javax.swing.JComboBox" name="cmbTipoLocal">
       <Properties>
-        <Property name="editable" type="boolean" value="false" />
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="3"><StringItem index="0" value="Salón"/><StringItem index="1" value="Jardín"/><StringItem index="2" value="Auditorio"/></StringArray>
+        </Property>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnRegresar">

@@ -7,6 +7,36 @@ public class JFrameRegistrarReserva extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
 
+    public JFrameRegistrarReserva(negocioEvento.gestor.GestorEspacios gestor,
+            java.time.LocalDate fecha, java.time.LocalTime inicio, java.time.LocalTime fin,
+            int asistentes, String tipo, dto.DTOLocalEvento local, JFrameSeleccionarEspacio seleccion) {
+        this();
+        txtIdLocal.setText(String.valueOf(local.getIdLocalEvento()));
+        txtNombreLocal.setText(local.getNombreLocal());
+        txtTipoLocal.setText(local.getTipoLocal());
+        txtCapacidad.setText(String.valueOf(local.getCapacidad()));
+        txtFecha.setText(fecha.toString());
+        txtAsistentes.setText(String.valueOf(asistentes));
+        txtHoraInicio.setText(inicio.toString());
+        txtHoraFin.setText(fin.toString());
+        btnRegresar.addActionListener(e -> dispose());
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                if (seleccion.isDisplayable()) seleccion.setVisible(true);
+            }
+        });
+        btnRegistrarReserva.addActionListener(e -> {
+            try {
+                gestor.registrar(local.getIdLocalEvento(), fecha, inicio, fin, asistentes, tipo);
+                javax.swing.JOptionPane.showMessageDialog(this, "Reserva registrada correctamente.");
+                seleccion.finalizarReserva();
+                dispose();
+            } catch (RuntimeException ex) {
+                javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage());
+            }
+        });
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {

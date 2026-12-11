@@ -7,25 +7,51 @@ public class JFrameSeleccionarEspacio extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
 
-    public JFrameSeleccionarEspacio(dto.DTOEvento evento,
-            java.util.List<dto.DTOLocalEvento> locales, JFrameConsultarEspacios consulta) {
+    private boolean registrada;
+
+    public JFrameSeleccionarEspacio(negocioEvento.gestor.GestorEspacios gestor,
+            java.time.LocalDate fecha, java.time.LocalTime inicio, java.time.LocalTime fin,
+            int asistentes, String tipo, java.util.List<dto.DTOLocalEvento> locales,
+            JFrameConsultarEspacios consulta) {
         this();
-        lblFechaHorario.setText(evento.getFechaEvento() + " | " + evento.getHoraInicio() + " - " + evento.getHoraFin());
-        lblCriterios.setText("Asistentes: " + evento.getNumAsistentes() + " | Tipo: " + evento.getUbicacion());
+        lblFechaHorario.setText(fecha + " | " + inicio + " - " + fin);
+        lblCriterios.setText("Asistentes: " + asistentes + " | Tipo: " + (tipo.isBlank() ? "Todos" : tipo));
         javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblEspacios.getModel();
         modelo.setRowCount(0);
         for (dto.DTOLocalEvento local : locales) {
             modelo.addRow(new Object[]{local.getIdLocalEvento(), local.getNombreLocal(), local.getTipoLocal(), local.getCapacidad()});
         }
+        tblEspacios.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         btnDetalles.setEnabled(false);
         btnSeleccionar.setEnabled(false);
+        tblEspacios.getSelectionModel().addListSelectionListener(e -> {
+            boolean seleccion = tblEspacios.getSelectedRow() >= 0;
+            btnDetalles.setEnabled(seleccion);
+            btnSeleccionar.setEnabled(seleccion);
+        });
+        btnDetalles.addActionListener(e -> {
+            dto.DTOLocalEvento local = locales.get(tblEspacios.convertRowIndexToModel(tblEspacios.getSelectedRow()));
+            javax.swing.JOptionPane.showMessageDialog(this, local.getNombreLocal() + "\nCapacidad: " + local.getCapacidad()
+                    + "\nDimensiones: " + local.getDimensionesLugar() + "\nDistribucion: " + local.getDistribucionEspacios()
+                    + "\nAcceso: " + local.getCondicionesAcceso() + "\nRestricciones: " + local.getRestriccionesLocal());
+        });
+        btnSeleccionar.addActionListener(e -> {
+            dto.DTOLocalEvento local = locales.get(tblEspacios.convertRowIndexToModel(tblEspacios.getSelectedRow()));
+            new JFrameRegistrarReserva(gestor, fecha, inicio, fin, asistentes, tipo, local, this).setVisible(true);
+            setVisible(false);
+        });
         btnRegresar.addActionListener(e -> dispose());
         addWindowListener(new java.awt.event.WindowAdapter() {
-            @Override
             public void windowClosed(java.awt.event.WindowEvent e) {
-                consulta.setVisible(true);
+                if (registrada) consulta.dispose();
+                else consulta.setVisible(true);
             }
         });
+    }
+
+    public void finalizarReserva() {
+        registrada = true;
+        dispose();
     }
 
     @SuppressWarnings("unchecked")
