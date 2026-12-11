@@ -651,7 +651,7 @@
 									"font": "Arial;13;0",
 									"left": 629.5,
 									"top": 261,
-									"width": 258.52978515625,
+									"width": 258,
 									"height": 25,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGg61e3iH1gzWE="
@@ -37138,9 +37138,9 @@
 																		"$ref": "AAAAAAGUYVaAUWKIarQ="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 51.314453125,
+																	"width": 47.42333984375,
 																	"height": 13,
 																	"text": "cu_1_FA"
 																},
@@ -37153,7 +37153,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -38988,9 +38988,9 @@
 																		"$ref": "AAAAAAGhddyOo311j3U="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 248.72998046875,
+																	"left": 246.55908203125,
 																	"top": 5,
-																	"width": 58.54443359375,
+																	"width": 53.92333984375,
 																	"height": 13,
 																	"text": "cu_1_FA2"
 																},
@@ -39003,7 +39003,7 @@
 																	"font": "Arial;13;1",
 																	"left": 229,
 																	"top": 5,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -49950,8 +49950,8 @@
 											},
 											"visible": false,
 											"font": "Arial;13;0",
-											"left": 691,
-											"top": 341,
+											"left": 285,
+											"top": 143,
 											"height": 13,
 											"alpha": 1.5707963267948966,
 											"distance": 15,
@@ -49971,8 +49971,8 @@
 											},
 											"visible": null,
 											"font": "Arial;13;0",
-											"left": 701,
-											"top": 330,
+											"left": 279,
+											"top": 157,
 											"height": 13,
 											"alpha": 1.5707963267948966,
 											"distance": 30,
@@ -49992,8 +49992,8 @@
 											},
 											"visible": false,
 											"font": "Arial;13;0",
-											"left": 670,
-											"top": 364,
+											"left": 298,
+											"top": 116,
 											"height": 13,
 											"alpha": -1.5707963267948966,
 											"distance": 15,
@@ -50105,7 +50105,7 @@
 										"$ref": "AAAAAAGhuJRUHZMqzv0="
 									},
 									"lineStyle": 1,
-									"points": "797:663;790.2264150943396:464",
+									"points": "797:663;0:0",
 									"showVisibility": true,
 									"nameLabel": {
 										"$ref": "AAAAAAGhuJXET6WAFj0="
@@ -51343,8 +51343,8 @@
 											},
 											"visible": false,
 											"font": "Arial;13;0",
-											"left": 490,
-											"top": 359,
+											"left": 261,
+											"top": 143,
 											"height": 13,
 											"alpha": 1.5707963267948966,
 											"distance": 15,
@@ -51364,8 +51364,8 @@
 											},
 											"visible": null,
 											"font": "Arial;13;0",
-											"left": 503,
-											"top": 367,
+											"left": 254,
+											"top": 156,
 											"height": 13,
 											"alpha": 1.5707963267948966,
 											"distance": 30,
@@ -51385,8 +51385,8 @@
 											},
 											"visible": false,
 											"font": "Arial;13;0",
-											"left": 465,
-											"top": 342,
+											"left": 274,
+											"top": 116,
 											"height": 13,
 											"alpha": -1.5707963267948966,
 											"distance": 15,
@@ -52635,7 +52635,7 @@
 										"$ref": "AAAAAAGhucUCEr1pEHY="
 									},
 									"lineStyle": 1,
-									"points": "229:663;265.41509433962267:480",
+									"points": "229:663;0:0",
 									"showVisibility": true,
 									"nameLabel": {
 										"$ref": "AAAAAAGh0HQNpLenf10="
@@ -53009,7 +53009,7 @@
 										"$ref": "AAAAAAGhua2dDbzTe3A="
 									},
 									"lineStyle": 1,
-									"points": "600:663;596.2264150943396:472",
+									"points": "600:663;0:0",
 									"showVisibility": true,
 									"nameLabel": {
 										"$ref": "AAAAAAGh0HT3ScIw2P8="
@@ -53383,7 +53383,7 @@
 										"$ref": "AAAAAAGhuJRUHZMqzv0="
 									},
 									"lineStyle": 1,
-									"points": "845:663;1063.7099609375:556.7811414930555",
+									"points": "845:663;0:0",
 									"showVisibility": true,
 									"nameLabel": {
 										"$ref": "AAAAAAGh0HadYt8Eq+M="
@@ -53953,7 +53953,7 @@
 										"$ref": "AAAAAAGiJphINXbGEL0="
 									},
 									"lineStyle": 1,
-									"points": "1225:695;1177.8301886792453:640",
+									"points": "1225:695;0:0",
 									"showVisibility": true,
 									"nameLabel": {
 										"$ref": "AAAAAAGiJplh0XkmFgQ="
@@ -58441,9 +58441,9 @@
 																		"$ref": "AAAAAAGUYWD/V4Ge6dU="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 50.5908203125,
+																	"width": 45.49365234375,
 																	"height": 13,
 																	"text": "metodo2"
 																},
@@ -58456,7 +58456,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -58510,9 +58510,9 @@
 																		"$ref": "AAAAAAGUYWGBvIGsnno="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 59.97900390625,
+																	"width": 54.8818359375,
 																	"height": 13,
 																	"text": "metodo_N"
 																},
@@ -58525,7 +58525,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -98268,9 +98268,9 @@
 																						"$ref": "AAAAAAGh41GuMXjO24g="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 160.72998046875,
+																					"left": 159.99365234375,
 																					"top": 157,
-																					"width": 91.76806640625,
+																					"width": 87.00732421875,
 																					"height": 13,
 																					"text": "formato invalido"
 																				},
@@ -98283,7 +98283,7 @@
 																					"font": "Arial;13;1",
 																					"left": 141,
 																					"top": 157,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -100533,9 +100533,9 @@
 																						"$ref": "AAAAAAGh42C91YMgojs="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 48.72998046875,
+																					"left": 47.99365234375,
 																					"top": 301,
-																					"width": 57.814453125,
+																					"width": 54.1455078125,
 																					"height": 13,
 																					"text": "validacion"
 																				},
@@ -100548,7 +100548,7 @@
 																					"font": "Arial;13;1",
 																					"left": 29,
 																					"top": 301,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -100581,7 +100581,7 @@
 																									"font": "Arial;13;0",
 																									"left": 44,
 																									"top": 334,
-																									"width": 93.2216796875,
+																									"width": 87.013671875,
 																									"height": 13,
 																									"text": "[datos invalidos]"
 																								}
@@ -100614,7 +100614,7 @@
 																									"font": "Arial;13;0",
 																									"left": 44,
 																									"top": 407,
-																									"width": 83.103515625,
+																									"width": 76.90185546875,
 																									"height": 13,
 																									"text": "[datos validos]"
 																								}
@@ -103053,9 +103053,9 @@
 																						"$ref": "AAAAAAGh46w7/riCW+g="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 563.578125,
+																					"left": 562.11181640625,
 																					"top": 253,
-																					"width": 98.29345703125,
+																					"width": 85.89013671875,
 																					"height": 13,
 																					"text": "por cada entrada"
 																				},
@@ -103068,7 +103068,7 @@
 																					"font": "Arial;13;1",
 																					"left": 533,
 																					"top": 253,
-																					"width": 24.578125,
+																					"width": 23.11181640625,
 																					"height": 13,
 																					"text": "loop"
 																				},
@@ -103154,9 +103154,9 @@
 																						"$ref": "AAAAAAGh48NESLtYgnw="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 72.72998046875,
+																					"left": 71.99365234375,
 																					"top": 437,
-																					"width": 72.75048828125,
+																					"width": 66.421875,
 																					"height": 13,
 																					"text": "Validaciones"
 																				},
@@ -103169,7 +103169,7 @@
 																					"font": "Arial;13;1",
 																					"left": 53,
 																					"top": 437,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -103202,7 +103202,7 @@
 																									"font": "Arial;13;0",
 																									"left": 68,
 																									"top": 470,
-																									"width": 344.87451171875,
+																									"width": 323.21630859375,
 																									"height": 13,
 																									"text": "[recurso != null AND recurso.estadoEnCatalogo == \"Activo\"]"
 																								}
@@ -103235,7 +103235,7 @@
 																									"font": "Arial;13;0",
 																									"left": 68,
 																									"top": 799,
-																									"width": 31.07177734375,
+																									"width": 28.869140625,
 																									"height": 13,
 																									"text": "[else]"
 																								}
@@ -103844,9 +103844,9 @@
 																						"$ref": "AAAAAAGh48ZfALuyMtA="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 464.72998046875,
+																					"left": 463.99365234375,
 																					"top": 565,
-																					"width": 30.341796875,
+																					"width": 27.44091796875,
 																					"height": 13,
 																					"text": "stock"
 																				},
@@ -103859,7 +103859,7 @@
 																					"font": "Arial;13;1",
 																					"left": 445,
 																					"top": 565,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -103892,7 +103892,7 @@
 																									"font": "Arial;13;0",
 																									"left": 460,
 																									"top": 598,
-																									"width": 185.0087890625,
+																									"width": 167.32421875,
 																									"height": 13,
 																									"text": "[cantidad == recurso.capacidad]"
 																								}
@@ -103925,7 +103925,7 @@
 																									"font": "Arial;13;0",
 																									"left": 460,
 																									"top": 711,
-																									"width": 31.07177734375,
+																									"width": 28.869140625,
 																									"height": 13,
 																									"text": "[else]"
 																								}
@@ -105942,7 +105942,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 75.578125,
+																					"left": 74.11181640625,
 																					"top": 213,
 																					"height": 13
 																				},
@@ -105955,7 +105955,7 @@
 																					"font": "Arial;13;1",
 																					"left": 45,
 																					"top": 213,
-																					"width": 24.578125,
+																					"width": 23.11181640625,
 																					"height": 13,
 																					"text": "loop"
 																				},
@@ -106263,9 +106263,9 @@
 																						"$ref": "AAAAAAGh470bTLrjiWI="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 88.72998046875,
+																					"left": 87.99365234375,
 																					"top": 365,
-																					"width": 71.54443359375,
+																					"width": 64.974609375,
 																					"height": 13,
 																					"text": "validaciones"
 																				},
@@ -106278,7 +106278,7 @@
 																					"font": "Arial;13;1",
 																					"left": 69,
 																					"top": 365,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -106311,7 +106311,7 @@
 																									"font": "Arial;13;0",
 																									"left": 84,
 																									"top": 398,
-																									"width": 478.9560546875,
+																									"width": 439.181640625,
 																									"height": 13,
 																									"text": "[recurso.estadoEnCatalogo == \"Activo\" AND nuevaCantidad <= recurso.capacidad]"
 																								}
@@ -106344,7 +106344,7 @@
 																									"font": "Arial;13;0",
 																									"left": 84,
 																									"top": 535,
-																									"width": 31.07177734375,
+																									"width": 28.869140625,
 																									"height": 13,
 																									"text": "[else]"
 																								}
@@ -106957,9 +106957,9 @@
 																						"$ref": "AAAAAAGh5m1nFZ5+vWI="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 24.72998046875,
+																					"left": 22.55908203125,
 																					"top": 5,
-																					"width": 132.9580078125,
+																					"width": 121.2783203125,
 																					"height": 13,
 																					"text": "registrarLevantamiento"
 																				},
@@ -106972,7 +106972,7 @@
 																					"font": "Arial;13;1",
 																					"left": 5,
 																					"top": 5,
-																					"width": 13.72998046875,
+																					"width": 11.55908203125,
 																					"height": 13,
 																					"text": "sd"
 																				}
@@ -108033,9 +108033,9 @@
 																						"$ref": "AAAAAAGh5qYCKMHGJYw="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 88.72998046875,
+																					"left": 87.99365234375,
 																					"top": 285,
-																					"width": 57.814453125,
+																					"width": 54.1455078125,
 																					"height": 13,
 																					"text": "validacion"
 																				},
@@ -108048,7 +108048,7 @@
 																					"font": "Arial;13;1",
 																					"left": 69,
 																					"top": 285,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -109380,9 +109380,9 @@
 																						"$ref": "AAAAAAGh5r/G8d+8Poc="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 32.72998046875,
+																					"left": 30.55908203125,
 																					"top": 13,
-																					"width": 107.65625,
+																					"width": 94.580078125,
 																					"height": 13,
 																					"text": "consultarReservas"
 																				},
@@ -109395,7 +109395,7 @@
 																					"font": "Arial;13;1",
 																					"left": 13,
 																					"top": 13,
-																					"width": 13.72998046875,
+																					"width": 11.55908203125,
 																					"height": 13,
 																					"text": "sd"
 																				}
@@ -116544,9 +116544,9 @@
 																						"$ref": "AAAAAAGiEO8ov2W5nfA="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 32.72998046875,
+																					"left": 30.55908203125,
 																					"top": 13,
-																					"width": 206.66064453125,
+																					"width": 186.99560546875,
 																					"height": 13,
 																					"text": "DSenviarPropuestaHaciaCotizacion"
 																				},
@@ -116559,7 +116559,7 @@
 																					"font": "Arial;13;1",
 																					"left": 13,
 																					"top": 13,
-																					"width": 13.72998046875,
+																					"width": 11.55908203125,
 																					"height": 13,
 																					"text": "sd"
 																				}
@@ -117726,9 +117726,9 @@
 																						"$ref": "AAAAAAGiEO8ov2YU434="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 160.72998046875,
+																					"left": 159.99365234375,
 																					"top": 277,
-																					"width": 57.814453125,
+																					"width": 54.1455078125,
 																					"height": 13,
 																					"text": "validacion"
 																				},
@@ -117741,7 +117741,7 @@
 																					"font": "Arial;13;1",
 																					"left": 141,
 																					"top": 277,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -117774,7 +117774,7 @@
 																									"font": "Arial;13;0",
 																									"left": 156,
 																									"top": 310,
-																									"width": 102.6162109375,
+																									"width": 99.25830078125,
 																									"height": 13,
 																									"text": "[validacion fallida]"
 																								}
@@ -117807,7 +117807,7 @@
 																									"font": "Arial;13;0",
 																									"left": 156,
 																									"top": 447,
-																									"width": 109.83984375,
+																									"width": 102.87646484375,
 																									"height": 13,
 																									"text": "[validacion exitosa]"
 																								}
@@ -118754,9 +118754,9 @@
 																						"$ref": "AAAAAAGiEO8ov2YhIC0="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 160.72998046875,
+																					"left": 159.99365234375,
 																					"top": 541,
-																					"width": 111.30615234375,
+																					"width": 103.25732421875,
 																					"height": 13,
 																					"text": "Local no disponible"
 																				},
@@ -118769,7 +118769,7 @@
 																					"font": "Arial;13;1",
 																					"left": 141,
 																					"top": 541,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -119245,9 +119245,9 @@
 																						"$ref": "AAAAAAGiEO+W5WiPtOY="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 32.72998046875,
+																					"left": 30.55908203125,
 																					"top": 13,
-																					"width": 161.1416015625,
+																					"width": 145.12646484375,
 																					"height": 13,
 																					"text": "DSGuardarPropuestaActual"
 																				},
@@ -119260,7 +119260,7 @@
 																					"font": "Arial;13;1",
 																					"left": 13,
 																					"top": 13,
-																					"width": 13.72998046875,
+																					"width": 11.55908203125,
 																					"height": 13,
 																					"text": "sd"
 																				}
@@ -120701,9 +120701,9 @@
 																						"$ref": "AAAAAAGiEPaHw3rCdus="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 24.72998046875,
+																					"left": 22.55908203125,
 																					"top": 5,
-																					"width": 132.9580078125,
+																					"width": 118.40283203125,
 																					"height": 13,
 																					"text": "DSactualizarPropuesta"
 																				},
@@ -120716,7 +120716,7 @@
 																					"font": "Arial;13;1",
 																					"left": 5,
 																					"top": 5,
-																					"width": 13.72998046875,
+																					"width": 11.55908203125,
 																					"height": 13,
 																					"text": "sd"
 																				}
@@ -121439,9 +121439,9 @@
 																						"$ref": "AAAAAAGiEPaHw3rp2aM="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 971.578125,
+																					"left": 970.11181640625,
 																					"top": 253,
-																					"width": 109.814453125,
+																					"width": 99.9755859375,
 																					"height": 13,
 																					"text": "actualizar servicios"
 																				},
@@ -121454,7 +121454,7 @@
 																					"font": "Arial;13;1",
 																					"left": 941,
 																					"top": 253,
-																					"width": 24.578125,
+																					"width": 23.11181640625,
 																					"height": 13,
 																					"text": "loop"
 																				},
@@ -121540,9 +121540,9 @@
 																						"$ref": "AAAAAAGiEPaHw3rvYHA="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 971.578125,
+																					"left": 970.11181640625,
 																					"top": 357,
-																					"width": 104.787109375,
+																					"width": 94.20556640625,
 																					"height": 13,
 																					"text": "actualizar equipos"
 																				},
@@ -121555,7 +121555,7 @@
 																					"font": "Arial;13;1",
 																					"left": 941,
 																					"top": 357,
-																					"width": 24.578125,
+																					"width": 23.11181640625,
 																					"height": 13,
 																					"text": "loop"
 																				},
@@ -121641,9 +121641,9 @@
 																						"$ref": "AAAAAAGiEPaHw3r1uVY="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 971.578125,
+																					"left": 970.11181640625,
 																					"top": 453,
-																					"width": 238.48779296875,
+																					"width": 213.66845703125,
 																					"height": 13,
 																					"text": "actualizar cantidad de personal requerido"
 																				},
@@ -121656,7 +121656,7 @@
 																					"font": "Arial;13;1",
 																					"left": 941,
 																					"top": 453,
-																					"width": 24.578125,
+																					"width": 23.11181640625,
 																					"height": 13,
 																					"text": "loop"
 																				},
@@ -125549,9 +125549,9 @@
 																						"$ref": "AAAAAAGhvb7U/eX3TRM="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 25.72998046875,
+																					"left": 23.55908203125,
 																					"top": 13,
-																					"width": 126.43896484375,
+																					"width": 116.96826171875,
 																					"height": 13,
 																					"text": "DSCalcularCotizacion"
 																				},
@@ -125564,7 +125564,7 @@
 																					"font": "Arial;13;1",
 																					"left": 6,
 																					"top": 13,
-																					"width": 13.72998046875,
+																					"width": 11.55908203125,
 																					"height": 13,
 																					"text": "sd"
 																				}
@@ -127181,7 +127181,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 131.51904296875,
+																					"left": 127.869140625,
 																					"top": 589,
 																					"height": 13
 																				},
@@ -127194,7 +127194,7 @@
 																					"font": "Arial;13;1",
 																					"left": 93,
 																					"top": 589,
-																					"width": 32.51904296875,
+																					"width": 28.869140625,
 																					"height": 13,
 																					"text": "break"
 																				},
@@ -127227,7 +127227,7 @@
 																									"font": "Arial;13;0",
 																									"left": 108,
 																									"top": 622,
-																									"width": 130.06982421875,
+																									"width": 123.10009765625,
 																									"height": 13,
 																									"text": "[inventario incompleto]"
 																								}
@@ -127729,7 +127729,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 123.51904296875,
+																					"left": 119.869140625,
 																					"top": 805,
 																					"height": 13
 																				},
@@ -127742,7 +127742,7 @@
 																					"font": "Arial;13;1",
 																					"left": 85,
 																					"top": 805,
-																					"width": 32.51904296875,
+																					"width": 28.869140625,
 																					"height": 13,
 																					"text": "break"
 																				},
@@ -127775,7 +127775,7 @@
 																									"font": "Arial;13;0",
 																									"left": 100,
 																									"top": 838,
-																									"width": 117.74267578125,
+																									"width": 114.2451171875,
 																									"height": 13,
 																									"text": "[!sinTarifa.isEmpty()]"
 																								}
@@ -128054,7 +128054,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 123.51904296875,
+																					"left": 119.869140625,
 																					"top": 925,
 																					"height": 13
 																				},
@@ -128067,7 +128067,7 @@
 																					"font": "Arial;13;1",
 																					"left": 85,
 																					"top": 925,
-																					"width": 32.51904296875,
+																					"width": 28.869140625,
 																					"height": 13,
 																					"text": "break"
 																				},
@@ -128100,7 +128100,7 @@
 																									"font": "Arial;13;0",
 																									"left": 100,
 																									"top": 958,
-																									"width": 222.57421875,
+																									"width": 210.46923828125,
 																									"height": 13,
 																									"text": "[horarioMontaje nulo, vacío o inválido]]"
 																								}
@@ -128823,9 +128823,9 @@
 																						"$ref": "AAAAAAGiKnbRUC1yl1U="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 115.51904296875,
+																					"left": 111.869140625,
 																					"top": 1325,
-																					"width": 122.1162109375,
+																					"width": 110.4873046875,
 																					"height": 13,
 																					"text": "CombinedFragment1"
 																				},
@@ -128838,7 +128838,7 @@
 																					"font": "Arial;13;1",
 																					"left": 77,
 																					"top": 1325,
-																					"width": 32.51904296875,
+																					"width": 28.869140625,
 																					"height": 13,
 																					"text": "break"
 																				},
@@ -128871,7 +128871,7 @@
 																									"font": "Arial;13;0",
 																									"left": 92,
 																									"top": 1358,
-																									"width": 328.75146484375,
+																									"width": 311.365234375,
 																									"height": 13,
 																									"text": "[conceptos.isEmpty() | importe <= 0 | Float.MAX_VALUE]"
 																								}
@@ -129708,7 +129708,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 88.72998046875,
+																					"left": 87.99365234375,
 																					"top": 1637,
 																					"height": 13
 																				},
@@ -129721,7 +129721,7 @@
 																					"font": "Arial;13;1",
 																					"left": 69,
 																					"top": 1637,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -129754,7 +129754,7 @@
 																									"font": "Arial;13;0",
 																									"left": 84,
 																									"top": 1670,
-																									"width": 102.60986328125,
+																									"width": 96.001953125,
 																									"height": 13,
 																									"text": "[cotizacionNueva]"
 																								}
@@ -129787,7 +129787,7 @@
 																									"font": "Arial;13;0",
 																									"left": 84,
 																									"top": 1751,
-																									"width": 108.3798828125,
+																									"width": 103.21923828125,
 																									"height": 13,
 																									"text": "[!cotizacionNUeva]"
 																								}
@@ -130622,7 +130622,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 133.07177734375,
+																					"left": 131.61181640625,
 																					"top": 1981,
 																					"height": 13
 																				},
@@ -130635,7 +130635,7 @@
 																					"font": "Arial;13;1",
 																					"left": 109,
 																					"top": 1981,
-																					"width": 18.07177734375,
+																					"width": 16.61181640625,
 																					"height": 13,
 																					"text": "opt"
 																				},
@@ -130668,7 +130668,7 @@
 																									"font": "Arial;13;0",
 																									"left": 124,
 																									"top": 2014,
-																									"width": 120.3134765625,
+																									"width": 116.72705078125,
 																									"height": 13,
 																									"text": "[ultimaVersion !=null]"
 																								}
@@ -131168,9 +131168,9 @@
 																						"$ref": "AAAAAAGiKot5OS/XXFY="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 211.51904296875,
+																					"left": 207.869140625,
 																					"top": 2205,
-																					"width": 122.1162109375,
+																					"width": 110.4873046875,
 																					"height": 13,
 																					"text": "CombinedFragment2"
 																				},
@@ -131183,7 +131183,7 @@
 																					"font": "Arial;13;1",
 																					"left": 173,
 																					"top": 2205,
-																					"width": 32.51904296875,
+																					"width": 28.869140625,
 																					"height": 13,
 																					"text": "break"
 																				},
@@ -131216,7 +131216,7 @@
 																									"font": "Arial;13;0",
 																									"left": 188,
 																									"top": 2238,
-																									"width": 98.99169921875,
+																									"width": 92.40283203125,
 																									"height": 13,
 																									"text": "[!existenDetalles]"
 																								}
@@ -131718,7 +131718,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 173.07177734375,
+																					"left": 171.61181640625,
 																					"top": 2453,
 																					"height": 13
 																				},
@@ -131731,7 +131731,7 @@
 																					"font": "Arial;13;1",
 																					"left": 149,
 																					"top": 2453,
-																					"width": 18.07177734375,
+																					"width": 16.61181640625,
 																					"height": 13,
 																					"text": "opt"
 																				},
@@ -131764,7 +131764,7 @@
 																									"font": "Arial;13;0",
 																									"left": 164,
 																									"top": 2486,
-																									"width": 54.919921875,
+																									"width": 52.69189453125,
 																									"height": 13,
 																									"text": "[coincide]"
 																								}
@@ -132042,7 +132042,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 211.51904296875,
+																					"left": 207.869140625,
 																					"top": 2557,
 																					"height": 13
 																				},
@@ -132055,7 +132055,7 @@
 																					"font": "Arial;13;1",
 																					"left": 173,
 																					"top": 2557,
-																					"width": 32.51904296875,
+																					"width": 28.869140625,
 																					"height": 13,
 																					"text": "break"
 																				},
@@ -132088,7 +132088,7 @@
 																									"font": "Arial;13;0",
 																									"left": 188,
 																									"top": 2590,
-																									"width": 127.17529296875,
+																									"width": 121.27197265625,
 																									"height": 13,
 																									"text": "[requiereModificacion]"
 																								}
@@ -133975,9 +133975,9 @@
 																						"$ref": "AAAAAAGiL6bhjGcsoNk="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 24.72998046875,
+																					"left": 22.55908203125,
 																					"top": 13,
-																					"width": 155.3525390625,
+																					"width": 141.50830078125,
 																					"height": 13,
 																					"text": "DScrearVersionConDetalle"
 																				},
@@ -133990,7 +133990,7 @@
 																					"font": "Arial;13;1",
 																					"left": 5,
 																					"top": 13,
-																					"width": 13.72998046875,
+																					"width": 11.55908203125,
 																					"height": 13,
 																					"text": "sd"
 																				}
@@ -134604,7 +134604,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 59.72998046875,
+																					"left": 58.99365234375,
 																					"top": 692,
 																					"height": 13
 																				},
@@ -134617,7 +134617,7 @@
 																					"font": "Arial;13;1",
 																					"left": 40,
 																					"top": 692,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -134650,7 +134650,7 @@
 																									"font": "Arial;13;0",
 																									"left": 55,
 																									"top": 725,
-																									"width": 71.55712890625,
+																									"width": 66.06005859375,
 																									"height": 13,
 																									"text": "[ happypath]"
 																								}
@@ -134683,7 +134683,7 @@
 																									"font": "Arial;13;0",
 																									"left": 55,
 																									"top": 3641,
-																									"width": 130.0634765625,
+																									"width": 121.6591796875,
 																									"height": 13,
 																									"text": "[RuntimeException ex]"
 																								}
@@ -134738,7 +134738,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 88.07177734375,
+																					"left": 86.61181640625,
 																					"top": 1164,
 																					"height": 13
 																				},
@@ -134751,7 +134751,7 @@
 																					"font": "Arial;13;1",
 																					"left": 64,
 																					"top": 1164,
-																					"width": 18.07177734375,
+																					"width": 16.61181640625,
 																					"height": 13,
 																					"text": "opt"
 																				},
@@ -134784,7 +134784,7 @@
 																									"font": "Arial;13;0",
 																									"left": 79,
 																									"top": 1197,
-																									"width": 89.96533203125,
+																									"width": 87.46435546875,
 																									"height": 13,
 																									"text": "[anterior != null]"
 																								}
@@ -134839,7 +134839,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 88.07177734375,
+																					"left": 86.61181640625,
 																					"top": 3239,
 																					"height": 13
 																				},
@@ -134852,7 +134852,7 @@
 																					"font": "Arial;13;1",
 																					"left": 64,
 																					"top": 3239,
-																					"width": 18.07177734375,
+																					"width": 16.61181640625,
 																					"height": 13,
 																					"text": "opt"
 																				},
@@ -134885,7 +134885,7 @@
 																									"font": "Arial;13;0",
 																									"left": 79,
 																									"top": 3272,
-																									"width": 79.47900390625,
+																									"width": 77.24462890625,
 																									"height": 13,
 																									"text": "[modificacion]"
 																								}
@@ -134940,7 +134940,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 88.07177734375,
+																					"left": 86.61181640625,
 																					"top": 3424,
 																					"height": 13
 																				},
@@ -134953,7 +134953,7 @@
 																					"font": "Arial;13;1",
 																					"left": 64,
 																					"top": 3424,
-																					"width": 18.07177734375,
+																					"width": 16.61181640625,
 																					"height": 13,
 																					"text": "opt"
 																				},
@@ -134986,7 +134986,7 @@
 																									"font": "Arial;13;0",
 																									"left": 79,
 																									"top": 3457,
-																									"width": 89.96533203125,
+																									"width": 87.46435546875,
 																									"height": 13,
 																									"text": "[anterior != null]"
 																								}
@@ -135041,7 +135041,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 83.72998046875,
+																					"left": 82.99365234375,
 																					"top": 3682,
 																					"height": 13
 																				},
@@ -135054,7 +135054,7 @@
 																					"font": "Arial;13;1",
 																					"left": 64,
 																					"top": 3682,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -135087,7 +135087,7 @@
 																									"font": "Arial;13;0",
 																									"left": 79,
 																									"top": 3715,
-																									"width": 143.06982421875,
+																									"width": 131.39013671875,
 																									"height": 13,
 																									"text": "[reversión sin excepción]"
 																								}
@@ -135120,7 +135120,7 @@
 																									"font": "Arial;13;0",
 																									"left": 79,
 																									"top": 3911,
-																									"width": 320.81689453125,
+																									"width": 293.83935546875,
 																									"height": 13,
 																									"text": "[RuntimeException errorReversion durante la reversión]"
 																								}
@@ -135175,7 +135175,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 107.72998046875,
+																					"left": 106.99365234375,
 																					"top": 1344,
 																					"height": 13
 																				},
@@ -135188,7 +135188,7 @@
 																					"font": "Arial;13;1",
 																					"left": 88,
 																					"top": 1344,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -135221,7 +135221,7 @@
 																									"font": "Arial;13;0",
 																									"left": 103,
 																									"top": 1377,
-																									"width": 127.17529296875,
+																									"width": 121.27197265625,
 																									"height": 13,
 																									"text": "[requiereModificacion]"
 																								}
@@ -135254,7 +135254,7 @@
 																									"font": "Arial;13;0",
 																									"left": 103,
 																									"top": 1674,
-																									"width": 130.787109375,
+																									"width": 125.60107421875,
 																									"height": 13,
 																									"text": "[!requiereModificacion]"
 																								}
@@ -135309,7 +135309,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 112.07177734375,
+																					"left": 110.61181640625,
 																					"top": 3795,
 																					"height": 13
 																				},
@@ -135322,7 +135322,7 @@
 																					"font": "Arial;13;1",
 																					"left": 88,
 																					"top": 3795,
-																					"width": 18.07177734375,
+																					"width": 16.61181640625,
 																					"height": 13,
 																					"text": "opt"
 																				},
@@ -135355,7 +135355,7 @@
 																									"font": "Arial;13;0",
 																									"left": 103,
 																									"top": 3828,
-																									"width": 328.45947265625,
+																									"width": 309.36572265625,
 																									"height": 13,
 																									"text": "[nuevaVersion != null && versionActual == nuevaVersion]"
 																								}
@@ -135410,7 +135410,7 @@
 																					},
 																					"visible": false,
 																					"font": "Arial;13;0",
-																					"left": 136.07177734375,
+																					"left": 134.61181640625,
 																					"top": 1502,
 																					"height": 13
 																				},
@@ -135423,7 +135423,7 @@
 																					"font": "Arial;13;1",
 																					"left": 112,
 																					"top": 1502,
-																					"width": 18.07177734375,
+																					"width": 16.61181640625,
 																					"height": 13,
 																					"text": "opt"
 																				},
@@ -135456,7 +135456,7 @@
 																									"font": "Arial;13;0",
 																									"left": 127,
 																									"top": 1535,
-																									"width": 121.4052734375,
+																									"width": 111.91552734375,
 																									"height": 13,
 																									"text": "[estado no permitido]"
 																								}
@@ -143997,7 +143997,7 @@
 																	"top": 547,
 																	"width": 649.4892578125,
 																	"height": 13,
-																	"text": "-gestorOrden: GestorOrden",
+																	"text": "-gestorOrden",
 																	"horizontalAlignment": 0
 																}
 															],
@@ -145468,9 +145468,9 @@
 																						"$ref": "AAAAAAGhxG+ti58rR7Y="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 32.72998046875,
+																					"left": 30.55908203125,
 																					"top": 13,
-																					"width": 158.22802734375,
+																					"width": 145.83740234375,
 																					"height": 13,
 																					"text": "registrarDecisionCotizacion"
 																				},
@@ -145483,7 +145483,7 @@
 																					"font": "Arial;13;1",
 																					"left": 13,
 																					"top": 13,
-																					"width": 13.72998046875,
+																					"width": 11.55908203125,
 																					"height": 13,
 																					"text": "sd"
 																				}
@@ -146751,9 +146751,9 @@
 																						"$ref": "AAAAAAGh4w6I4WVEGqQ="
 																					},
 																					"font": "Arial;13;0",
-																					"left": 136.72998046875,
+																					"left": 135.99365234375,
 																					"top": 195,
-																					"width": 61.419921875,
+																					"width": 59.20458984375,
 																					"height": 13,
 																					"text": "Alternativo"
 																				},
@@ -146766,7 +146766,7 @@
 																					"font": "Arial;13;1",
 																					"left": 117,
 																					"top": 195,
-																					"width": 13.72998046875,
+																					"width": 12.99365234375,
 																					"height": 13,
 																					"text": "alt"
 																				},
@@ -146799,7 +146799,7 @@
 																									"font": "Arial;13;0",
 																									"left": 132,
 																									"top": 228,
-																									"width": 126.46435546875,
+																									"width": 117.3046875,
 																									"height": 13,
 																									"text": "[Cotizacion Aceptada]"
 																								}
@@ -146832,7 +146832,7 @@
 																									"font": "Arial;13;0",
 																									"left": 132,
 																									"top": 525,
-																									"width": 132.24072265625,
+																									"width": 120.173828125,
 																									"height": 13,
 																									"text": "[Cotizacion rechazada]"
 																								}
@@ -147481,10 +147481,7 @@
 														"$ref": "AAAAAAGh/Q3PEoMIkrM="
 													},
 													"name": "gestorOrden",
-													"visibility": "private",
-													"type": {
-														"$ref": "AAAAAAGhoNuqnrAOUTo="
-													}
+													"visibility": "private"
 												}
 											],
 											"operations": [
@@ -157970,9 +157967,9 @@
 																		"$ref": "AAAAAAGUYWZSuoMjR+k="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 50.5908203125,
+																	"width": 45.49365234375,
 																	"height": 13,
 																	"text": "metodo1"
 																},
@@ -157985,7 +157982,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -158039,9 +158036,9 @@
 																		"$ref": "AAAAAAGUYWZSuoMoFms="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 50.5908203125,
+																	"width": 45.49365234375,
 																	"height": 13,
 																	"text": "metodo2"
 																},
@@ -158054,7 +158051,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -158108,9 +158105,9 @@
 																		"$ref": "AAAAAAGUYWZSuoMt/Vo="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 59.97900390625,
+																	"width": 54.8818359375,
 																	"height": 13,
 																	"text": "metodo_N"
 																},
@@ -158123,7 +158120,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -158218,9 +158215,9 @@
 																		"$ref": "AAAAAAGUYWXNmoKjjJA="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 50.5908203125,
+																	"width": 45.49365234375,
 																	"height": 13,
 																	"text": "metodo1"
 																},
@@ -158233,7 +158230,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -158287,9 +158284,9 @@
 																		"$ref": "AAAAAAGUYWXNmoKo0eE="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 50.5908203125,
+																	"width": 45.49365234375,
 																	"height": 13,
 																	"text": "metodo2"
 																},
@@ -158302,7 +158299,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
@@ -158356,9 +158353,9 @@
 																		"$ref": "AAAAAAGUYWXNmoKtbZg="
 																	},
 																	"font": "Arial;13;0",
-																	"left": 32.72998046875,
+																	"left": 30.55908203125,
 																	"top": 13,
-																	"width": 59.97900390625,
+																	"width": 54.8818359375,
 																	"height": 13,
 																	"text": "metodo_N"
 																},
@@ -158371,7 +158368,7 @@
 																	"font": "Arial;13;1",
 																	"left": 13,
 																	"top": 13,
-																	"width": 13.72998046875,
+																	"width": 11.55908203125,
 																	"height": 13,
 																	"text": "sd"
 																}
