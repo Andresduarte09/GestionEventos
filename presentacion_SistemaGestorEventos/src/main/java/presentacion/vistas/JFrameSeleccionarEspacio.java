@@ -7,6 +7,27 @@ public class JFrameSeleccionarEspacio extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
 
+    public JFrameSeleccionarEspacio(dto.DTOEvento evento,
+            java.util.List<dto.DTOLocalEvento> locales, JFrameConsultarEspacios consulta) {
+        this();
+        lblFechaHorario.setText(evento.getFechaEvento() + " | " + evento.getHoraInicio() + " - " + evento.getHoraFin());
+        lblCriterios.setText("Asistentes: " + evento.getNumAsistentes() + " | Tipo: " + evento.getUbicacion());
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblEspacios.getModel();
+        modelo.setRowCount(0);
+        for (dto.DTOLocalEvento local : locales) {
+            modelo.addRow(new Object[]{local.getIdLocalEvento(), local.getNombreLocal(), local.getTipoLocal(), local.getCapacidad()});
+        }
+        btnDetalles.setEnabled(false);
+        btnSeleccionar.setEnabled(false);
+        btnRegresar.addActionListener(e -> dispose());
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                consulta.setVisible(true);
+            }
+        });
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {

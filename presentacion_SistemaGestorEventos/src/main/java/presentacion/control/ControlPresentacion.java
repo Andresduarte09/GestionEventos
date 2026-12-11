@@ -1159,4 +1159,36 @@ public class ControlPresentacion {
             return false;
         }
     }
+    public void iniciarConsultaEspacios(JFrameBienvenida bienvenida) {
+        try {
+            List<DTOEvento> eventos = subsistemaEvento.consultarTodosLosEventos();
+            if (eventos == null || eventos.isEmpty()) {
+                JOptionPane.showMessageDialog(bienvenida, "No hay eventos registrados.");
+                return;
+            }
+            List<DTOEvento> opciones = new ArrayList<>();
+            List<String> nombres = new ArrayList<>();
+            for (DTOEvento datos : eventos) {
+                if (datos != null && !"Cancelado".equalsIgnoreCase(datos.getEstadoAtencion())) {
+                    opciones.add(datos);
+                    nombres.add(datos.getIdEvento() + " - " + datos.getTipoEvento()
+                            + " - " + datos.getFechaEvento());
+                }
+            }
+            if (opciones.isEmpty()) {
+                JOptionPane.showMessageDialog(bienvenida, "No hay eventos disponibles.");
+                return;
+            }
+            String seleccionado = (String) JOptionPane.showInputDialog(bienvenida,
+                    "Selecciona el evento", "Consultar espacios", JOptionPane.QUESTION_MESSAGE,
+                    null, nombres.toArray(), nombres.get(0));
+            if (seleccionado == null) return;
+            DTOEvento datos = opciones.get(nombres.indexOf(seleccionado));
+            JFrameConsultarEspacios ventana = new JFrameConsultarEspacios(this, datos, bienvenida);
+            ventana.setVisible(true);
+            bienvenida.setVisible(false);
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(bienvenida, "No se pudieron cargar los eventos: " + ex.getMessage());
+        }
+    }
 }

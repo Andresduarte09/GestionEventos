@@ -7,6 +7,45 @@ public class JFrameConsultarEspacios extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
 
+    public JFrameConsultarEspacios(presentacion.control.ControlPresentacion control,
+            dto.DTOEvento evento, JFrameBienvenida bienvenida) {
+        this();
+        txtFecha.setText(java.util.Objects.toString(evento.getFechaEvento(), ""));
+        txtHoraInicio.setText(java.util.Objects.toString(evento.getHoraInicio(), ""));
+        txtHoraFin.setText(java.util.Objects.toString(evento.getHoraFin(), ""));
+        txtAsistentes.setText(String.valueOf(evento.getNumAsistentes()));
+        txtTipoLocal.setText(java.util.Objects.toString(evento.getUbicacion(), ""));
+        btnRegresar.addActionListener(e -> dispose());
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                bienvenida.setVisible(true);
+            }
+        });
+        btnConsultar.addActionListener(e -> {
+            if (evento.getFechaEvento() == null || evento.getHoraInicio() == null
+                    || evento.getHoraFin() == null || !evento.getHoraFin().isAfter(evento.getHoraInicio())
+                    || evento.getNumAsistentes() <= 0 || txtTipoLocal.getText().isBlank()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "El evento no tiene datos validos para consultar espacios.");
+                return;
+            }
+            try {
+                String tipo = txtTipoLocal.getText();
+                if (tipo.equalsIgnoreCase("Salón de eventos")) tipo = "Salón";
+                java.util.List<dto.DTOLocalEvento> locales = control.consultarLocalesDisponibles(evento, tipo);
+                if (locales == null || locales.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "No hay espacios disponibles.");
+                    return;
+                }
+                JFrameSeleccionarEspacio ventana = new JFrameSeleccionarEspacio(evento, locales, this);
+                ventana.setVisible(true);
+                setVisible(false);
+            } catch (RuntimeException ex) {
+                javax.swing.JOptionPane.showMessageDialog(this, "No se pudieron consultar los espacios: " + ex.getMessage());
+            }
+        });
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {

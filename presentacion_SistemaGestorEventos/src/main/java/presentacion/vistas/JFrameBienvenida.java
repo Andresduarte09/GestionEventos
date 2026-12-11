@@ -152,9 +152,19 @@ public class JFrameBienvenida extends JFrame {
             control.iniciarConsultaEventosConfirmados();
         });
 
-        JPanel barraInferior = new JPanel(new BorderLayout());
+        JButton consultarEspacios = new JButton("Consultar espacios");
+        consultarEspacios.setFont(modificar.getFont());
+        consultarEspacios.setForeground(modificar.getForeground());
+        consultarEspacios.setBackground(modificar.getBackground());
+        consultarEspacios.setFocusPainted(false);
+        consultarEspacios.setCursor(modificar.getCursor());
+        consultarEspacios.setBorder(modificar.getBorder());
+        consultarEspacios.addActionListener(e -> control.iniciarConsultaEspacios(this));
+
+        JPanel barraInferior = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
         barraInferior.setOpaque(false);
-        barraInferior.add(modificar, BorderLayout.WEST);
+        barraInferior.add(modificar);
+        barraInferior.add(consultarEspacios);
 
         tarjeta.add(centro, BorderLayout.CENTER);
         tarjeta.add(barraInferior, BorderLayout.SOUTH);
