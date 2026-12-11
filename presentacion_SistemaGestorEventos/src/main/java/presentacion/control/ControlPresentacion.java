@@ -1,9 +1,12 @@
 package presentacion.control;
 
+import control.controlPresentacion;
 import presentacion.vistasModificar.JFrameModificarEvento;
 import presentacion.vistasModificar.JFrameEventosConfirmados;
 import presentacion.vistas.*;
 import dto.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -13,6 +16,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
 import java.util.Locale;
+import javax.swing.JFrame;
 import negocioEvento.fachada.FachadaEvento;
 import negocioEvento.interfaces.ISubsistemaEvento;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
@@ -26,6 +30,7 @@ import subsistemaInfraestructura.fachada.FachadaInfraestructura;
 import negocioModificacion.fachada.FachadaModificacion;
 import subsistemaInfraestructura.interfaces.ISubsistemaInfraestructura;
 import subsistemaInfraestructura.dto.DTORespuestaCliente;
+import vistas.JFrameAsignarPersonal;
 
 /**
  * Control de navegación y comunicación entre las pantallas y los subsistemas.
@@ -1375,4 +1380,18 @@ public class ControlPresentacion {
         bienvenida.setVisible(false);
         
     }
+    
+    public void iniciarAsignarPersonal(JFrameBienvenida bienvenida) {
+    controlPresentacion control = new controlPresentacion();
+    JFrameAsignarPersonal ventana =new JFrameAsignarPersonal(control);
+    ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    ventana.addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowClosed(WindowEvent e) {
+            bienvenida.setVisible(true);
+        }
+    });
+    bienvenida.setVisible(false);
+    ventana.setVisible(true);
+}
 }

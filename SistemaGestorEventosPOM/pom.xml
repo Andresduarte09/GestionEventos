@@ -16,6 +16,7 @@
         <module>../subsistemaInfraestructura</module>
         <module>../objetosNegocio_SistemaGestorEventos</module>
         <module>../negocioModificacion_SistemaGestorEventos</module>
+        <module>../AsignarPersonalEvento</module>
     </modules>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

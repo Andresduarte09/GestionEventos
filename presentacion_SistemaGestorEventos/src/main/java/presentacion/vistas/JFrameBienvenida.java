@@ -151,7 +151,19 @@ public class JFrameBienvenida extends JFrame {
             dispose();
             control.iniciarConsultaEventosConfirmados();
         });
-
+        
+        /*
+        * CU-03 AsignarPersonalEvento
+        */
+        
+        JButton btnAsignarPersonal = new JButton("Asignar personal");
+        btnAsignarPersonal.setFont(modificar.getFont());
+        btnAsignarPersonal.setForeground(modificar.getForeground());
+        btnAsignarPersonal.setBackground(modificar.getBackground());
+        btnAsignarPersonal.setBorder(modificar.getBorder());
+        btnAsignarPersonal.setFocusPainted(false);
+        btnAsignarPersonal.setCursor(modificar.getCursor());
+        btnAsignarPersonal.addActionListener(e -> control.iniciarAsignarPersonal(this));
         JButton consultarEspacios = new JButton("Consultar espacios");
         consultarEspacios.setFont(modificar.getFont());
         consultarEspacios.setForeground(modificar.getForeground());
@@ -189,17 +201,16 @@ public class JFrameBienvenida extends JFrame {
         btnGestorionarLocal.addActionListener(e 
                 -> control.iniciarGestionLocales(this));
         
-        JPanel barraInferior = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
+        JPanel barraInferior = new JPanel(new java.awt.GridLayout(0, 3, 10, 10));
         barraInferior.setOpaque(false);
         barraInferior.add(modificar);
         barraInferior.add(consultarEspacios);
         barraInferior.add(btnCerrarEvento);
         barraInferior.add(btnGestorionarLocal);
-
+        barraInferior.add(btnAsignarPersonal);
         tarjeta.add(centro, BorderLayout.CENTER);
         tarjeta.add(barraInferior, BorderLayout.SOUTH);
         raiz.add(tarjeta, BorderLayout.CENTER);
-
         setContentPane(raiz);
     }
 }
