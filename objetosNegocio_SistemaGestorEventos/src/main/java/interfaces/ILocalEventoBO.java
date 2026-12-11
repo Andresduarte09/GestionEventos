@@ -24,7 +24,7 @@ public interface ILocalEventoBO {
     public List<DTOLocalEvento> obtenerLocales(String nombre, String tipoLocal, int capacidad);
     public DTOLocalEvento actualizarLocal(DTOLocalEvento datos);
     public boolean existeLocal(String nombre, String tipoLocal);
-    public void eliminarLocal(int idLocalEvento);
+    public boolean eliminarLocal(int idLocalEvento);
     public boolean tieneReservasActivas(int idLocalEvento);
 
     

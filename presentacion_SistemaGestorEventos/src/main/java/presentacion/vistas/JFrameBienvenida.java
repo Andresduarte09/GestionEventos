@@ -36,8 +36,8 @@ public class JFrameBienvenida extends JFrame {
 
         setTitle("Sistema Gestor de Eventos");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(760, 680));
-        setSize(760, 680);
+        setMinimumSize(new Dimension(860, 760));
+        setSize(860, 760);
         setLocationRelativeTo(null);
 
         construirVista();
@@ -175,11 +175,26 @@ public class JFrameBienvenida extends JFrame {
         btnCerrarEvento.addActionListener(e
                 -> control.abrirSeleccion(this));
 
+        
+        /**
+         * Caso de uso Gestionar Locales de evento
+         */
+        JButton btnGestorionarLocal = new JButton("Gestión Locales");
+        btnGestorionarLocal.setFont(modificar.getFont());
+        btnGestorionarLocal.setForeground(modificar.getForeground());
+        btnGestorionarLocal.setBackground(modificar.getBackground());
+        btnGestorionarLocal.setFocusPainted(false);
+        btnGestorionarLocal.setCursor(modificar.getCursor());
+        btnGestorionarLocal.setBorder(modificar.getBorder());
+        btnGestorionarLocal.addActionListener(e 
+                -> control.iniciarGestionLocales(this));
+        
         JPanel barraInferior = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
         barraInferior.setOpaque(false);
         barraInferior.add(modificar);
         barraInferior.add(consultarEspacios);
         barraInferior.add(btnCerrarEvento);
+        barraInferior.add(btnGestorionarLocal);
 
         tarjeta.add(centro, BorderLayout.CENTER);
         tarjeta.add(barraInferior, BorderLayout.SOUTH);

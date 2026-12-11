@@ -14,25 +14,25 @@ import modelo.LocalEvento;
 import interfaces.ILocalEventoBO;
 
 /**
- * 
+ *
  * @author Ale
  */
 public class LocalEventoBO implements ILocalEventoBO {
 
-    //Estados que se pueden considerar como activos
+    //Estados que se hacen que local se considere como activo
     private static final String ESTADO_TENTATIVA = "Tentativa";
     private static final String ESTADO_CONFIRMADA = "Confirmada";
-    
+
     private final AlmacenDatos almacen;
 
     public LocalEventoBO(AlmacenDatos almacen) {
         this.almacen = almacen;
     }
 
-    public LocalEventoBO(){
+    public LocalEventoBO() {
         this(AlmacenDatos.getInstance());
     }
-    
+
     @Override
     public DTOLocalEvento guardar(DTOLocalEvento dto) {
         LocalEvento local = LocalEventoAdapter.toDomain(dto);
@@ -77,7 +77,7 @@ public class LocalEventoBO implements ILocalEventoBO {
     @Override
     public List<DTOLocalEvento> obtenerLocales(String nombre, String tipoLocal, int capacidad) {
         List<DTOLocalEvento> filtrados = new ArrayList<>();
-        
+
         for (DTOLocalEvento dto : almacen.getLocalesEvento()) {
             boolean coincideNombre = nombre == null || nombre.isBlank()
                     || (dto.getNombreLocal() != null
@@ -92,7 +92,7 @@ public class LocalEventoBO implements ILocalEventoBO {
             if (coincideNombre && coincideTipo && coincideCapacidad) {
                 filtrados.add(dto);
             }
-        }     
+        }
         return filtrados;
     }
 
@@ -113,11 +113,18 @@ public class LocalEventoBO implements ILocalEventoBO {
 
     @Override
     public boolean existeLocal(String nombre, String tipoLocal) {
+        if (nombre == null || tipoLocal == null) {
+            return false;
+        }
+
+        String nombreLimpio = nombre.trim();
+        String tipoLimpio = tipoLocal.trim();
+
         for (DTOLocalEvento dto : almacen.getLocalesEvento()) {
             boolean mismoNombre = dto.getNombreLocal() != null
-                    && dto.getNombreLocal().equalsIgnoreCase(nombre);
+                    && dto.getNombreLocal().trim().equalsIgnoreCase(nombreLimpio);
             boolean mismoTipo = dto.getTipoLocal() != null
-                    && dto.getTipoLocal().equalsIgnoreCase(tipoLocal);
+                    && dto.getTipoLocal().trim().equalsIgnoreCase(tipoLimpio);
 
             if (mismoNombre && mismoTipo) {
                 return true;
@@ -127,18 +134,19 @@ public class LocalEventoBO implements ILocalEventoBO {
     }
 
     @Override
-    public void eliminarLocal(int idLocalEvento) {
+    public boolean eliminarLocal(int idLocalEvento) {
         boolean eliminado = almacen.getLocalesEvento()
                 .removeIf(dto -> dto.getIdLocalEvento() == idLocalEvento);
 
         if (!eliminado) {
             throw new IllegalArgumentException("No existe un local con el id " + idLocalEvento);
         }
+        return true;
     }
 
     @Override
     public boolean tieneReservasActivas(int idLocalEvento) {
-         for (DTOReserva reserva : almacen.getReservas()) {
+        for (DTOReserva reserva : almacen.getReservas()) {
             boolean activa = ESTADO_TENTATIVA.equalsIgnoreCase(reserva.getEstado())
                     || ESTADO_CONFIRMADA.equalsIgnoreCase(reserva.getEstado());
 

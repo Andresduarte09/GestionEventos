@@ -38,14 +38,14 @@ public class ControlPresentacion {
     private ISubsistemaPropuesta subsistemaPropuesta;
     private ISubsistemaCotizacion subsistemaCotizacion;
     private ISubsistemaOrden subsistemaOrden;
-    
+
     //cu modificar eventos
     private ISubsistemaModificacion subsistemaModificacion;
-    
+
     private JFrameRecursosEvento recursosFrmEvento;
     private JFrameConfigurarPropuesta configurarPropuesta;
     private JFrameResumenCotizacion resumenCotizacion;
-    
+
     private DTOCotizacion cotizacion;
     private DTOPropuesta propuestaActual;
     private DTOVersionCotizacion versionCotizacion;
@@ -64,7 +64,7 @@ public class ControlPresentacion {
         this.subsistemaPropuesta = new FachadaPropuesta();
         this.subsistemaCotizacion = new FachadaCotizacion(this.subsistemaPropuesta);
         this.subsistemaOrden = new FachadaOrden(this.subsistemaCotizacion);
-        
+
         //subsistema para modificar
         this.subsistemaModificacion = new FachadaModificacion(this.subsistemaEvento, this.subsistemaPropuesta);
     }
@@ -85,7 +85,8 @@ public class ControlPresentacion {
     }
 
     /**
-     * Limpia los datos del flujo anterior (cliente, evento, cotización y propuesta).
+     * Limpia los datos del flujo anterior (cliente, evento, cotización y
+     * propuesta).
      */
     private void reiniciarContextoFlujo() {
         cliente = null;
@@ -173,13 +174,13 @@ public class ControlPresentacion {
 
     //---------------- REGISTRO DE EVENTOS ----------------
     public void iniciarRegistrarEvento(DTOCliente cliente) {
-            this.cliente = cliente;
-            if (registrarEvento == null || !registrarEvento.isDisplayable()) {
-                registrarEvento = new JFrameRegistrarDatosEvento(this);
-            }
-            registrarEvento.cargarDatosEvento(this.evento);
-            registrarEvento.setVisible(true);
+        this.cliente = cliente;
+        if (registrarEvento == null || !registrarEvento.isDisplayable()) {
+            registrarEvento = new JFrameRegistrarDatosEvento(this);
         }
+        registrarEvento.cargarDatosEvento(this.evento);
+        registrarEvento.setVisible(true);
+    }
 
     private void registrarDatosEvento(DTOEvento evento) {
         this.evento = evento;
@@ -190,9 +191,9 @@ public class ControlPresentacion {
         StringBuilder errores = new StringBuilder();
         String error = Validaciones.validarDatosEvento(tipoEvento, ubicacion, fecha, hora, asistentesTexto);
         if (error != null) {
-             JOptionPane.showMessageDialog(null, error, "Datos inválidos",
-             JOptionPane.WARNING_MESSAGE);
-             return false;
+            JOptionPane.showMessageDialog(null, error, "Datos inválidos",
+                    JOptionPane.WARNING_MESSAGE);
+            return false;
         }
         if (errores.length() > 0) {
             JOptionPane.showMessageDialog(null, errores.toString(), "Datos invalidos", JOptionPane.WARNING_MESSAGE);
@@ -225,14 +226,14 @@ public class ControlPresentacion {
     public void cancelarRegistrarEvento() {
         mostrarBienvenida();
     }
-    
+
     public List<DTOLocalEvento> consultarLocalesDisponibles() {
         if (evento == null) {
             return new ArrayList<>();
         }
         return subsistemaEvento.obtenerLocalesDisponibles(evento, evento.getUbicacion());
     }
-     
+
     public boolean confirmarLocalSeleccionado(int idLocalEvento) {
         if (evento == null) {
             return false;
@@ -334,7 +335,7 @@ public class ControlPresentacion {
     public void cancelarRevisarAnalisisEvaluacion() {
         iniciarAnalisisEvaluacion();
     }
-    
+
     public List<DTOLocalEvento> consultarLocalesDisponibles(DTOEvento evento, String tipoLocal) {
 
         if (evento == null || tipoLocal == null || tipoLocal.isBlank()) {
@@ -343,10 +344,11 @@ public class ControlPresentacion {
 
         return subsistemaEvento.obtenerLocalesDisponibles(evento, tipoLocal);
     }
-    
+
     public DTOLocalEvento consultarLocalEvento(int idLocalEvento) {
         return subsistemaEvento.consultarLocal(idLocalEvento);
     }
+
     //---------------- CONFIGURACION DE PROPUESTAS - F3 ----------------
     public List<DTOServicio> consultarServiciosDisponibles() {
         return subsistemaPropuesta.solicitarServicios();
@@ -535,13 +537,13 @@ public class ControlPresentacion {
 
     //---------------- ENVIO HACIA COTIZACION - F3 ----------------
     /**
-    * Envía la propuesta y continúa hacia el flujo de cotización.
-    *
-    * @param horarioMontaje Horario de inicio del montaje.
-    * @param horarioDesmontaje Horario de finalización del desmontaje.
-    * @param comentarios Comentarios adicionales de la propuesta.
-    * @return true si se generó la cotización correctamente.
-    */
+     * Envía la propuesta y continúa hacia el flujo de cotización.
+     *
+     * @param horarioMontaje Horario de inicio del montaje.
+     * @param horarioDesmontaje Horario de finalización del desmontaje.
+     * @param comentarios Comentarios adicionales de la propuesta.
+     * @return true si se generó la cotización correctamente.
+     */
     public boolean enviarPropuestaHaciaCotizacion(String horarioMontaje, String horarioDesmontaje, String comentarios) {
         try {
             DTOCotizacion pendiente = subsistemaPropuesta.enviarPropuestaHaciaCotizacion(horarioMontaje, horarioDesmontaje, comentarios);
@@ -615,7 +617,7 @@ public class ControlPresentacion {
     }
 
     public boolean iniciarRegistrarCotizacion() {
-         if ((cotizacion == null || versionCotizacion == null) && !generarCotizacion()) {
+        if ((cotizacion == null || versionCotizacion == null) && !generarCotizacion()) {
             return false;
         }
         try {
@@ -842,7 +844,6 @@ public class ControlPresentacion {
         return FachadaInfraestructura.getInstance().generarRespuestaCliente(conceptos);
     }
 
-    
     public boolean registrarDecisionCotizacion(String decision, List<String> serviciosSeleccionados) {
         if (decision == null || decision.isBlank() || "Selecciona una decisión".equals(decision)) {
             JOptionPane.showMessageDialog(null, "Selecciona el tipo de decisión del cliente.");
@@ -932,7 +933,6 @@ public class ControlPresentacion {
         return true;
     }
 
-
     public List<DTOServicio> getServiciosAceptados() {
         return new ArrayList<>(serviciosAceptados);
     }
@@ -981,7 +981,7 @@ public class ControlPresentacion {
             return false;
         }
     }
-    
+
     //METODOS DEL CU MODIFICAR EVENTO
     /**
      * Regresa a la pantalla de bienvenida: cierra lo que haya quedado abierto,
@@ -992,17 +992,17 @@ public class ControlPresentacion {
         reiniciarContextoFlujo();
         new JFrameBienvenida(this).setVisible(true);
     }
-    
+
     public void iniciarConsultaEventosConfirmados() {
         try {
-            JFrameEventosConfirmados ventana =
-                    new JFrameEventosConfirmados(this);
+            JFrameEventosConfirmados ventana
+                    = new JFrameEventosConfirmados(this);
             ventana.setVisible(true);
         } catch (RuntimeException ex) {
             JOptionPane.showMessageDialog(
                     null,
                     "No se pudieron consultar los eventos confirmados: "
-                            + ex.getMessage(),
+                    + ex.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );
@@ -1011,15 +1011,15 @@ public class ControlPresentacion {
 
     public List<DTOEvento> obtenerEventosConfirmados() {
         try {
-            List<DTOEvento> eventos =
-                    subsistemaModificacion.obtenerEventosConfirmados();
+            List<DTOEvento> eventos
+                    = subsistemaModificacion.obtenerEventosConfirmados();
 
             return eventos == null ? new ArrayList<>() : eventos;
         } catch (RuntimeException ex) {
             JOptionPane.showMessageDialog(
                     null,
                     "No se pudieron cargar los eventos confirmados: "
-                            + ex.getMessage(),
+                    + ex.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );
@@ -1029,15 +1029,15 @@ public class ControlPresentacion {
 
     public List<DTOEvento> obtenerEventosModificables() {
         try {
-            List<DTOEvento> eventos =
-                    subsistemaModificacion.obtenerEventosModificables();
+            List<DTOEvento> eventos
+                    = subsistemaModificacion.obtenerEventosModificables();
 
             return eventos == null ? new ArrayList<>() : eventos;
         } catch (RuntimeException ex) {
             JOptionPane.showMessageDialog(
                     null,
                     "No se pudieron cargar los eventos modificables: "
-                            + ex.getMessage(),
+                    + ex.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );
@@ -1047,8 +1047,8 @@ public class ControlPresentacion {
 
     public boolean iniciarModificarEvento(int idEvento) {
         try {
-            DTOEvento evento =
-                    subsistemaModificacion.consultarEventoSeleccionado(idEvento);
+            DTOEvento evento
+                    = subsistemaModificacion.consultarEventoSeleccionado(idEvento);
 
             if (evento == null) {
                 JOptionPane.showMessageDialog(
@@ -1060,11 +1060,11 @@ public class ControlPresentacion {
                 return false;
             }
 
-            List<DTODetalleSolicitud> recursos =
-                    subsistemaModificacion.obtenerRecursosEventoSolicitado(idEvento);
+            List<DTODetalleSolicitud> recursos
+                    = subsistemaModificacion.obtenerRecursosEventoSolicitado(idEvento);
 
-            JFrameModificarEvento ventana =
-                    new JFrameModificarEvento(this, evento, recursos);
+            JFrameModificarEvento ventana
+                    = new JFrameModificarEvento(this, evento, recursos);
 
             ventana.setVisible(true);
             return true;
@@ -1087,9 +1087,10 @@ public class ControlPresentacion {
             return false;
         }
     }
+
     public boolean confirmarCambiosModificacion(
-        DTOEvento datosEvento,
-        List<DTODetalleSolicitud> recursosEvento) {
+            DTOEvento datosEvento,
+            List<DTODetalleSolicitud> recursosEvento) {
         try {
             boolean guardado = subsistemaModificacion.confirmar(
                     datosEvento,
@@ -1128,14 +1129,14 @@ public class ControlPresentacion {
             return false;
         }
     }
-    
+
     public String obtenerNombreClienteEvento(DTOEvento evento) {
         if (evento == null || evento.getIdCliente() <= 0) {
             return "Cliente no asociado";
         }
 
-        DTOCliente cliente =
-                subsistemaEvento.consultarClientePorId(
+        DTOCliente cliente
+                = subsistemaEvento.consultarClientePorId(
                         evento.getIdCliente()
                 );
 
@@ -1147,11 +1148,11 @@ public class ControlPresentacion {
 
         return cliente.getNombre();
     }
-    
+
     public boolean confirmarCambiosModificacion(
-        DTOEvento datosEvento,
-        List<DTODetalleSolicitud> recursosEvento,
-        int idLocalEvento) {
+            DTOEvento datosEvento,
+            List<DTODetalleSolicitud> recursosEvento,
+            int idLocalEvento) {
         try {
             if (datosEvento == null) {
                 JOptionPane.showMessageDialog(
@@ -1184,19 +1185,21 @@ public class ControlPresentacion {
             JOptionPane.showMessageDialog(
                     null,
                     "Ocurrió un error al guardar los cambios: "
-                            + ex.getMessage(),
+                    + ex.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );
             return false;
         }
     }
+
     public void iniciarConsultaEspacios(JFrameBienvenida bienvenida) {
         JFrameConsultarEspacios ventana = new JFrameConsultarEspacios(bienvenida);
         ventana.setVisible(true);
         bienvenida.setVisible(false);
     }
 
+   
 
     public void abrirSeleccion(JFrameBienvenida bienvenida) {
         this.bienvenidaCierre = bienvenida;
@@ -1235,7 +1238,8 @@ public class ControlPresentacion {
     }
 
     /**
-     * Actualiza la tabla de selección con los eventos que cumplen los criterios.
+     * Actualiza la tabla de selección con los eventos que cumplen los
+     * criterios.
      *
      * @param ventana ventana de selección que presenta los resultados.
      * @param criterio texto de búsqueda capturado por el usuario.
@@ -1270,15 +1274,16 @@ public class ControlPresentacion {
             return;
         }
 
-        JFrameRegistrarCierre formulario =
-                new JFrameRegistrarCierre(this, evento, orden);
+        JFrameRegistrarCierre formulario
+                = new JFrameRegistrarCierre(this, evento, orden);
         formulario.setLocationRelativeTo(ventanaSeleccion);
         formulario.setVisible(true);
         ventanaSeleccion.dispose();
     }
 
     /**
-     * Valida y envía los datos reales al subsistema de eventos para registrar el cierre.
+     * Valida y envía los datos reales al subsistema de eventos para registrar
+     * el cierre.
      *
      * @param evento evento que se está cerrando.
      * @param orden orden relacionada con el evento.
@@ -1289,7 +1294,8 @@ public class ControlPresentacion {
      * @param incidencias incidencias ocurridas.
      * @param serviciosFaltantes servicios no proporcionados.
      * @param observaciones observaciones generales.
-     * @return {@code true} cuando el registro y el cierre concluyen correctamente.
+     * @return {@code true} cuando el registro y el cierre concluyen
+     * correctamente.
      */
     public boolean registrarCierre(DTOEvento evento, DTOOrdenServicio orden,
             String fecha, String horaInicio, String horaTermino,
@@ -1339,7 +1345,8 @@ public class ControlPresentacion {
     }
 
     /**
-     * Cierra la ventana actual del flujo y vuelve a mostrar la pantalla inicial.
+     * Cierra la ventana actual del flujo y vuelve a mostrar la pantalla
+     * inicial.
      *
      * @param ventanaActual ventana que se debe cerrar.
      */
@@ -1358,5 +1365,14 @@ public class ControlPresentacion {
                 "La ejecución se registró correctamente y el evento quedó Cerrado.",
                 "Cierre registrado", JOptionPane.INFORMATION_MESSAGE);
         volverABienvenida(ventanaActual);
+    }    
+
+    public void iniciarGestionLocales(JFrameBienvenida bienvenida) {
+        presentacion.vistasLocalesEvento.GestionLocales ventana
+                = new presentacion.vistasLocalesEvento.GestionLocales();
+        ventana.setLocationRelativeTo(bienvenida);
+        ventana.setVisible(true);
+        bienvenida.setVisible(false);
+        
     }
 }
