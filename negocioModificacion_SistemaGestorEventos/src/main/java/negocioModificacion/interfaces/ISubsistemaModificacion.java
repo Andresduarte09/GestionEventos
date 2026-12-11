@@ -30,7 +30,7 @@ public interface ISubsistemaModificacion {
     /**
      * Consulta los recursos solicitados que pertenecen al evento.
      */
-    List<DTODetalleSolicitud> consultarRecursosEvento(int idEvento);
+    List<DTODetalleSolicitud> obtenerRecursosEventoSolicitado(int idEvento);
 
     /**
      * Consulta el inventario de propuesta asociado al evento.
@@ -38,14 +38,9 @@ public interface ISubsistemaModificacion {
     DTOInventario consultarInventarioPropuesta(int idEvento);
 
     /**
-     * Confirma los cambios del evento, sus recursos solicitados y,
-     * opcionalmente, su inventario de propuesta.
+     * Confirma los cambios del evento, sus recursos solicitados y su inventario de propuesta.
      *
      * Pasa null en inventarioPropuesta si no se modificó ese inventario.
      */
-    boolean confirmar(
-            DTOEvento datosEvento,
-            List<DTODetalleSolicitud> recursosEvento,
-            DTOInventario inventarioPropuesta
-    );
+    boolean confirmar(DTOEvento datosEvento, List<DTODetalleSolicitud> recursosEvento, DTOInventario inventarioPropuesta);
 }

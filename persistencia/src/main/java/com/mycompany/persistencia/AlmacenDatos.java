@@ -131,9 +131,6 @@ public class AlmacenDatos {
         eventos.add(crearEvento(1, "Boda", LocalDate.of(2026, 12, 12), "Salón de eventos Los Arcos, Ciudad Obregón",
                 LocalDate.of(2026, 10, 10), 150, "Audio para ceremonia y baile, iluminación de pista y pantalla para fotos",
                 LocalTime.of(18, 0), LocalTime.of(1, 0), "Los novios solicitan barra de postres", "Cotizada"));
-        eventos.add(crearEvento(2, "Graduación", LocalDate.of(2026, 12, 18), "Auditorio Municipal, Ciudad Obregón",
-                LocalDate.of(2026, 9, 28), 300, "Audio profesional, pantallas laterales y decoración de escenario",
-                LocalTime.of(10, 0), LocalTime.of(14, 0), "Ensayo general el día anterior a las 16:00", "Orden generada"));
         eventos.add(crearEvento(3, "Cumpleaños infantil", LocalDate.of(2026, 11, 28), "Jardín Las Palmas, Ciudad Obregón",
                 LocalDate.of(2026, 10, 22), 60, "Brincolín, payaso y alimentos para niños",
                 LocalTime.of(15, 0), LocalTime.of(19, 0), "El cliente confirmará el menú", "En levantamiento"));
@@ -169,10 +166,6 @@ public class AlmacenDatos {
         detallesSolicitud.add(crearDetalleSolicitud(2, 1, "Iluminación", "Iluminación de pista", "Luces LED en tonos cálidos", 1, ""));
         detallesSolicitud.add(crearDetalleSolicitud(3, 1, "Pantallas", "Pantalla para proyección de fotos", "", 1, ""));
         detallesSolicitud.add(crearDetalleSolicitud(4, 1, "Necesidades extra", "Barra de postres", "", 1, "La proporciona el cliente"));
-        // Evento 2: Graduación
-        detallesSolicitud.add(crearDetalleSolicitud(5, 2, "Audio", "Audio profesional para auditorio", "Dos micrófonos de solapa", 1, "300 asistentes"));
-        detallesSolicitud.add(crearDetalleSolicitud(6, 2,"Pantallas", "Pantallas laterales", "Pantalla LED", 2, ""));
-        detallesSolicitud.add(crearDetalleSolicitud(7, 2, "Decoración", "Decoración de escenario", "Colores azul y dorado", 1, ""));
         // Evento 3: Cumpleaños infantil
         detallesSolicitud.add(crearDetalleSolicitud(8, 3, "Entretenimiento", "Brincolín", "", 1, "Para 25 niños"));
         detallesSolicitud.add(crearDetalleSolicitud(9, 3, "Entretenimiento", "Payaso", "Show de 2 horas", 1, ""));
@@ -532,41 +525,59 @@ public class AlmacenDatos {
             evento.setHoraFin(LocalTime.of(20, 0));
             evento.setNumAsistentes(80 + i * 15);
             evento.setNecesidadesIniciales("");
-            evento.setObservaciones("Evento de demostración");
+            evento.setObservaciones("dsadasdas");
             evento.setEstadoAtencion("Orden generada");
 
             eventos.add(evento);
         }
 
-        /*
-         * El evento de demostración existente con ID 2 no tenía relación
-         * con un cliente. Se asigna al primer cliente de demo para que la
-         * lista pueda mostrar un nombre durante la prueba.
-         */
-        for (DTOEvento evento : eventos) {
-            if (evento.getIdEvento() == 2) {
-                evento.setIdCliente(20);
-                break;
-            }
-        }
+       
     }
     
     private void cargarRecursosConfirmados() {
         int idDetalle = 100;
 
-        for (int idEvento = 20; idEvento <= 28; idEvento++) {
-            DTODetalleSolicitud detalle = new DTODetalleSolicitud();
-            detalle.setIdDetalleSolicitud(idDetalle++);
-            detalle.setIdEvento(idEvento);
-            detalle.setIdRecurso(9);
-            detalle.setCategoriaSolicitada("Comida");
-            detalle.setDescripcionSolicitud("Pastel");
-            detalle.setCantidadEstimada(2 + (idEvento % 4));
-            detalle.setPreferencias("");
-            detalle.setObservaciones("Recurso de demostración");
+        agregarRecursoConfirmado(idDetalle++, 20, 1, "Audio", "Bocina amplificada", "", 2, "");
+        agregarRecursoConfirmado(idDetalle++, 20, 9, "Comida", "Pastel", "Chocolate", 2, "");
+        agregarRecursoConfirmado(idDetalle++, 20, 28, "Pantallas", "Pantalla LED", "", 1, "");
 
-            detallesSolicitud.add(detalle);
-        }
+        agregarRecursoConfirmado(idDetalle++, 21, 4, "Audio", "Sistema de audio completo", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 21, 25, "Decoración", "Centros de mesa", "Flores", 10, "");
+        agregarRecursoConfirmado(idDetalle++, 21, 41, "Servicios", "Fotografía y video", "", 1, "");
+
+        agregarRecursoConfirmado(idDetalle++, 22, 13, "Entretenimiento", "DJ", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 22, 19, "Iluminación", "Luces LED", "", 4, "");
+        agregarRecursoConfirmado(idDetalle++, 22, 37, "Servicios", "Mobiliario", "", 1, "");
+
+        agregarRecursoConfirmado(idDetalle++, 23, 15, "Entretenimiento", "Payaso", "Show infantil", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 23, 16, "Entretenimiento", "Brincolín", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 23, 9, "Comida", "Pastel", "", 1, "");
+
+        agregarRecursoConfirmado(idDetalle++, 24, 20, "Iluminación", "Reflectores", "", 4, "");
+        agregarRecursoConfirmado(idDetalle++, 24, 28, "Pantallas", "Pantalla LED", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 24, 32, "Personal", "Técnico de audio", "", 1, "");
+
+        agregarRecursoConfirmado(idDetalle++, 25, 4, "Audio", "Sistema de audio completo", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 25, 30, "Pantallas", "Pantalla de proyección", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 25, 25, "Decoración", "Centros de mesa", "", 12, "");
+
+        agregarRecursoConfirmado(idDetalle++, 26, 14, "Entretenimiento", "Banda en vivo", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 26, 21, "Iluminación", "Luces robóticas", "", 4, "");
+        agregarRecursoConfirmado(idDetalle++, 26, 50, "Equipo", "Escenario modular", "", 1, "");
+
+        agregarRecursoConfirmado(idDetalle++, 27, 9, "Comida", "Pastel", "", 2, "");
+        agregarRecursoConfirmado(idDetalle++, 27, 12, "Comida", "Refresco", "", 30, "");
+        agregarRecursoConfirmado(idDetalle++, 27, 31, "Pantallas", "Televisión", "", 1, "");
+
+        agregarRecursoConfirmado(idDetalle++, 28, 13, "Entretenimiento", "DJ", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 28, 52, "Equipo", "Pista de baile LED", "", 1, "");
+        agregarRecursoConfirmado(idDetalle++, 28, 49, "Equipo", "Generador", "", 1, "");
+    }
+
+    private void agregarRecursoConfirmado(int idDetalle, int idEvento, int idRecurso, String categoria, String descripcion, String preferencias, int cantidad, String observaciones) {
+        DTODetalleSolicitud detalle = crearDetalleSolicitud(idDetalle, idEvento, categoria, descripcion, preferencias, cantidad, observaciones);
+        detalle.setIdRecurso(idRecurso);
+        detallesSolicitud.add(detalle);
     }
     
     //Getters

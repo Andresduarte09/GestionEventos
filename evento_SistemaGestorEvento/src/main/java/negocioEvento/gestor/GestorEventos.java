@@ -46,7 +46,6 @@ public class GestorEventos {
     private IDetalleSolicitudBO iDetalleSolicitudBO;
     private IReservaBO iReservaBO;
     private static final int DURACION_EVENTO_HORAS = 5;
-
     private Map<Integer, Integer> seleccionRecursos = new LinkedHashMap<>();
 
     public GestorEventos() {

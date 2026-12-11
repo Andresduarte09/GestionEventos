@@ -16,4 +16,5 @@ public interface IEventoBO {
     public DTOEvento consultar(int idEvento);
     public void actualizar(DTOEvento evento);
     public List<DTOEvento> consultarTodos();
+    public DTOEvento confirmarDatos(DTOEvento datosEvento);
 }

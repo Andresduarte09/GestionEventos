@@ -48,7 +48,7 @@ public class FachadaModificacion implements ISubsistemaModificacion {
     }
 
     @Override
-    public List<DTODetalleSolicitud> consultarRecursosEvento(int idEvento) {
+    public List<DTODetalleSolicitud> obtenerRecursosEventoSolicitado(int idEvento) {
         return gestor.recuperarRecursosSolicitados(idEvento);
     }
 
@@ -58,15 +58,7 @@ public class FachadaModificacion implements ISubsistemaModificacion {
     }
 
     @Override
-    public boolean confirmar(
-            DTOEvento datosEvento,
-            List<DTODetalleSolicitud> recursosEvento,
-            DTOInventario inventarioPropuesta) {
-
-        return gestor.aplicarCambiosConfirmados(
-                datosEvento,
-                recursosEvento,
-                inventarioPropuesta
-        );
+    public boolean confirmar(DTOEvento datosEvento, List<DTODetalleSolicitud> recursosEvento, DTOInventario inventarioPropuesta) {
+        return gestor.aplicarCambiosConfirmados(datosEvento, recursosEvento, inventarioPropuesta);
     }
 }

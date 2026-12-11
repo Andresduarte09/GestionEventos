@@ -38,6 +38,7 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import presentacion.control.ControlPresentacion;
+import presentacion.utilidades.DatePickerFactory;
 
 public class JFrameModificarEvento extends JFrame {
 
@@ -81,16 +82,13 @@ public class JFrameModificarEvento extends JFrame {
         this.recursos = copiarRecursos(recursos);
         this.fechaSettings = new DatePickerSettings();
         this.fechaSettings.setAllowKeyboardEditing(false);
-        this.fechaPicker = new DatePicker(fechaSettings);
-        this.fechaSettings.setDateRangeLimits(LocalDate.now().plusDays(8),null);
+        this.fechaPicker = DatePickerFactory.crearDatePicker(LocalDate.now().plusDays(8));
         this.fechaPicker.setPreferredSize(new Dimension(220, 36));
         this.fechaPicker.setMinimumSize(new Dimension(200, 32));
 
         setTitle("Modificar evento");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setMinimumSize(new Dimension(950, 620));
-        setSize(1000, 680);
-        setLocationRelativeTo(null);
 
         configurarComboUbicacion();
         construirVista();
@@ -107,6 +105,7 @@ public class JFrameModificarEvento extends JFrame {
         horaFinPicker.addTimeChangeListener(
                 event -> cargarLocalesRecomendados()
         );
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
     private void configurarComboUbicacion() {
@@ -226,16 +225,12 @@ public class JFrameModificarEvento extends JFrame {
         gbcCentro.weighty = 1.0;
 
         gbcCentro.gridx = 0;
-        gbcCentro.weightx = 0.34;
-        gbcCentro.weighty = 1.0;
-        gbcCentro.fill = GridBagConstraints.BOTH;
-        gbcCentro.anchor = GridBagConstraints.NORTH;
+        gbcCentro.weightx = 0.32;
         gbcCentro.insets = new Insets(0, 0, 0, 14);
         centro.add(formulario, gbcCentro);
 
         gbcCentro.gridx = 1;
-        gbcCentro.weightx = 0.30;
-        gbcCentro.insets = new Insets(0, 0, 0, 14);
+        gbcCentro.weightx = 0.32;
         centro.add(panelCategorias, gbcCentro);
 
         gbcCentro.gridx = 2;
@@ -287,22 +282,13 @@ public class JFrameModificarEvento extends JFrame {
         label.setFont(new Font("SansSerif", Font.PLAIN, 14));
 
         gbc.gridx = 0;
-        gbc.weightx = 0.35;
+        gbc.weightx = 0.30;
         gbc.fill = GridBagConstraints.NONE;
         panel.add(label, gbc);
 
         gbc.gridx = 1;
-        gbc.weightx = 0.65;
+        gbc.weightx = 0.70;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-
-        if (componente instanceof DatePicker) {
-            componente.setPreferredSize(
-                    new Dimension(220, 36)
-            );
-            componente.setMinimumSize(
-                    new Dimension(200, 34)
-            );
-        }
 
         panel.add(componente, gbc);
         filaFormulario++;

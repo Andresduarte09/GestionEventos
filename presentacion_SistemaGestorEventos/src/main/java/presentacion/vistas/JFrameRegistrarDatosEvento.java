@@ -7,7 +7,9 @@ package presentacion.vistas;
 import com.github.lgooddatepicker.components.DatePicker;
 import com.github.lgooddatepicker.components.TimePicker;
 import dto.DTOEvento;
+import java.time.LocalDate;
 import presentacion.control.ControlPresentacion;
+import presentacion.utilidades.DatePickerFactory;
 
 /**
  *
@@ -41,7 +43,7 @@ public class JFrameRegistrarDatosEvento extends javax.swing.JFrame {
         txtFecha.setVisible(false);
         txtHorario.setVisible(false);
         
-        datePickerFecha = new DatePicker();
+        datePickerFecha = DatePickerFactory.crearDatePicker(LocalDate.now());
         timePickerHorario = new TimePicker();
         
         getContentPane().add(datePickerFecha);

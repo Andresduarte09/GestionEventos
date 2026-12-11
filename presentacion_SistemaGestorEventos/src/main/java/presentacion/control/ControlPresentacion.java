@@ -1029,7 +1029,7 @@ public class ControlPresentacion {
             }
 
             List<DTODetalleSolicitud> recursos =
-                    subsistemaModificacion.consultarRecursosEvento(idEvento);
+                    subsistemaModificacion.obtenerRecursosEventoSolicitado(idEvento);
 
             JFrameModificarEvento ventana =
                     new JFrameModificarEvento(this, evento, recursos);

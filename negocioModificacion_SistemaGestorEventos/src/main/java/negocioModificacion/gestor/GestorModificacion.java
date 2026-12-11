@@ -4,14 +4,23 @@
  */
 package negocioModificacion.gestor;
 
+import bo.ConfigPropuestaBO;
+import bo.EventoBO;
+import bo.PropuestaBO;
+import bo.RecursoBO;
 import dto.DTODetalleSolicitud;
 import dto.DTOEvento;
 import dto.DTOInventario;
-import dto.DTOPropuesta;
+import dto.DTORecurso;
+import interfaces.IConfigPropuestaBO;
+import interfaces.IEventoBO;
+import interfaces.IPropuestaBO;
+import interfaces.IRecursoBO;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
+import java.util.Set;
 import negocioEvento.interfaces.ISubsistemaEvento;
 import negocioPropuesta.interfaces.ISubsistemaPropuesta;
 
@@ -20,14 +29,20 @@ import negocioPropuesta.interfaces.ISubsistemaPropuesta;
  * @author Andres
  */
 public class GestorModificacion {
-    private static final String ESTADO_EVENTO_CONFIRMADO = "Orden generada";
-    private static final int DIAS_MINIMOS_ANTICIPACION = 7;
     private final ISubsistemaEvento subsistemaEvento;
     private final ISubsistemaPropuesta subsistemaPropuesta;
+    private final IEventoBO eventoBO;
+    private final IRecursoBO recursoBO;
 
     public GestorModificacion(ISubsistemaEvento subsistemaEvento, ISubsistemaPropuesta subsistemaPropuesta) {
+        this(subsistemaEvento, subsistemaPropuesta, new EventoBO(), new RecursoBO(), PropuestaBO.getInstance(), ConfigPropuestaBO.getInstance());
+    }
+
+    public GestorModificacion(ISubsistemaEvento subsistemaEvento, ISubsistemaPropuesta subsistemaPropuesta, IEventoBO eventoBO, IRecursoBO recursoBO, IPropuestaBO propuestaBO, IConfigPropuestaBO configPropuestaBO) {
         this.subsistemaEvento = subsistemaEvento;
         this.subsistemaPropuesta = subsistemaPropuesta;
+        this.eventoBO = eventoBO;
+        this.recursoBO = recursoBO;
     }
 
     /**
@@ -97,67 +112,38 @@ public class GestorModificacion {
     }
 
     /**
-     * Valida primero los datos recibidos y luego coordina las actualizaciones.
+     * Valida los datos recibidos y confirma los cambios en un solo paso
+     * mediante los objetos de negocio.
      *
      * Si inventarioPropuesta es null, no modifica el inventario de propuesta.
      */
     public boolean aplicarCambiosConfirmados(DTOEvento datosEvento, List<DTODetalleSolicitud> recursosEvento, DTOInventario inventarioPropuesta) {
-        DTOEvento eventoActual = subsistemaEvento.consultarInformacionEvento(datosEvento.getIdEvento());
-
-        /*
-         * La elegibilidad se valida con la fecha actualmente almacenada,
-         * no con una fecha nueva que venga en el formulario.
-         */
-        validarElegibilidadActual(eventoActual);
-
-        if (!validarDatosEditados(datosEvento)) {
-                throw new IllegalArgumentException("Los datos editados del evento son inválidos."
+        if (datosEvento == null || datosEvento.getIdEvento() <= 0) {
+            throw new IllegalArgumentException(
+                    "Los datos editados del evento son inválidos."
             );
         }
-
-        List<DTODetalleSolicitud> recursosValidados = validarYPrepararRecursos(datosEvento.getIdEvento(),recursosEvento);
-        if (inventarioPropuesta != null) {
-            DTOInventario inventarioActual = subsistemaPropuesta.obtenerResumen(datosEvento.getIdEvento());
-            if (inventarioActual == null) {
-                throw new IllegalStateException(
-                        "No se encontró el inventario de la propuesta."
-                );
-            }
+        DTOEvento eventoActual = subsistemaEvento.consultarInformacionEvento(datosEvento.getIdEvento());
+        validarElegibilidadActual(eventoActual);
+        if (!validarDatosEditados(datosEvento)) {
+            throw new IllegalArgumentException("Los datos editados del evento son inválidos.");
         }
 
-        /*
-         * La aplicación no tiene una transacción común entre subsistemas.
-         * Se ejecutan las operaciones validadas y se propagan errores
-         * para que la presentación informe el fallo.
-         */
-        DTOEvento actualizado = subsistemaEvento.actualizarEvento(datosEvento);
+        List<DTODetalleSolicitud> recursosValidados = validarYPrepararRecursos(datosEvento.getIdEvento(), recursosEvento);
 
-        if (actualizado == null) {
+        DTOEvento datosConfirmar = copiarEvento(datosEvento);
+        datosConfirmar.setDetallesSolicitud(recursosValidados);
+
+        DTOEvento confirmado = eventoBO.confirmarDatos(datosConfirmar);
+
+        if (confirmado == null) {
             return false;
         }
 
-        subsistemaEvento.reemplazarRecursosEvento(
-                datosEvento.getIdEvento(),
-                recursosValidados
-        );
-
-        if (inventarioPropuesta != null) {
-            DTOPropuesta propuestaActualizada =
-                    subsistemaPropuesta.actualizarPropuesta(
-                            inventarioPropuesta
-                    );
-
-            if (propuestaActualizada == null) {
-                return false;
-            }
-        }
 
         return true;
     }
-
-
-
-
+    private static final int DIAS_MINIMOS_ANTICIPACION = 7;
     private void validarElegibilidadActual(DTOEvento eventoActual) {
         if (!validarFechaParaElegibilidad(eventoActual.getFechaEvento())) {
             throw new IllegalStateException(
@@ -177,6 +163,7 @@ public class GestorModificacion {
                 && !datosEvento.getUbicacion().isBlank()
                 && datosEvento.getFechaEvento() != null
                 && datosEvento.getHoraInicio() != null
+                && datosEvento.getHoraFin() != null
                 && datosEvento.getNumAsistentes() > 0;
     }
 
@@ -189,17 +176,78 @@ public class GestorModificacion {
     }
 
     private List<DTODetalleSolicitud> validarYPrepararRecursos(int idEvento, List<DTODetalleSolicitud> recursos) {
+        if (recursos == null) {
+            throw new IllegalArgumentException(
+                    "La lista de recursos no puede ser nula."
+            );
+        }
 
         List<DTODetalleSolicitud> preparados = new ArrayList<>();
+        Set<Integer> idsRecursos = new HashSet<>();
+
         for (DTODetalleSolicitud recurso : recursos) {
+            if (recurso == null) {
+                throw new IllegalArgumentException(
+                        "La lista contiene un recurso nulo."
+                );
+            }
+
+            if (recurso.getIdRecurso() <= 0) {
+                throw new IllegalArgumentException(
+                        "Un recurso no tiene un identificador válido."
+                );
+            }
+
+            if (recurso.getCantidadEstimada() < 0) {
+                throw new IllegalArgumentException(
+                        "La cantidad de un recurso no puede ser negativa."
+                );
+            }
+
+            if (!idsRecursos.add(recurso.getIdRecurso())) {
+                throw new IllegalArgumentException(
+                        "La lista contiene un recurso duplicado."
+                );
+            }
+
+            DTORecurso catalogo = recursoBO.consultarRecurso(recurso.getIdRecurso());
+
+            if (catalogo == null) {
+                throw new IllegalArgumentException(
+                        "No existe el recurso con ID "
+                        + recurso.getIdRecurso() + "."
+                );
+            }
+
             if (recurso.getCantidadEstimada() == 0) {
                 continue;
             }
+
             DTODetalleSolicitud copia = copiarDetalle(recurso);
             copia.setIdEvento(idEvento);
+            copia.setCategoriaSolicitada(catalogo.getTipoRecurso());
+            copia.setDescripcionSolicitud(catalogo.getNombre());
             preparados.add(copia);
         }
         return preparados;
+    }
+
+    private DTOEvento copiarEvento(DTOEvento origen) {
+        DTOEvento copia = new DTOEvento();
+        copia.setIdEvento(origen.getIdEvento());
+        copia.setIdCliente(origen.getIdCliente());
+        copia.setTipoEvento(origen.getTipoEvento());
+        copia.setFechaEvento(origen.getFechaEvento());
+        copia.setUbicacion(origen.getUbicacion());
+        copia.setFechaRegistro(origen.getFechaRegistro());
+        copia.setNumAsistentes(origen.getNumAsistentes());
+        copia.setNecesidadesIniciales(origen.getNecesidadesIniciales());
+        copia.setHoraInicio(origen.getHoraInicio());
+        copia.setHoraFin(origen.getHoraFin());
+        copia.setObservaciones(origen.getObservaciones());
+        copia.setEstadoAtencion(origen.getEstadoAtencion());
+        copia.setIdLocalEvento(origen.getIdLocalEvento());
+        return copia;
     }
 
     private DTODetalleSolicitud copiarDetalle(DTODetalleSolicitud origen) {
