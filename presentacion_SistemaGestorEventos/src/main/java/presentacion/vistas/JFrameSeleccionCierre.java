@@ -8,7 +8,7 @@ import dto.DTOEvento;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-import presentacion.control.ControlCierreEvento;
+import presentacion.control.ControlPresentacion;
 
 /**
  *
@@ -16,7 +16,7 @@ import presentacion.control.ControlCierreEvento;
  */
 public class JFrameSeleccionCierre extends javax.swing.JFrame {
 
-    private final ControlCierreEvento control;
+    private final ControlPresentacion control;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JFrameSeleccionCierre.class.getName());
 
@@ -28,7 +28,7 @@ public class JFrameSeleccionCierre extends javax.swing.JFrame {
      *
      * @param control controlador encargado de consultar y abrir el evento.
      */
-    public JFrameSeleccionCierre(ControlCierreEvento control) {
+    public JFrameSeleccionCierre(ControlPresentacion control) {
         this.control = control;
         initComponents();
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);

@@ -6,7 +6,7 @@ package presentacion.vistas;
 
 import dto.DTOEvento;
 import dto.DTOOrdenServicio;
-import presentacion.control.ControlCierreEvento;
+import presentacion.control.ControlPresentacion;
 
 /**
  *
@@ -14,7 +14,7 @@ import presentacion.control.ControlCierreEvento;
  */
 public class JFrameRegistrarCierre extends javax.swing.JFrame {
 
-    private final ControlCierreEvento control;
+    private final ControlPresentacion control;
     private final DTOEvento evento;
     private final DTOOrdenServicio orden;
     
@@ -30,7 +30,7 @@ public class JFrameRegistrarCierre extends javax.swing.JFrame {
      * @param evento evento seleccionado por el asesor.
      * @param orden orden de servicio asociada al evento.
      */
-    public JFrameRegistrarCierre(ControlCierreEvento control,
+    public JFrameRegistrarCierre(ControlPresentacion control,
             DTOEvento evento, DTOOrdenServicio orden) {
         this.control = control;
         this.evento = evento;

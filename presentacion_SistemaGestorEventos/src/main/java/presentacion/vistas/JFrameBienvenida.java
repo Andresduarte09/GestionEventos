@@ -173,7 +173,7 @@ public class JFrameBienvenida extends JFrame {
         btnCerrarEvento.setCursor(modificar.getCursor());
         btnCerrarEvento.setBorder(modificar.getBorder());
         btnCerrarEvento.addActionListener(e
-                -> new presentacion.control.ControlCierreEvento(this).abrirSeleccion());
+                -> control.abrirSeleccion(this));
 
         JPanel barraInferior = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
         barraInferior.setOpaque(false);
