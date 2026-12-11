@@ -4,19 +4,101 @@
  */
 package presentacion.vistas;
 
+import dto.DTOEvento;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import presentacion.control.ControlCierreEvento;
+
 /**
  *
  * @author lui
  */
 public class JFrameSeleccionCierre extends javax.swing.JFrame {
-    
+
+    private final ControlCierreEvento control;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JFrameSeleccionCierre.class.getName());
 
     /**
      * Creates new form SeleccionEvento
      */
-    public JFrameSeleccionCierre() {
+    /**
+     * Crea la ventana de selección asociada al controlador CU-06.
+     *
+     * @param control controlador encargado de consultar y abrir el evento.
+     */
+    public JFrameSeleccionCierre(ControlCierreEvento control) {
+        this.control = control;
         initComponents();
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Restablece la pantalla inicial si el usuario cierra la selección con la X.
+             *
+             * @param evt evento de cierre de ventana.
+             */
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                if (control != null) {
+                    control.volverABienvenida(JFrameSeleccionCierre.this);
+                }
+            }
+        });
+    }
+
+    /**
+     * Constructor sin controlador para permitir la previsualización del formulario.
+     */
+    public JFrameSeleccionCierre() {
+        this(null);
+    }
+
+    /**
+     * Presenta los eventos que cuentan con orden y aún no están cerrados.
+     *
+     * @param eventos eventos disponibles para registrar ejecución.
+     */
+    public void mostrarEventos(List<DTOEvento> eventos) {
+        DefaultTableModel modelo = (DefaultTableModel) tblEventos.getModel();
+        modelo.setRowCount(0);
+        for (DTOEvento evento : eventos) {
+            modelo.addRow(new Object[]{
+                evento.getIdEvento(),
+                evento.getTipoEvento(),
+                evento.getFechaEvento(),
+                evento.getEstadoAtencion()
+            });
+        }
+    }
+
+    /**
+     * Ejecuta la búsqueda usando el criterio escrito en el campo de búsqueda.
+     */
+    private void buscarEventos() {
+        if (control != null) {
+            control.cargarTabla(this, txtBoxBuscarEvento.getText());
+        }
+    }
+
+    /**
+     * Abre el formulario de ejecución para la fila seleccionada.
+     */
+    private void registrarEjecucionSeleccionada() {
+        if (control == null) {
+            return;
+        }
+        int fila = tblEventos.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Selecciona un evento de la tabla.",
+                    "Evento no seleccionado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int filaModelo = tblEventos.convertRowIndexToModel(fila);
+        int idEvento = Integer.parseInt(
+                tblEventos.getModel().getValueAt(filaModelo, 0).toString());
+        control.abrirFormulario(this, idEvento);
     }
 
     /**
@@ -46,6 +128,7 @@ public class JFrameSeleccionCierre extends javax.swing.JFrame {
         txtBoxBuscarEvento.addActionListener(this::txtBoxBuscarEventoActionPerformed);
 
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(e -> buscarEventos());
 
         tblEventos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -76,6 +159,7 @@ public class JFrameSeleccionCierre extends javax.swing.JFrame {
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         btnRegistrarEjecucion.setText("Registrar Ejecución");
+        btnRegistrarEjecucion.addActionListener(e -> registrarEjecucionSeleccionada());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -128,8 +212,17 @@ public class JFrameSeleccionCierre extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBoxBuscarEventoActionPerformed
 
+    /**
+     * Cancela la selección y regresa a la pantalla inicial.
+     *
+     * @param evt evento de acción del botón Cancelar.
+     */
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
-        // TODO add your handling code here:
+        if (control != null) {
+            control.volverABienvenida(this);
+        } else {
+            dispose();
+        }
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**

@@ -21,6 +21,7 @@ import bo.ClienteBO;
 import dto.DTOCliente;
 import dto.DTODetalleSolicitud;
 import dto.DTOEvento;
+import dto.DTOEjecucionEvento;
 import dto.DTOLevantamiento;
 import dto.DTOLocalEvento;
 import dto.DTORecurso;
@@ -417,5 +418,28 @@ public class GestorEventos {
                 );
             }
         }
+    }
+
+
+    /**
+     * Delega en la capa de negocio el registro de ejecución y cierre.
+     *
+     * @param ejecucion datos reales del evento.
+     * @return ejecución registrada.
+     * @author lui
+     */
+    public DTOEjecucionEvento registrarEjecucionCierre(DTOEjecucionEvento ejecucion) {
+        return iEventoBO.registrarEjecucionCierre(ejecucion);
+    }
+
+    /**
+     * Consulta los datos de ejecución registrados para un evento.
+     *
+     * @param idEvento identificador del evento.
+     * @return ejecución encontrada o {@code null}.
+     * @author lui
+     */
+    public DTOEjecucionEvento consultarEjecucionPorEvento(int idEvento) {
+        return iEventoBO.consultarEjecucionPorEvento(idEvento);
     }
 }

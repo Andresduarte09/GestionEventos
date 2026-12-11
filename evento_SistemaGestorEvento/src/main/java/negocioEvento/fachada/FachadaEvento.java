@@ -130,4 +130,29 @@ public class FachadaEvento implements ISubsistemaEvento {
             List<DTODetalleSolicitud> recursos) {
         gestor.reemplazarRecursosEvento(idEvento, recursos);
     }
+
+
+    /**
+     * Registra la ejecución real y cierra el evento seleccionado.
+     *
+     * @param ejecucion información real del evento.
+     * @return registro de ejecución almacenado.
+     * @author lui
+     */
+    @Override
+    public DTOEjecucionEvento registrarEjecucionCierre(DTOEjecucionEvento ejecucion) {
+        return gestor.registrarEjecucionCierre(ejecucion);
+    }
+
+    /**
+     * Consulta el registro de ejecución de un evento.
+     *
+     * @param idEvento identificador del evento.
+     * @return ejecución registrada o {@code null}.
+     * @author lui
+     */
+    @Override
+    public DTOEjecucionEvento consultarEjecucionPorEvento(int idEvento) {
+        return gestor.consultarEjecucionPorEvento(idEvento);
+    }
 }

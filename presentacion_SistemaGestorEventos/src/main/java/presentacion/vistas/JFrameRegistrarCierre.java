@@ -4,19 +4,103 @@
  */
 package presentacion.vistas;
 
+import dto.DTOEvento;
+import dto.DTOOrdenServicio;
+import presentacion.control.ControlCierreEvento;
+
 /**
  *
  * @author lui
  */
 public class JFrameRegistrarCierre extends javax.swing.JFrame {
+
+    private final ControlCierreEvento control;
+    private final DTOEvento evento;
+    private final DTOOrdenServicio orden;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JFrameRegistrarCierre.class.getName());
 
     /**
      * Creates new form JFrameRegistrarCierrre
      */
-    public JFrameRegistrarCierre() {
+    /**
+     * Crea el formulario con el evento y la orden que se van a cerrar.
+     *
+     * @param control controlador del flujo CU-06.
+     * @param evento evento seleccionado por el asesor.
+     * @param orden orden de servicio asociada al evento.
+     */
+    public JFrameRegistrarCierre(ControlCierreEvento control,
+            DTOEvento evento, DTOOrdenServicio orden) {
+        this.control = control;
+        this.evento = evento;
+        this.orden = orden;
         initComponents();
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            /**
+             * Regresa a la pantalla inicial si se cierra el formulario con la X.
+             *
+             * @param evt evento de cierre de ventana.
+             */
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                if (control != null) {
+                    control.volverABienvenida(JFrameRegistrarCierre.this);
+                }
+            }
+        });
+        if (evento != null) {
+            lblNombreEvento.setText(evento.getTipoEvento()
+                    + " - ID " + evento.getIdEvento());
+        }
+    }
+
+    /**
+     * Constructor sin argumentos para previsualizar el formulario en el IDE.
+     */
+    public JFrameRegistrarCierre() {
+        this(null, null, null);
+    }
+
+    /**
+     * Envía los valores capturados para registrar la ejecución y cerrar el evento.
+     */
+    private void cerrarEvento() {
+        if (control == null || evento == null || orden == null) {
+            return;
+        }
+
+        String fecha = txtDia.getText().trim() + "/"
+                + txtMes.getText().trim() + "/"
+                + txtAnio.getText().trim();
+
+        boolean registrado = control.registrarCierre(
+                evento,
+                orden,
+                fecha,
+                txtHoraInicio.getText(),
+                txtHoraTermino.getText(),
+                txtlblActividadesRealizadas.getText(),
+                txtAIncidencias.getText(),
+                txtAServiciosFaltantes.getText(),
+                txtAObservacionesGenerales.getText()
+        );
+
+        if (registrado) {
+            control.finalizarCierre(this);
+        }
+    }
+
+    /**
+     * Cancela la captura sin modificar el estado del evento.
+     */
+    private void cancelarCierre() {
+        if (control != null) {
+            control.volverABienvenida(this);
+        } else {
+            dispose();
+        }
     }
 
     /**
@@ -99,8 +183,10 @@ public class JFrameRegistrarCierre extends javax.swing.JFrame {
         jScrollPane4.setViewportView(txtAServiciosFaltantes);
 
         btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(e -> cancelarCierre());
 
         btnCerrarEvento.setText("Cerrar Evento");
+        btnCerrarEvento.addActionListener(e -> cerrarEvento());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

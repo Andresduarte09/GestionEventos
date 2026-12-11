@@ -161,10 +161,25 @@ public class JFrameBienvenida extends JFrame {
         consultarEspacios.setBorder(modificar.getBorder());
         consultarEspacios.addActionListener(e -> control.iniciarConsultaEspacios(this));
 
+        /**
+         * Inicia el flujo CU-06 para registrar la ejecución y cerrar un evento.
+         */
+        JButton btnCerrarEvento = new JButton("Cerrar evento");
+        btnCerrarEvento.setName("btnCerrarEvento");
+        btnCerrarEvento.setFont(modificar.getFont());
+        btnCerrarEvento.setForeground(modificar.getForeground());
+        btnCerrarEvento.setBackground(modificar.getBackground());
+        btnCerrarEvento.setFocusPainted(false);
+        btnCerrarEvento.setCursor(modificar.getCursor());
+        btnCerrarEvento.setBorder(modificar.getBorder());
+        btnCerrarEvento.addActionListener(e
+                -> new presentacion.control.ControlCierreEvento(this).abrirSeleccion());
+
         JPanel barraInferior = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
         barraInferior.setOpaque(false);
         barraInferior.add(modificar);
         barraInferior.add(consultarEspacios);
+        barraInferior.add(btnCerrarEvento);
 
         tarjeta.add(centro, BorderLayout.CENTER);
         tarjeta.add(barraInferior, BorderLayout.SOUTH);

@@ -38,6 +38,7 @@ public class AlmacenDatos {
     private final List<DTOServicio> servicios = new ArrayList<>();
     private final List<DTOVersionCotizacion> versionesCotizacion = new ArrayList<>();
     private final List<DTOOrdenServicio> ordenes = new ArrayList<>();
+    private final List<DTOEjecucionEvento> ejecucionesEvento = new ArrayList<>();
 
     //singleton
     private AlmacenDatos() {
@@ -65,6 +66,7 @@ public class AlmacenDatos {
         cargarLevantamientos();
         cargarReservas();
         cargarCotizaciones();
+        cargarOrdenes();
     }
 
     //Clientes
@@ -439,6 +441,25 @@ public class AlmacenDatos {
         detallesCotizacion.add(crearDetalleCotizacion(9, LocalTime.of(16, 30), 4000f, inventario.get(0), 4));  // Audio
     }
 
+    //Ordenes de servicio de los eventos que ya estan en estado "Orden generada".
+    //Sin estas ordenes el CU-06 (cierre de evento) no encuentra eventos que cerrar.
+    //El idCotizacion usa un rango reservado (9000+) para no chocar con las
+    //cotizaciones que se generen durante la ejecucion.
+    private void cargarOrdenes() {
+        int idOrden = 1;
+        for (DTOEvento e : eventos) {
+            if ("Orden generada".equalsIgnoreCase(e.getEstadoAtencion())) {
+                DTOOrdenServicio orden = new DTOOrdenServicio(
+                        idOrden++,
+                        e.getIdEvento(),
+                        9000 + e.getIdEvento(),
+                        e.getFechaRegistro(),
+                        new ArrayList<>());
+                ordenes.add(orden);
+            }
+        }
+    }
+
     private DTOVersionCotizacion crearVersion(
             int id,
             int numero,
@@ -645,6 +666,26 @@ public class AlmacenDatos {
 
     public List<DTOOrdenServicio> getOrdenes() {
         return ordenes;
+    }
+
+    /**
+     * Obtiene los registros de ejecución almacenados durante la sesión.
+     *
+     * @return lista de ejecuciones registradas.
+     * @author lui
+     */
+    public List<DTOEjecucionEvento> getEjecucionesEvento() {
+        return ejecucionesEvento;
+    }
+
+    /**
+     * Agrega un registro de ejecución al almacenamiento en memoria.
+     *
+     * @param ejecucion registro que se conservará durante la sesión.
+     * @author lui
+     */
+    public void registrarEjecucionEvento(DTOEjecucionEvento ejecucion) {
+        ejecucionesEvento.add(ejecucion);
     }
 
     public void registrarCliente(DTOCliente c) {

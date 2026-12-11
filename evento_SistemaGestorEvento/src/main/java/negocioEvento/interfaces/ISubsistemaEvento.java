@@ -6,6 +6,7 @@ package negocioEvento.interfaces;
 import dto.DTOCliente;
 import dto.DTODetalleSolicitud;
 import dto.DTOEvento;
+import dto.DTOEjecucionEvento;
 import dto.DTOLevantamiento;
 import dto.DTOLocalEvento;
 import dto.DTORecurso;
@@ -43,4 +44,23 @@ public interface ISubsistemaEvento {
     public List<DTOEvento> consultarTodosLosEventos();
     public List<DTODetalleSolicitud> consultarRecursosEvento(int idEvento);
     public void reemplazarRecursosEvento(int idEvento, List<DTODetalleSolicitud> recursos);
+
+
+    /**
+     * Registra la ejecución real y solicita el cierre del evento.
+     *
+     * @param ejecucion información capturada para el cierre.
+     * @return ejecución registrada.
+     * @author lui
+     */
+    public DTOEjecucionEvento registrarEjecucionCierre(DTOEjecucionEvento ejecucion);
+
+    /**
+     * Consulta la ejecución asociada a un evento.
+     *
+     * @param idEvento identificador del evento.
+     * @return ejecución registrada o {@code null}.
+     * @author lui
+     */
+    public DTOEjecucionEvento consultarEjecucionPorEvento(int idEvento);
 }

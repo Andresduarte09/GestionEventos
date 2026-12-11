@@ -24,6 +24,15 @@ public class JFrameInicioSesion extends javax.swing.JFrame {
         this.control = control;
         initComponents();
         this.setLocationRelativeTo(null);
+
+        // Al cerrar esta ventana se regresa a la bienvenida (no se cierra el sistema).
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                JFrameInicioSesion.this.control.mostrarBienvenida();
+            }
+        });
     }
 
     /**

@@ -77,6 +77,15 @@ public class ControlPresentacion {
 
     //---------------- INICIO DE SESION Y REGISTRO DE CLIENTE - F1 ----------------
     public void iniciarSesion() {
+        reiniciarContextoFlujo();
+        JFrameInicioSesion inicioSesion = new JFrameInicioSesion(this);
+        inicioSesion.setVisible(true);
+    }
+
+    /**
+     * Limpia los datos del flujo anterior (cliente, evento, cotización y propuesta).
+     */
+    private void reiniciarContextoFlujo() {
         cliente = null;
         evento = null;
         cotizacion = null;
@@ -86,8 +95,27 @@ public class ControlPresentacion {
         horarioMontajePropuesta = null;
         horarioDesmontajePropuesta = null;
         comentariosPropuesta = "";
-        JFrameInicioSesion inicioSesion = new JFrameInicioSesion(this);
-        inicioSesion.setVisible(true);
+    }
+
+    /**
+     * Cierra las ventanas que pudieron quedar abiertas del flujo de registro y
+     * libera las referencias para que el siguiente flujo empiece desde cero.
+     */
+    private void cerrarVentanasDelFlujo() {
+        javax.swing.JFrame[] ventanas = {
+            recursosFrmEvento, analisisEvaluacion, configurarPropuesta,
+            resumenCotizacion, registrarEvento
+        };
+        for (javax.swing.JFrame ventana : ventanas) {
+            if (ventana != null) {
+                ventana.dispose();
+            }
+        }
+        recursosFrmEvento = null;
+        analisisEvaluacion = null;
+        configurarPropuesta = null;
+        resumenCotizacion = null;
+        registrarEvento = null;
     }
 
     public boolean procesarTelefonoIngresado(String telefono) {
@@ -193,9 +221,7 @@ public class ControlPresentacion {
     }
 
     public void cancelarRegistrarEvento() {
-        this.cliente = null;
-        this.evento = null;
-        iniciarSesion();
+        mostrarBienvenida();
     }
     
     public List<DTOLocalEvento> consultarLocalesDisponibles() {
@@ -918,9 +944,7 @@ public class ControlPresentacion {
         if (cliente != null && subsistemaEvento.ingresarTelefono(cliente.getTelefono()) == null) {
             subsistemaEvento.registrarCliente(cliente);
         }
-        this.cliente = null;
-        this.evento = null;
-        iniciarSesion();
+        mostrarBienvenida();
     }
 
     //---------------- GENERACION DE ORDEN - F5 ----------------    
@@ -957,7 +981,13 @@ public class ControlPresentacion {
     }
     
     //METODOS DEL CU MODIFICAR EVENTO
+    /**
+     * Regresa a la pantalla de bienvenida: cierra lo que haya quedado abierto,
+     * limpia el contexto y muestra una pantalla inicial nueva.
+     */
     public void mostrarBienvenida() {
+        cerrarVentanasDelFlujo();
+        reiniciarContextoFlujo();
         new JFrameBienvenida(this).setVisible(true);
     }
     
